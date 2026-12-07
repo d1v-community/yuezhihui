@@ -8,6 +8,8 @@ import '../../../core/storage/app_keys.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../core/utils/json_utils.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../l10n/content/app_content.dart';
+import '../../shared/presentation/ritual_overlay.dart';
 import '../data/question_bank.dart';
 import '../data/visibility.dart';
 
@@ -243,6 +245,17 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         AppKeys.onboardingAnchorDate,
         _computeAnchorDate(_answers),
       );
+      if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        await showRitualOverlay(
+          context,
+          title: l10n.ritualOnboardingTitle,
+          body: l10n.ritualOnboardingBody,
+          icon: Icons.spa_rounded,
+          grand: true,
+          hold: const Duration(milliseconds: 1600),
+        );
+      }
       await ref
           .read(sessionControllerProvider.notifier)
           .markOnboardingCompleted();
@@ -276,9 +289,18 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
         (item) => item['value'] == value,
         orElse: () => <String, dynamic>{},
       );
-      return localizedQuestionOptionLabel(context, id, option) ??
+      final label =
+          localizedQuestionOptionLabel(context, id, option) ??
           value ??
           l10n.unknown;
+      final parentValue = option['parent'];
+      if (parentValue == null) return label;
+      final parent = questionOptions(id).firstWhere(
+        (item) => item['value'] == parentValue,
+        orElse: () => <String, dynamic>{},
+      );
+      final parentLabel = localizedQuestionOptionLabel(context, id, parent);
+      return parentLabel == null ? label : '$parentLabel · $label';
     }
     if (type == 'multi') {
       final values = List<String>.from(
@@ -659,25 +681,131 @@ class _QuestionEditor extends StatelessWidget {
         value == 'no_answer';
   }
 
+  /// Single choice whose options may have an optional second level
+  /// (options carrying `parent`). The stored value is a single string: the
+  /// child value when one is picked, otherwise the top-level value.
+  Widget _buildTwoLevelSingle(
+    BuildContext context,
+    List<Map<String, dynamic>> allOptions,
+  ) {
+    final theme = Theme.of(context);
+    final selected = draft['value']?.toString();
+    final selectedOption = allOptions.firstWhere(
+      (option) => option['value'] == selected,
+      orElse: () => <String, dynamic>{},
+    );
+    final activeTop =
+        selectedOption['parent']?.toString() ?? selectedOption['value'];
+    final topOptions = allOptions
+        .where((option) => option['parent'] == null && option['hidden'] != true)
+        .toList();
+    final children = allOptions
+        .where(
+          (option) => option['parent'] != null && option['parent'] == activeTop,
+        )
+        .toList();
+    String label(Map<String, dynamic> option) =>
+        localizedQuestionOptionLabel(context, questionId, option) ??
+        option['label'].toString();
+    final subTitle =
+        contentText(context, 'q.$questionId.subTitle') ??
+        def['subTitle']?.toString();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final option in topOptions)
+              ChoiceChip(
+                label: Text(label(option)),
+                selected: activeTop == option['value'],
+                onSelected: (_) {
+                  // Re-tapping the active parent keeps the chosen child.
+                  if (activeTop == option['value']) return;
+                  onChanged({...draft, 'value': option['value']});
+                },
+              ),
+          ],
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.topLeft,
+          child: children.isEmpty
+              ? const SizedBox(width: double.infinity)
+              : Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primary.withValues(alpha: 0.06),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (subTitle != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Text(
+                              subTitle,
+                              style: theme.textTheme.labelLarge,
+                            ),
+                          ),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final option in children)
+                              ChoiceChip(
+                                label: Text(label(option)),
+                                selected: selected == option['value'],
+                                onSelected: (_) => onChanged({
+                                  ...draft,
+                                  'value': selected == option['value']
+                                      ? activeTop
+                                      : option['value'],
+                                }),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     switch (def['type']) {
       case 'single':
+        final allOptions = questionOptions(questionId);
+        if (allOptions.any((option) => option['parent'] != null)) {
+          return _buildTwoLevelSingle(context, allOptions);
+        }
         return Wrap(
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final option in questionOptions(questionId))
-              ChoiceChip(
-                label: Text(
-                  localizedQuestionOptionLabel(context, questionId, option) ??
-                      option['label'].toString(),
+            for (final option in allOptions)
+              if (option['hidden'] != true)
+                ChoiceChip(
+                  label: Text(
+                    localizedQuestionOptionLabel(context, questionId, option) ??
+                        option['label'].toString(),
+                  ),
+                  selected: draft['value'] == option['value'],
+                  onSelected: (_) =>
+                      onChanged({...draft, 'value': option['value']}),
                 ),
-                selected: draft['value'] == option['value'],
-                onSelected: (_) =>
-                    onChanged({...draft, 'value': option['value']}),
-              ),
           ],
         );
       case 'multi':

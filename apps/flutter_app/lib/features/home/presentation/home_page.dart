@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/demo/demo_api.dart';
 import '../../../core/session/session_controller.dart';
 import '../../../core/storage/app_storage.dart';
 import '../../../core/storage/app_keys.dart';
 import '../../../core/utils/date_utils.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../l10n/content/app_content.dart';
 import '../../menstrual/data/menstrual_api.dart';
 import '../../shared/presentation/flow_page.dart';
+import '../../shared/presentation/ritual_overlay.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -59,6 +63,12 @@ class _HomePageState extends ConsumerState<HomePage> {
     Future.microtask(_bootstrap);
   }
 
+  @override
+  void dispose() {
+    _stripController.dispose();
+    super.dispose();
+  }
+
   Future<void> _bootstrap() async {
     final session = ref.read(sessionControllerProvider);
     final storage = await _storageFuture;
@@ -98,7 +108,8 @@ class _HomePageState extends ConsumerState<HomePage> {
     await _loadDate(initial);
     if (!mounted) return;
 
-    if ((firstCompleted == null || firstCompleted.isEmpty) &&
+    if (!DemoApi.enabled &&
+        (firstCompleted == null || firstCompleted.isEmpty) &&
         storage.getString(AppKeys.dailyFirstGuideShown) != '1') {
       await storage.setString(AppKeys.dailyFirstGuideShown, '1');
       if (!mounted) return;
@@ -120,6 +131,29 @@ class _HomePageState extends ConsumerState<HomePage> {
       _rangeMap
         ..clear()
         ..addEntries(items.map((item) => MapEntry(item.date, item)));
+    });
+  }
+
+  final ScrollController _stripController = ScrollController();
+
+  /// Scrolls the date strip so the selected day sits in the middle.
+  void _revealSelectedChip() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_stripController.hasClients) return;
+      final index = _stripDates.indexOf(_selectedDate);
+      if (index < 0) return;
+      const chipExtent = 62.0 + 6.0;
+      final position = _stripController.position;
+      final target =
+          (index * chipExtent - (position.viewportDimension - 62) / 2).clamp(
+            0.0,
+            position.maxScrollExtent,
+          );
+      _stripController.animateTo(
+        target,
+        duration: const Duration(milliseconds: 240),
+        curve: Curves.easeOutCubic,
+      );
     });
   }
 
@@ -151,7 +185,10 @@ class _HomePageState extends ConsumerState<HomePage> {
         _saveErrorText = null;
       });
     } finally {
-      if (mounted) setState(() => _loadingDetail = false);
+      if (mounted) {
+        setState(() => _loadingDetail = false);
+        _revealSelectedChip();
+      }
     }
   }
 
@@ -281,6 +318,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       volumeMl: volumeMl,
       symptomName: symptomName,
     );
+    HapticFeedback.selectionClick();
     _setStateAndDraft(() {
       _events.add(event);
       if (eventType == 'pad') _padUndoStack.add(event.id);
@@ -289,6 +327,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   void _removeEvent(String id) {
+    HapticFeedback.lightImpact();
     _setStateAndDraft(() {
       _events.removeWhere((event) => event.id == id);
       _padUndoStack.remove(id);
@@ -524,7 +563,9 @@ class _HomePageState extends ConsumerState<HomePage> {
       );
       final storage = await _storageFuture;
       await storage.remove('${AppKeys.dailyDraftPrefix}$_selectedDate');
-      if (storage.getString(AppKeys.dailyFirstCompletedAt) == null) {
+      final isFirstRecord =
+          storage.getString(AppKeys.dailyFirstCompletedAt) == null;
+      if (isFirstRecord) {
         await storage.setString(
           AppKeys.dailyFirstCompletedAt,
           DateTime.now().millisecondsSinceEpoch.toString(),
@@ -537,8 +578,17 @@ class _HomePageState extends ConsumerState<HomePage> {
         _serverSavedAt = DateTime.now();
         _saveErrorText = null;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.recordSaved)),
+      final l10n = AppLocalizations.of(context)!;
+      await showRitualOverlay(
+        context,
+        title: isFirstRecord
+            ? l10n.ritualFirstRecordTitle
+            : l10n.ritualRecordSavedTitle,
+        body: isFirstRecord
+            ? l10n.ritualFirstRecordBody
+            : l10n.ritualRecordSavedBody,
+        grand: isFirstRecord,
+        hold: Duration(milliseconds: isFirstRecord ? 1600 : 700),
       );
     } catch (_) {
       if (mounted) {
@@ -647,6 +697,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: SingleChildScrollView(
+                        controller: _stripController,
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
@@ -678,17 +729,17 @@ class _HomePageState extends ConsumerState<HomePage> {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    FilledButton.tonalIcon(
-                      onPressed: _loadingDetail
-                          ? null
-                          : () => _changeDate(todayYmd()),
-                      icon: const Icon(Icons.today_outlined),
-                      label: Text(l10n.today),
-                    ),
+                    if (_selectedDate != todayYmd())
+                      FilledButton.tonalIcon(
+                        onPressed: _loadingDetail
+                            ? null
+                            : () => _changeDate(todayYmd()),
+                        icon: const Icon(Icons.today_outlined),
+                        label: Text(l10n.today),
+                      ),
                     if (_loadingDetail) Chip(label: Text(l10n.switching)),
                     if (!_canGoPrev)
                       Chip(label: Text(l10n.earliestDateReached)),
-                    if (!_canGoNext) Chip(label: Text(l10n.todayLimit)),
                   ],
                 ),
                 if (_hasPendingDraft) ...[
@@ -892,7 +943,11 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   String _formatEvent(AppLocalizations l10n, _LocalEvent event) {
     if (event.eventType == 'symptom') {
-      return l10n.symptomEvent(event.symptomName ?? l10n.symptom);
+      return l10n.symptomEvent(
+        event.symptomName == null
+            ? l10n.symptom
+            : localizedServerText(context, event.symptomName!),
+      );
     }
     if (event.eventType == 'pad') {
       return l10n.padEvent(
@@ -908,7 +963,11 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   String _formatDeleteTarget(AppLocalizations l10n, _LocalEvent event) {
     if (event.eventType == 'symptom') {
-      return l10n.quotedEvent(event.symptomName ?? l10n.symptom);
+      return l10n.quotedEvent(
+        event.symptomName == null
+            ? l10n.symptom
+            : localizedServerText(context, event.symptomName!),
+      );
     }
     if (event.eventType == 'pad') {
       return l10n.padRecord;
@@ -1009,9 +1068,10 @@ class _SummaryCard extends StatelessWidget {
                   color: Colors.white.withValues(alpha: 0.14),
                   borderRadius: BorderRadius.circular(999),
                 ),
-                child: const Text(
-                  'TODAY RECORD',
-                  style: TextStyle(
+                child: Text(
+                  (selectedDate == todayYmd() ? l10n.today : l10n.homeTab)
+                      .toUpperCase(),
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1042,12 +1102,19 @@ class _SummaryCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Text(
-            showBleeding
-                ? l10n.todayTotal(totalMl.toStringAsFixed(1))
-                : l10n.realtimeVolumeHidden,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: Colors.white.withValues(alpha: 0.82),
+          // Animates between totals so each logged item visibly "fills" the day.
+          TweenAnimationBuilder<double>(
+            tween: Tween(end: totalMl),
+            duration: const Duration(milliseconds: 520),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => Text(
+              showBleeding
+                  ? l10n.todayTotal(value.toStringAsFixed(1))
+                  : l10n.realtimeVolumeHidden,
+              style: theme.textTheme.bodyLarge?.copyWith(
+                color: Colors.white.withValues(alpha: 0.82),
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -1063,11 +1130,16 @@ class _SummaryCard extends StatelessWidget {
             const SizedBox(height: 18),
             ClipRRect(
               borderRadius: BorderRadius.circular(999),
-              child: LinearProgressIndicator(
-                value: (totalMl / 40).clamp(0, 1),
-                minHeight: 12,
-                backgroundColor: Colors.white.withValues(alpha: 0.12),
-                valueColor: const AlwaysStoppedAnimation(Color(0xFFFFD7C2)),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: (totalMl / 40).clamp(0.0, 1.0)),
+                duration: const Duration(milliseconds: 620),
+                curve: Curves.easeOutBack,
+                builder: (context, value, _) => LinearProgressIndicator(
+                  value: value.clamp(0.0, 1.0),
+                  minHeight: 12,
+                  backgroundColor: Colors.white.withValues(alpha: 0.12),
+                  valueColor: const AlwaysStoppedAnimation(Color(0xFFFFD7C2)),
+                ),
               ),
             ),
             const SizedBox(height: 16),
@@ -1157,16 +1229,55 @@ class _SaveStatePill extends StatelessWidget {
       fg = Colors.white;
     }
 
-    return Container(
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Text(
-        text,
-        style: TextStyle(color: fg, fontWeight: FontWeight.w600),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 260),
+        layoutBuilder: (current, previous) => Stack(
+          alignment: AlignmentDirectional.centerStart,
+          children: [...previous, ?current],
+        ),
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: SlideTransition(
+            position: Tween(
+              begin: const Offset(0, 0.35),
+              end: Offset.zero,
+            ).animate(animation),
+            child: child,
+          ),
+        ),
+        child: Row(
+          key: ValueKey(text),
+          children: [
+            if (saving) ...[
+              SizedBox(
+                width: 12,
+                height: 12,
+                child: CircularProgressIndicator(strokeWidth: 2, color: fg),
+              ),
+              const SizedBox(width: 8),
+            ] else if (serverSavedAt != null &&
+                !dirty &&
+                saveErrorText == null) ...[
+              Icon(Icons.check_circle_rounded, size: 16, color: fg),
+              const SizedBox(width: 6),
+            ],
+            Flexible(
+              child: Text(
+                text,
+                style: TextStyle(color: fg, fontWeight: FontWeight.w600),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

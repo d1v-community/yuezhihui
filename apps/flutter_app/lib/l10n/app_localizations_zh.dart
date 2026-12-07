@@ -642,7 +642,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get encyclopediaHeroTitle => '把月经量说清楚';
 
   @override
-  String get encyclopediaHeroBody => '经量不是主观感受，而是可理解、可估算的生理指标。';
+  String get encyclopediaHeroBody => '经量可以被理解，也可以被估算，它是一项真实的生理指标。';
 
   @override
   String get copiedLink => '已复制链接';
@@ -675,7 +675,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kbVitalBody2 => '持续记录能把模糊感受变成可比较、可与医生沟通的数据。';
 
   @override
-  String get kbVitalBullet1 => '记录是为了掌握变化，不是制造焦虑';
+  String get kbVitalBullet1 => '记录是为了看清变化，别让它变成焦虑';
 
   @override
   String get kbVitalBullet2 => '异常通常体现为趋势，而非单日波动';
@@ -699,7 +699,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kbNormalBullet1 => '周期 21-35 天较常见，重点是自身规律';
 
   @override
-  String get kbNormalBullet2 => '经期 3-8 天较常见，超过 7 天且量多需关注';
+  String get kbNormalBullet2 => '经期多为 3-7 天，超过 8 天属于经期延长，需关注';
 
   @override
   String get kbNormalBullet3 => '总量 20-80mL/周期较常见，明显超出可能提示风险';
@@ -1076,4 +1076,1114 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sourceWhoEndometriosis => 'WHO：子宫内膜异位症';
+
+  @override
+  String get ritualRecordSavedTitle => '已记录';
+
+  @override
+  String get ritualRecordSavedBody => '今天的身体数据已安全保存。';
+
+  @override
+  String get ritualFirstRecordTitle => '第一条记录完成';
+
+  @override
+  String get ritualFirstRecordBody => '这是你身体数据的起点。坚持记录，规律会慢慢浮现。';
+
+  @override
+  String get ritualOnboardingTitle => '身体档案已建立';
+
+  @override
+  String get ritualOnboardingBody => '接下来，每一次记录都会让你更了解自己。';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hant`).
+class AppLocalizationsZhHant extends AppLocalizationsZh {
+  AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get appTitle => '月知會';
+
+  @override
+  String get brandName => '月知會';
+
+  @override
+  String get brandWordmark => 'FLOWSENSE';
+
+  @override
+  String get brandTagline => '以電子郵件驗證碼登入，完成引導，開始每日記錄。';
+
+  @override
+  String get connecting => '正在連線服務...';
+
+  @override
+  String get continueAction => '繼續';
+
+  @override
+  String get login => '登入';
+
+  @override
+  String get logout => '登出';
+
+  @override
+  String get email => '電子郵件';
+
+  @override
+  String get emailPlaceholder => 'name@example.com';
+
+  @override
+  String get sendCode => '傳送驗證碼';
+
+  @override
+  String get verificationCode => '驗證碼';
+
+  @override
+  String get verifyAndLogin => '驗證並登入';
+
+  @override
+  String get resendCode => '重新傳送';
+
+  @override
+  String get verifyEmail => '驗證電子郵件';
+
+  @override
+  String get enterEmail => '輸入電子郵件';
+
+  @override
+  String get editEmail => '修改';
+
+  @override
+  String get clearEmail => '清除電子郵件';
+
+  @override
+  String get enterCode => '輸入驗證碼';
+
+  @override
+  String get codePlaceholder => '輸入 6 位數字';
+
+  @override
+  String get pasteCode => '貼上驗證碼';
+
+  @override
+  String get resendAvailable => '可重新傳送';
+
+  @override
+  String resendCountdown(int seconds) {
+    return '$seconds 秒後可重新傳送';
+  }
+
+  @override
+  String get devCode => '開發環境驗證碼';
+
+  @override
+  String get codeCopied => '已複製驗證碼';
+
+  @override
+  String get copyCode => '複製驗證碼';
+
+  @override
+  String get fillAndLogin => '填入並登入';
+
+  @override
+  String get browseEncyclopedia => '瀏覽百科';
+
+  @override
+  String get codeResent => '已重新傳送驗證碼';
+
+  @override
+  String get clipboardCodeMissing => '剪貼簿中沒有 6 位數驗證碼';
+
+  @override
+  String get emailCodeLogin => '電子郵件驗證碼登入';
+
+  @override
+  String get codeSentDescription => '6 位數驗證碼已傳送至你的信箱。';
+
+  @override
+  String get verificationStep => '驗證';
+
+  @override
+  String get sendCodeFailed => '驗證碼傳送失敗，請稍後再試';
+
+  @override
+  String get invalidOrExpiredCode => '驗證碼無效或已過期';
+
+  @override
+  String get loginFailed => '登入失敗，請稍後再試';
+
+  @override
+  String get unexpectedError => '發生未知錯誤，請稍後再試';
+
+  @override
+  String get codeSentHint => '驗證碼已傳送至此信箱';
+
+  @override
+  String get marketingHint => '我們不會寄送行銷郵件';
+
+  @override
+  String get invalidEmail => '請輸入正確的電子郵件';
+
+  @override
+  String get invalidCode => '請輸入 6 位數驗證碼';
+
+  @override
+  String get loadFailed => '載入失敗，請稍後再試';
+
+  @override
+  String get homeTab => '每日';
+
+  @override
+  String get analysisTab => '分析';
+
+  @override
+  String get encyclopediaTab => '百科';
+
+  @override
+  String get settingsTab => '設定';
+
+  @override
+  String get homeTitle => '每日記錄';
+
+  @override
+  String get homeSubtitle => '參考現有 Taro 設計，保留輕量卡片與柔和底色。';
+
+  @override
+  String get openOnboarding => '繼續問卷';
+
+  @override
+  String get viewAnalysis => '查看分析';
+
+  @override
+  String get todaySummary => '今日狀態';
+
+  @override
+  String get signedInAs => '目前帳號';
+
+  @override
+  String get analysisTitle => '分析';
+
+  @override
+  String get analysisSubtitle => '記錄會自動彙整為週期，並產生趨勢與風險提示。';
+
+  @override
+  String get startAnalysis => '開始分析';
+
+  @override
+  String get healthScore => '健康分數';
+
+  @override
+  String get cycleCount => '週期數';
+
+  @override
+  String get trend => '趨勢';
+
+  @override
+  String get settingsTitle => '設定';
+
+  @override
+  String get settingsSubtitle => '帳號、隱私與記錄偏好。';
+
+  @override
+  String get signedInAccount => '已登入帳號';
+
+  @override
+  String get accountSection => '帳號';
+
+  @override
+  String get privacyLanguageSection => '隱私與語言';
+
+  @override
+  String get recordDisplaySection => '記錄顯示';
+
+  @override
+  String get supportFeedbackSection => '支援與意見回饋';
+
+  @override
+  String get nickname => '暱稱';
+
+  @override
+  String get nicknameSaved => '暱稱已儲存';
+
+  @override
+  String get saving => '儲存中...';
+
+  @override
+  String get saveNickname => '儲存暱稱';
+
+  @override
+  String get tamponHabit => '我習慣使用衛生棉條';
+
+  @override
+  String get tamponHabitHint => '同步至帳號，並控制首頁是否顯示棉條';
+
+  @override
+  String get showTamponRecords => '顯示棉條記錄';
+
+  @override
+  String get hideTamponRecords => '隱藏棉條記錄';
+
+  @override
+  String researchConsent(Object status) {
+    return '研究同意：$status';
+  }
+
+  @override
+  String researchConsentStatus(Object status) {
+    return '研究同意狀態：$status';
+  }
+
+  @override
+  String get consentAgreed => '已同意';
+
+  @override
+  String get consentDeclined => '未同意';
+
+  @override
+  String get consentNotSet => '未填寫';
+
+  @override
+  String get consentUnavailable => '未讀取';
+
+  @override
+  String get editResearchConsent => '修改研究同意';
+
+  @override
+  String get savingPreferences => '正在儲存偏好...';
+
+  @override
+  String get preferencesSaveFailed => '儲存失敗，已還原上一次的設定';
+
+  @override
+  String get displaySettingsSaved => '顯示設定已儲存';
+
+  @override
+  String get inputModeSaved => '輸入方式已儲存';
+
+  @override
+  String get showPadModule => '顯示衛生棉模組';
+
+  @override
+  String get showPadModuleHint => '只影響首頁顯示，不影響已記錄的資料';
+
+  @override
+  String get showRealtimeBleeding => '顯示即時經血量';
+
+  @override
+  String get showRealtimeBleedingHint => '關閉後只隱藏彙總，不影響記錄與分析';
+
+  @override
+  String get inputMode => '輸入模式';
+
+  @override
+  String get inputModeHint => '開啟精確模式後，將以拖曳滑桿的方式精確控制經血量；關閉則使用點按快速新增。';
+
+  @override
+  String get padPrecisionMode => '衛生棉精確模式';
+
+  @override
+  String get tamponPrecisionMode => '棉條精確模式';
+
+  @override
+  String get dragSliderInput => '拖曳滑桿輸入';
+
+  @override
+  String get quickButtonInput => '點按按鈕快速新增';
+
+  @override
+  String get padPrecisionPreview => '衛生棉精確模式預覽';
+
+  @override
+  String get tamponPrecisionPreview => '衛生棉條精確模式預覽';
+
+  @override
+  String get previewSpecifications => '點擊查看規格與經血量預覽';
+
+  @override
+  String get previewTamponHeight => '點擊查看型號與浸潤高度預覽';
+
+  @override
+  String get previewEnabledEffect => '點擊預覽開啟後的效果';
+
+  @override
+  String get padPreviewTitle => '衛生棉 · 精確模式預覽';
+
+  @override
+  String get tamponPreviewTitle => '衛生棉條 · 精確模式預覽';
+
+  @override
+  String get precisionEnabledCaption => '目前已開啟精確輸入，首頁會顯示相同的規格與滑桿邏輯。';
+
+  @override
+  String get tamponPrecisionEnabledCaption => '目前已開啟精確輸入，浸潤高度會隨經血量變化。';
+
+  @override
+  String get quickModeCaption => '目前為快速模式；開啟後首頁會切換為拖曳輸入。';
+
+  @override
+  String get padUnit => 'mL / 片';
+
+  @override
+  String get tamponUnit => 'mL / 條';
+
+  @override
+  String get padLiner => '護墊';
+
+  @override
+  String get padDay => '日用';
+
+  @override
+  String get padNight => '夜用';
+
+  @override
+  String get padPants => '安心褲';
+
+  @override
+  String get tamponMini => '迷你';
+
+  @override
+  String get tamponRegular => '一般';
+
+  @override
+  String get tamponLarge => '大號';
+
+  @override
+  String get tamponSuper => '超大';
+
+  @override
+  String get pad => '衛生棉';
+
+  @override
+  String get tampon => '衛生棉條';
+
+  @override
+  String bleedingVolume(Object volume) {
+    return '經血量 $volume';
+  }
+
+  @override
+  String get volumeLow => '少';
+
+  @override
+  String get volumeMedium => '中';
+
+  @override
+  String get volumeHigh => '多';
+
+  @override
+  String get preview => '預覽';
+
+  @override
+  String get done => '完成';
+
+  @override
+  String get submitFeedback => '提交意見回饋';
+
+  @override
+  String get deleteAccount => '刪除帳號';
+
+  @override
+  String get deleteAccountDescription =>
+      '刪除後會立即登出。之後若以同一電子郵件重新註冊，系統會建立全新的帳號，不會還原目前的資料。';
+
+  @override
+  String get confirmCurrentEmail => '請輸入目前的電子郵件以確認刪除：';
+
+  @override
+  String get confirmEmail => '確認電子郵件';
+
+  @override
+  String get deletingAccountState => '正在刪除帳號並清除目前的登入狀態...';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get deleting => '刪除中...';
+
+  @override
+  String get confirmDelete => '確認刪除';
+
+  @override
+  String get confirmDeleteEmailError => '請輸入目前登入的電子郵件以確認刪除';
+
+  @override
+  String get accountDeleted => '帳號已刪除。重新註冊將建立新帳號。';
+
+  @override
+  String get guestBanner => '目前為訪客模式：可直接瀏覽百科，記錄與分析需要登入。';
+
+  @override
+  String get goToLogin => '前往登入';
+
+  @override
+  String get continueAfterLogin => '登入後繼續';
+
+  @override
+  String get loginRequired => '此功能需要登入後才能使用。';
+
+  @override
+  String get loginBenefitDescription => '登入後可儲存每日記錄、查看分析結果，並在多個裝置間同步你的資料。';
+
+  @override
+  String get loginBenefitRecords => '保存記錄，不怕遺失';
+
+  @override
+  String get loginBenefitAnalysis => '自動產生週期分析';
+
+  @override
+  String get loginBenefitSync => '支援多裝置同步';
+
+  @override
+  String get browseFirst => '先逛逛';
+
+  @override
+  String get language => '語言';
+
+  @override
+  String get languageSystem => '跟隨系統';
+
+  @override
+  String get languageZh => '中文';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get apiBaseUrl => 'API 位址';
+
+  @override
+  String get copyTokenHint => 'Flutter 用戶端直接使用 Bearer Token，不依賴 Cookie。';
+
+  @override
+  String get loggedOut => '已登出';
+
+  @override
+  String get onboardingTitle => '問卷引導';
+
+  @override
+  String get onboardingSubtitle =>
+      '目前專案已具備完整的問卷 API，Flutter 端先保留佔位頁，下一步可依 Taro 頁面繼續補齊。';
+
+  @override
+  String get goToHome => '進入首頁';
+
+  @override
+  String get unknown => '未填寫';
+
+  @override
+  String get authenticated => '已登入';
+
+  @override
+  String get notAuthenticated => '未登入';
+
+  @override
+  String get useTampon => '啟用棉條模組';
+
+  @override
+  String get refresh => '重新整理';
+
+  @override
+  String get loading => '載入中...';
+
+  @override
+  String get retry => '重試';
+
+  @override
+  String get guestGateTitle => '此頁面需要登入';
+
+  @override
+  String get guestGateDescription => '百科可直接瀏覽，記錄、分析與設定需要登入。';
+
+  @override
+  String get backToEncyclopedia => '返回百科';
+
+  @override
+  String get feedbackTitle => '意見回饋';
+
+  @override
+  String get feedbackType => '問題類型';
+
+  @override
+  String get feedbackBug => '功能異常';
+
+  @override
+  String get feedbackExperience => '使用體驗';
+
+  @override
+  String get feedbackFeature => '功能建議';
+
+  @override
+  String get feedbackContent => '內容回饋';
+
+  @override
+  String get feedbackOther => '其他';
+
+  @override
+  String get feedbackSubmitted => '提交成功';
+
+  @override
+  String get feedbackDraftRestored => '已還原上次的內容';
+
+  @override
+  String get feedbackDraftHint => '輸入時會自動儲存草稿';
+
+  @override
+  String feedbackDraftSaved(Object time) {
+    return '草稿已儲存 $time';
+  }
+
+  @override
+  String get feedbackDescription => '問題描述';
+
+  @override
+  String get feedbackDescriptionHint => '請說明操作步驟、預期結果與實際結果';
+
+  @override
+  String get feedbackSpecificHint => '描述越具體，越容易找出問題';
+
+  @override
+  String get feedbackMinimumHint => '至少輸入 5 個字';
+
+  @override
+  String get feedbackContact => '聯絡方式（選填）';
+
+  @override
+  String get feedbackContactHint => '電子郵件 / LINE / 手機';
+
+  @override
+  String get submitting => '提交中...';
+
+  @override
+  String get cycleDetail => '週期詳情';
+
+  @override
+  String get cycleShareCopied => '已複製週期分享路徑';
+
+  @override
+  String get cycleSummaryCopied => '已複製週期摘要';
+
+  @override
+  String get copyCycleSummary => '複製週期摘要';
+
+  @override
+  String get explanationLinkCopied => '已複製說明連結';
+
+  @override
+  String get dailyDetails => '每日明細';
+
+  @override
+  String get noBleedingDays => '此週期尚無出血日資料。';
+
+  @override
+  String get productSettlement => '用品統計';
+
+  @override
+  String get cycleLoadFailed => '週期詳情載入失敗';
+
+  @override
+  String daysAndVolume(Object days, Object volume) {
+    return '$days 天 · ${volume}mL';
+  }
+
+  @override
+  String dayDetails(Object clot, Object color, Object symptoms) {
+    return '顏色 $color · 血塊 $clot · 症狀 $symptoms';
+  }
+
+  @override
+  String get notRecorded => '未記錄';
+
+  @override
+  String get level => '程度';
+
+  @override
+  String get distribution => '分布';
+
+  @override
+  String get color => '顏色';
+
+  @override
+  String get clot => '血塊';
+
+  @override
+  String get distributionAbnormal => '分布異常';
+
+  @override
+  String get colorAbnormal => '顏色異常';
+
+  @override
+  String get clotAbnormal => '血塊異常';
+
+  @override
+  String get trendStable => '整體趨勢平穩';
+
+  @override
+  String summaryHighlights(Object highlights) {
+    return '重點：$highlights';
+  }
+
+  @override
+  String get encyclopediaTitle => '百科';
+
+  @override
+  String get encyclopediaSubtitle => '讀懂經血量、風險與變化。';
+
+  @override
+  String get encyclopediaNote => '健康筆記';
+
+  @override
+  String get encyclopediaHeroTitle => '把月經量說清楚';
+
+  @override
+  String get encyclopediaHeroBody => '經血量可以被理解，也可以被估算，它是一項真實的生理指標。';
+
+  @override
+  String get copiedLink => '已複製連結';
+
+  @override
+  String get collapse => '收合';
+
+  @override
+  String get expand => '展開';
+
+  @override
+  String get keyPoints => '重點';
+
+  @override
+  String get redFlags => '警訊';
+
+  @override
+  String get kbVitalTag => '精細管理';
+
+  @override
+  String get kbVitalTitle => '月經是一項生命徵象';
+
+  @override
+  String get kbVitalLead => '週期、經血量、顏色、疼痛與出血模式，都是身體發出的訊號。';
+
+  @override
+  String get kbVitalBody1 => '把月經視為每月一次的健康快照，能更早察覺經血過多、貧血風險或長期疼痛。';
+
+  @override
+  String get kbVitalBody2 => '持續記錄能把模糊的感受變成可比較、可與醫師討論的資料。';
+
+  @override
+  String get kbVitalBullet1 => '記錄是為了看清變化，別讓它變成焦慮';
+
+  @override
+  String get kbVitalBullet2 => '異常通常展現在趨勢，而非單日波動';
+
+  @override
+  String get kbVitalBullet3 => '清楚描述變化，更有助於判斷';
+
+  @override
+  String get kbNormalTag => '常識';
+
+  @override
+  String get kbNormalTitle => '了解正常範圍，更容易發現異常';
+
+  @override
+  String get kbNormalLead => '判斷月經是否正常，不能只看有沒有來。';
+
+  @override
+  String get kbNormalBody => '週期、經期天數、總量、血塊、顏色與疼痛應一起觀察，突然的變化更值得留意。';
+
+  @override
+  String get kbNormalBullet1 => '週期 21-35 天較常見，重點是自己的規律';
+
+  @override
+  String get kbNormalBullet2 => '經期多為 3-7 天，超過 8 天屬於經期延長，需留意';
+
+  @override
+  String get kbNormalBullet3 => '每個週期總量 20-80mL 較常見，明顯超出可能代表風險';
+
+  @override
+  String get kbNormalBullet4 => '經常出現大血塊、頭暈乏力或夜間外漏，都值得記錄';
+
+  @override
+  String get kbRiskTag => '風險';
+
+  @override
+  String get kbRiskTitle => '經血過多很容易被忽略';
+
+  @override
+  String get kbRiskLead => '量多不代表體質好，也不該硬撐。';
+
+  @override
+  String get kbRiskBody => '若需要頻繁更換用品、明顯影響睡眠或工作，或伴隨頭暈乏力，應及時留意。';
+
+  @override
+  String get kbRiskFlag1 => '連續數小時，每小時浸透 1 片衛生棉或棉條';
+
+  @override
+  String get kbRiskFlag2 => '夜間需起床更換，或同時疊加多種用品';
+
+  @override
+  String get kbRiskFlag3 => '經期超過 7 天且明顯影響生活';
+
+  @override
+  String get kbRiskFlag4 => '伴隨乏力、頭暈、心悸或呼吸急促';
+
+  @override
+  String get kbTrackTag => '自我檢查';
+
+  @override
+  String get kbTrackTitle => '建議穩定記錄 6 個面向';
+
+  @override
+  String get kbTrackLead => '少而精，形成趨勢就有價值。';
+
+  @override
+  String get kbTrackBody => '穩定記錄以下面向，就足以支援趨勢判斷與風險提示。';
+
+  @override
+  String get kbTrackBullet1 => '開始、結束日期與持續天數';
+
+  @override
+  String get kbTrackBullet2 => '每日經血量或用品更換頻率';
+
+  @override
+  String get kbTrackBullet3 => '顏色與血塊';
+
+  @override
+  String get kbTrackBullet4 => '疼痛程度與是否用藥';
+
+  @override
+  String get kbTrackBullet5 => '是否有非經期出血';
+
+  @override
+  String get kbTrackBullet6 => '精力與睡眠變化';
+
+  @override
+  String get homeSubtitleActive => '按日記錄，草稿自動儲存。';
+
+  @override
+  String get firstDayGuide => '已定位到最近一次的開始日，建議先補記這一天。';
+
+  @override
+  String get earliestDateReached => '已到最早日期';
+
+  @override
+  String get todayReached => '已經是今天';
+
+  @override
+  String deletedEvent(Object target) {
+    return '已刪除$target';
+  }
+
+  @override
+  String get undo => '復原';
+
+  @override
+  String get editEvent => '編輯事件';
+
+  @override
+  String get padType => '衛生棉類型';
+
+  @override
+  String get tamponModel => '棉條型號';
+
+  @override
+  String get clotType => '血塊類型';
+
+  @override
+  String get smallClot => '小血塊';
+
+  @override
+  String get largeClot => '大血塊';
+
+  @override
+  String get delete => '刪除';
+
+  @override
+  String get saveChanges => '儲存變更';
+
+  @override
+  String get recordSaved => '記錄已儲存';
+
+  @override
+  String get recordSaveFailedDraftKept => '提交失敗，變更已保留在本機草稿';
+
+  @override
+  String get recentDays => '最近 14 天';
+
+  @override
+  String get dateStripHint => '點日期切換；圓點代表顏色，數字代表總量。';
+
+  @override
+  String get previousDay => '前一天';
+
+  @override
+  String get nextDay => '後一天';
+
+  @override
+  String get today => '今天';
+
+  @override
+  String get switching => '切換中';
+
+  @override
+  String get todayLimit => '已到今天';
+
+  @override
+  String get markColorAndClots => '標記顏色與血塊';
+
+  @override
+  String get colorAndSymptoms => '顏色與症狀';
+
+  @override
+  String get addSmallClot => '+ 小血塊';
+
+  @override
+  String get addLargeClot => '+ 大血塊';
+
+  @override
+  String get recordedItems => '已記錄項目';
+
+  @override
+  String get todayRecords => '今日記錄';
+
+  @override
+  String get noRecordsToday => '今天還沒有記錄。';
+
+  @override
+  String get saveRecord => '儲存記錄';
+
+  @override
+  String get synced => '已同步';
+
+  @override
+  String symptomEvent(Object name) {
+    return '症狀 · $name';
+  }
+
+  @override
+  String padEvent(Object type, Object volume) {
+    return '衛生棉 · $type · ${volume}mL';
+  }
+
+  @override
+  String tamponEvent(Object model, Object volume) {
+    return '棉條 · $model · ${volume}mL';
+  }
+
+  @override
+  String quotedEvent(Object name) {
+    return '「$name」';
+  }
+
+  @override
+  String get symptom => '症狀';
+
+  @override
+  String get padRecord => '衛生棉記錄';
+
+  @override
+  String get tamponRecord => '棉條記錄';
+
+  @override
+  String get colorPink => '粉紅';
+
+  @override
+  String get colorRed => '紅';
+
+  @override
+  String get colorRust => '鏽紅';
+
+  @override
+  String get colorDark => '深紅';
+
+  @override
+  String get colorBrown => '褐';
+
+  @override
+  String get draftPending => '草稿未提交';
+
+  @override
+  String todayTotal(Object volume) {
+    return '今日總量 ${volume}mL';
+  }
+
+  @override
+  String get realtimeVolumeHidden => '即時經血量已隱藏';
+
+  @override
+  String get clotEstimate => '血塊估算';
+
+  @override
+  String get syncing => '正在同步';
+
+  @override
+  String draftSavedAt(Object time) {
+    return '草稿已儲存 $time';
+  }
+
+  @override
+  String syncedAt(Object time) {
+    return '已同步 $time';
+  }
+
+  @override
+  String get cloudRecord => '目前為雲端記錄';
+
+  @override
+  String get quickInput => '快速輸入';
+
+  @override
+  String get additionalInput => '補充輸入';
+
+  @override
+  String get precisionInputHint => '拖曳選擇更精確的 mL 值。';
+
+  @override
+  String get quickInputHint => '點擊預設值快速新增。';
+
+  @override
+  String addVolume(Object volume) {
+    return '新增 ${volume}mL';
+  }
+
+  @override
+  String get tapToAdd => '點按新增';
+
+  @override
+  String get reviewBeforeSubmit => '提交前確認';
+
+  @override
+  String get submitAndStart => '提交並開始記錄';
+
+  @override
+  String completedProgress(Object current, Object total) {
+    return '已完成 $current/$total';
+  }
+
+  @override
+  String get previousQuestion => '上一題';
+
+  @override
+  String get skip => '略過';
+
+  @override
+  String get nextQuestion => '下一題';
+
+  @override
+  String get submittingShort => '提交中';
+
+  @override
+  String get searchAndSelect => '搜尋並選擇';
+
+  @override
+  String get uncertain => '不確定';
+
+  @override
+  String get uncertainOrForgot => '不確定 / 記不清楚';
+
+  @override
+  String get preferNotToSay => '不願透露';
+
+  @override
+  String get selectDate => '選擇日期';
+
+  @override
+  String get exactDate => '具體日期';
+
+  @override
+  String get yearMonthOnly => '只記得年月';
+
+  @override
+  String get year => '年';
+
+  @override
+  String get month => '月';
+
+  @override
+  String get analysisSubtitleActive => '查看風險與週期變化。';
+
+  @override
+  String loadFailedWithError(Object error) {
+    return '載入失敗：$error';
+  }
+
+  @override
+  String get priorityRisks => '重點風險';
+
+  @override
+  String get allCycles => '所有週期';
+
+  @override
+  String get cycles => '週期';
+
+  @override
+  String get noCycles => '目前還沒有可分析的週期。';
+
+  @override
+  String get moreCycles => '更多週期';
+
+  @override
+  String get riskLinkCopied => '已複製說明連結';
+
+  @override
+  String get sharing => '分享中...';
+
+  @override
+  String get share => '分享';
+
+  @override
+  String get scoreUnit => '分';
+
+  @override
+  String get regularity => '規律性';
+
+  @override
+  String get recentCycle => '最近週期';
+
+  @override
+  String cycleTimelineItem(
+    Object days,
+    Object interval,
+    Object start,
+    Object volume,
+  ) {
+    return '$start · $days 天 · ${volume}mL$interval';
+  }
+
+  @override
+  String cycleInterval(Object days) {
+    return ' · 間隔 $days 天';
+  }
+
+  @override
+  String get sourceAcogVital => 'ACOG：月經是生命徵象';
+
+  @override
+  String get sourceMayoCycle => 'Mayo Clinic：月經週期基礎';
+
+  @override
+  String get sourceCdcHeavy => 'CDC：經血過多';
+
+  @override
+  String get sourceNhsHeavy => 'NHS：經血過多';
+
+  @override
+  String get sourceMayoHeavy => 'Mayo Clinic：經血過多';
+
+  @override
+  String get sourceWhoEndometriosis => 'WHO：子宮內膜異位症';
+
+  @override
+  String get ritualRecordSavedTitle => '已記錄';
+
+  @override
+  String get ritualRecordSavedBody => '今天的身體資料已安全儲存。';
+
+  @override
+  String get ritualFirstRecordTitle => '完成第一筆記錄';
+
+  @override
+  String get ritualFirstRecordBody => '這是你身體資料的起點。持續記錄，規律會慢慢浮現。';
+
+  @override
+  String get ritualOnboardingTitle => '身體檔案已建立';
+
+  @override
+  String get ritualOnboardingBody => '接下來，每一次記錄都會讓你更了解自己。';
 }

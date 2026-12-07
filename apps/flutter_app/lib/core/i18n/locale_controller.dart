@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../session/session_controller.dart';
+import 'app_locales.dart';
 
 class LocaleState {
   const LocaleState(this.locale);
@@ -22,19 +23,14 @@ class LocaleController extends Notifier<LocaleState> {
 
   Future<void> _restore() async {
     final storage = await ref.read(appStorageProvider.future);
-    final localeCode = storage.getLocaleCode();
-    if (localeCode == null || localeCode.isEmpty) {
-      state = const LocaleState(null);
-      return;
-    }
-    state = LocaleState(Locale(localeCode));
+    final language = appLanguageForTag(storage.getLocaleCode());
+    state = LocaleState(language?.locale);
   }
 
-  Future<void> setLocale(String? languageCode) async {
+  /// [tag] is an [AppLanguage.tag]; `null` follows the system language.
+  Future<void> setLocale(String? tag) async {
     final storage = await ref.read(appStorageProvider.future);
-    await storage.setLocaleCode(languageCode);
-    state = languageCode == null
-        ? const LocaleState(null)
-        : LocaleState(Locale(languageCode));
+    await storage.setLocaleCode(tag);
+    state = LocaleState(appLanguageForTag(tag)?.locale);
   }
 }

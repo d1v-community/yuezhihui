@@ -1,23 +1,28 @@
 import 'package:flutter/widgets.dart';
 
+import '../../../l10n/content/app_content.dart';
+
 typedef QuestionJson = Map<String, dynamic>;
+
+// Question copy is authored in Simplified Chinese below; translations live in
+// lib/l10n/content/json/<tag>.json under `q.<id>.title|note|placeholder` and
+// `q.<id>.opt.<value>` keys.
 
 String localizedQuestionTitle(BuildContext context, String id) {
   final original = questionDef(id)['title']?.toString() ?? id;
-  if (Localizations.localeOf(context).languageCode != 'en') return original;
-  return _englishQuestionTitles[id] ?? original;
+  return contentText(context, 'q.$id.title') ?? original;
 }
 
 String? localizedQuestionNote(BuildContext context, String id) {
   final original = questionDef(id)['note']?.toString();
-  if (Localizations.localeOf(context).languageCode != 'en') return original;
-  return _englishQuestionNotes[id] ?? original;
+  if (original == null) return null;
+  return contentText(context, 'q.$id.note') ?? original;
 }
 
 String? localizedQuestionPlaceholder(BuildContext context, String id) {
   final original = questionDef(id)['placeholder']?.toString();
-  if (Localizations.localeOf(context).languageCode != 'en') return original;
-  return original == null ? null : 'Enter details';
+  if (original == null) return null;
+  return contentText(context, 'q.$id.placeholder') ?? original;
 }
 
 String? localizedQuestionOptionLabel(
@@ -26,226 +31,10 @@ String? localizedQuestionOptionLabel(
   Map<String, dynamic> option,
 ) {
   final original = option['label']?.toString();
-  if (original == null ||
-      Localizations.localeOf(context).languageCode != 'en') {
-    return original;
-  }
+  if (original == null) return null;
   final value = option['value']?.toString() ?? '';
-  return _englishOptionLabels['$id:$value'] ??
-      _commonEnglishOptionLabels[value] ??
-      _englishValueLabels[value] ??
-      _humanizeOptionValue(value);
+  return contentText(context, 'q.$id.opt.$value') ?? original;
 }
-
-String _humanizeOptionValue(String value) {
-  if (value.isEmpty) return value;
-  final words = value.replaceAll('_', ' ');
-  return '${words[0].toUpperCase()}${words.substring(1)}';
-}
-
-const _englishQuestionTitles = <String, String>{
-  'A0_consent_research': 'Allow anonymized answers to be used for research?',
-  'B1_birth_date': 'What is your date of birth?',
-  'B2_region_level': 'What type of area do you live in?',
-  'C1_menarche_ever': 'Have you had your first period?',
-  'C6_menarche_age_band': 'About how old were you at your first period?',
-  'C3_menses_last_3m': 'Have you had menstrual bleeding in the past 3 months?',
-  'C5_amenorrhea_reason': 'What is the main reason for absent periods?',
-  'C4_amenorrhea_ever_3m': 'Have you ever missed periods for 3+ months?',
-  'C2_current_status': 'Which menstrual stage best describes you now?',
-  'D1_period_length_days': 'How many days does a period usually last?',
-  'D2_cycle_regularity': 'Are your cycles usually regular?',
-  'D3_cycle_length_days': 'What is your recent average cycle length?',
-  'D4_irregular_patterns': 'How are your cycles irregular?',
-  'D5_last_period_start': 'When did your last period start?',
-  'E1_products': 'Which menstrual products did you use most recently?',
-  'E1_pad_brand': 'Which pad brands do you usually use?',
-  'E1_pad_brand_other_text': 'Other pad brand',
-  'E1_tampon_brand': 'Which tampon brands do you usually use?',
-  'E1_tampon_brand_other_text': 'Other tampon brand',
-  'E1_cup_brand': 'Which cup brands do you usually use?',
-  'E1_cup_brand_other_text': 'Other cup brand',
-  'E1_disc_brand': 'Which disc brands do you usually use?',
-  'E1_disc_brand_other_text': 'Other disc brand',
-  'E1_period_underwear_brand': 'Which period-underwear brands do you use?',
-  'E1_period_underwear_brand_other_text': 'Other period-underwear brand',
-  'E1_other_product_text': 'Other menstrual product',
-  'E2_change_frequency_peak':
-      'On heavy days, how often do you change products?',
-  'E3_clots_leakage': 'Have you noticed clots or leakage?',
-  'F1_health_conditions': 'Do any of these health conditions apply?',
-  'F2_condition_source': 'How were these conditions identified?',
-  'F2_condition_source_unknown_text': 'Add context if helpful',
-  'M1_pregnancy_possible': 'Could you be pregnant?',
-  'M1_pregnancy_test': 'Have you taken a pregnancy test?',
-  'M2_iron_deficiency_confirm':
-      'Have you been told you have iron deficiency or anemia?',
-  'M3_iron_treatment': 'Are you receiving iron treatment?',
-  'G1_bleeding_history_multi':
-      'Have you experienced any of these bleeding patterns?',
-  'H1_contraception_methods': 'Which contraception methods do you use?',
-  'H2_pregnancy_history': 'Have you ever been pregnant?',
-  'H3_pregnancy_count_band': 'How many pregnancies have you had?',
-  'H4_birth_history': 'Have you given birth?',
-  'H5_abortion_history': 'Have you had a miscarriage or abortion?',
-  'I1_height_cm': 'What is your height in cm?',
-  'I2_weight_kg': 'What is your weight in kg?',
-  'J1_know_mbl': 'Do you know your menstrual blood volume?',
-  'J2_mbl_band': 'Which volume range fits best?',
-  'J3_mbl_subjective': 'How would you describe your usual flow?',
-};
-
-const _englishQuestionNotes = <String, String>{
-  'B1_birth_date':
-      'Choose an exact date, year and month, not sure, or prefer not to say.',
-  'D5_last_period_start': 'Used as the default tracking date after onboarding.',
-};
-
-const _commonEnglishOptionLabels = <String, String>{
-  'yes': 'Yes',
-  'no': 'No',
-  'unknown': 'Not sure',
-  'no_answer': 'Prefer not to say',
-  'other': 'Other',
-  'none': 'None',
-  'agree': 'Agree',
-  'disagree': 'Disagree',
-  'regular': 'Mostly regular',
-  'irregular': 'Irregular',
-  'pad': 'Pads / liners',
-  'tampon': 'Tampons',
-  'cup': 'Menstrual cup',
-  'disc': 'Menstrual disc',
-  'period_underwear': 'Period underwear',
-};
-
-const _englishOptionLabels = <String, String>{
-  'B2_region_level:tier1': 'Large city',
-  'B2_region_level:tier2': 'Medium city',
-  'B2_region_level:tier3': 'Small city / county',
-  'B2_region_level:rural': 'Town / rural area',
-  'B2_region_level:overseas': 'Outside China',
-  'C1_menarche_ever:yes': 'Yes',
-  'C1_menarche_ever:no': 'Not yet',
-  'C5_amenorrhea_reason:pregnancy': 'Pregnancy',
-  'C5_amenorrhea_reason:postpartum_lactation': 'Postpartum / breastfeeding',
-  'C5_amenorrhea_reason:hormone_medication':
-      'Hormonal medication / contraception',
-  'C5_amenorrhea_reason:surgery': 'Surgery / treatment',
-  'C5_amenorrhea_reason:disease': 'Health condition',
-  'C5_amenorrhea_reason:weight_stress': 'Weight change / stress / routine',
-  'C5_amenorrhea_reason:other_known': 'Other known reason',
-  'C2_current_status:menstruating': 'Still menstruating',
-  'C2_current_status:perimenopause': 'Perimenopause',
-  'C2_current_status:menopause': 'Menopause',
-  'D4_irregular_patterns:often_early': 'Often early',
-  'D4_irregular_patterns:often_late': 'Often late',
-  'D4_irregular_patterns:vary_a_lot': 'Cycle length varies a lot',
-  'D4_irregular_patterns:spotting': 'Spotting / irregular bleeding',
-  'D4_irregular_patterns:sometimes_amenorrhea_3m':
-      'Occasionally absent for 3+ months',
-  'D4_irregular_patterns:flow_varies': 'Flow varies a lot',
-  'E1_products:period_underwear': 'Period underwear',
-  'E2_change_frequency_peak:lt_1h': 'Less than 1 hour',
-  'E2_change_frequency_peak:1_2h': 'Every 1-2 hours',
-  'E2_change_frequency_peak:2_4h': 'Every 2-4 hours',
-  'E2_change_frequency_peak:gt_4h': 'More than 4 hours',
-  'J3_mbl_subjective:light': 'Light',
-  'J3_mbl_subjective:normal': 'Moderate',
-  'J3_mbl_subjective:heavy': 'Heavy',
-};
-
-const _englishValueLabels = <String, String>{
-  'sofy': 'SOFY',
-  'space7': 'Space7',
-  'whisper': 'Whisper',
-  'kotex': 'Kotex',
-  'freemore': 'FreeMore',
-  'laurier': 'Laurier',
-  'beishute': 'Beishute',
-  'jieting': 'Jieting',
-  'taotao': 'Taotao',
-  'nais_princess': 'Nais Princess',
-  'libresse': 'Libresse',
-  'various': 'Various / no fixed brand',
-  'tampax': 'TAMPAX',
-  'playtex': 'Playtex',
-  'bluetex': 'Bluetex',
-  'tmaxx': 'Tmaxx',
-  'femme': 'Femme',
-  'large_clots': 'Large clots',
-  'night_leak': 'Overnight leaks',
-  'double_protection': 'Needs double protection',
-  'fatigue_dizzy': 'Fatigue / dizziness',
-  'doctor_dx': 'Diagnosed by a clinician',
-  'doctor_suspect': 'Suggested by a clinician / under evaluation',
-  'self_judgement': 'Self-assessed',
-  'mixed': 'Mixed sources',
-  'possible': 'Possible',
-  'impossible': 'Unlikely',
-  'condom': 'Condom',
-  'coc': 'Combined oral contraceptive',
-  'progestin_only': 'Progestin-only method',
-  'iud': 'IUD',
-  'sterilization': 'Sterilization',
-  'never': 'Never',
-  'ever': 'Previously pregnant',
-  'pregnant_now': 'Currently pregnant',
-  'vaginal': 'Mainly vaginal birth',
-  'c_section': 'Mainly C-section',
-  'both': 'Both',
-  'spontaneous': 'Miscarriage',
-  'induced': 'Induced abortion',
-  'light': 'Light',
-  'normal': 'Moderate',
-  'heavy': 'Heavy',
-  '血友病家族史': 'Family history of hemophilia',
-  '月经过多': 'Heavy menstrual bleeding',
-  '月经过少': 'Light periods',
-  '子宫内膜异位症': 'Endometriosis',
-  '子宫肌瘤': 'Uterine fibroids',
-  '子宫腺肌症': 'Adenomyosis',
-  '痛经': 'Period pain',
-  '经前期综合征（PMS）': 'Premenstrual syndrome (PMS)',
-  '子宫息肉': 'Uterine polyps',
-  '子宫内膜增生': 'Endometrial hyperplasia',
-  '子宫畸形': 'Uterine anomaly',
-  '多囊卵巢综合征': 'PCOS',
-  '青春期排卵障碍': 'Adolescent ovulatory dysfunction',
-  '围绝经期排卵障碍': 'Perimenopausal ovulatory dysfunction',
-  '月经不规律': 'Irregular periods',
-  '经期过长': 'Long periods',
-  '经期过短': 'Short periods',
-  '月经频发': 'Frequent periods',
-  '月经稀发': 'Infrequent periods',
-  '非经期出血': 'Bleeding between periods',
-  '黄体功能不足': 'Luteal phase deficiency',
-  '功能性子宫出血': 'Dysfunctional uterine bleeding',
-  '卵巢早衰': 'Premature ovarian insufficiency',
-  '激素紊乱': 'Hormonal imbalance',
-  '甲亢或甲减': 'Thyroid disorder',
-  '糖尿病或胰岛素抵抗': 'Diabetes or insulin resistance',
-  '乳腺增生': 'Benign breast changes',
-  '乳腺癌、卵巢癌或子宫内膜癌': 'Breast, ovarian, or endometrial cancer',
-  '有激素相关肿瘤家族史': 'Family history of hormone-related cancer',
-  '盆腔炎': 'Pelvic inflammatory disease',
-  '子宫内膜炎': 'Endometritis',
-  '缺铁性贫血': 'Iron-deficiency anemia',
-  '地中海贫血': 'Thalassemia',
-  '血管性血友病家族史': 'Family history of von Willebrand disease',
-  '血小板减少': 'Thrombocytopenia',
-  '罕见凝血因子缺乏家族史': 'Family history of clotting-factor deficiency',
-  '其它': 'Other',
-  '鼻出血较频繁或一次持续较久（如 >10 分钟）': 'Frequent or prolonged nosebleeds',
-  '不明原因淤青较多或面积较大': 'Frequent or large unexplained bruises',
-  '小伤口出血时间明显较长': 'Prolonged bleeding from small cuts',
-  '刷牙/口腔出血较频繁': 'Frequent gum or mouth bleeding',
-  '拔牙后出血较久或需要就医处理': 'Prolonged bleeding after dental work',
-  '手术/外伤后出血较多或需要额外止血处理': 'Heavy bleeding after surgery or injury',
-  '分娩后出血偏多或需要医疗处理': 'Heavy bleeding after delivery',
-  '都没有': 'None',
-  '不确定': 'Not sure',
-};
 
 const onboardingQuestionOrder = [
   "A0_consent_research",
@@ -318,14 +107,32 @@ final onboardingQuestionDefs = {
     "type": "single",
     "title": "您的常住地区大致是？（非精确地址）",
     "required": false,
+    "note": "选择中国大陆后，可再选择所在城市类型（可选）。",
+    "subTitle": "所在城市类型（可选）",
+    // Top-level options are world regions. Options with `parent` are an
+    // optional second level shown after the parent is picked; their values
+    // (tier1…rural) are kept from the original China-only question so older
+    // answers stay valid. `hidden` options are legacy values that are only
+    // used to label existing answers.
     "options": [
-      {"value": "tier1", "label": "一线/新一线城市"},
-      {"value": "tier2", "label": "二线城市"},
-      {"value": "tier3", "label": "三线及以下/县城"},
-      {"value": "rural", "label": "乡镇/农村"},
-      {"value": "overseas", "label": "海外"},
+      {"value": "cn_mainland", "label": "中国大陆"},
+      {"value": "hk_mo_tw", "label": "中国港澳台"},
+      {"value": "east_asia", "label": "东亚其他地区（日本、韩国、蒙古等）"},
+      {"value": "southeast_asia", "label": "东南亚"},
+      {"value": "south_asia", "label": "南亚"},
+      {"value": "central_west_asia", "label": "中亚/西亚（中东）"},
+      {"value": "europe", "label": "欧洲"},
+      {"value": "north_america", "label": "北美洲"},
+      {"value": "latin_america", "label": "拉丁美洲及加勒比"},
+      {"value": "africa", "label": "非洲"},
+      {"value": "oceania", "label": "大洋洲"},
       {"value": "unknown", "label": "不确定"},
       {"value": "no_answer", "label": "不愿透露"},
+      {"value": "tier1", "label": "一线/新一线城市", "parent": "cn_mainland"},
+      {"value": "tier2", "label": "二线城市", "parent": "cn_mainland"},
+      {"value": "tier3", "label": "三线及以下/县城", "parent": "cn_mainland"},
+      {"value": "rural", "label": "乡镇/农村", "parent": "cn_mainland"},
+      {"value": "overseas", "label": "海外", "hidden": true},
     ],
   },
   "C1_menarche_ever": {
@@ -404,7 +211,7 @@ final onboardingQuestionDefs = {
     "options": [
       {"value": "menstruating", "label": "仍在来月经"},
       {"value": "perimenopause", "label": "围绝经期（经量/周期开始明显变化，但尚未连续 12 个月停经）"},
-      {"value": "menopause", "label": "已绝经（连续 12 个月及以上未月经，非怀孕/哺乳）"},
+      {"value": "menopause", "label": "已绝经（连续 12 个月及以上无月经，非怀孕/哺乳）"},
       {"value": "uncertain", "label": "不确定"},
     ],
   },
@@ -682,8 +489,8 @@ final onboardingQuestionDefs = {
       {"value": "月经稀发", "label": "月经稀发"},
       {"value": "非经期出血", "label": "非经期出血"},
       {"value": "黄体功能不足", "label": "黄体功能不足"},
-      {"value": "功能性子宫出血", "label": "功能性子宫出血"},
-      {"value": "卵巢早衰", "label": "卵巢早衰"},
+      {"value": "功能性子宫出血", "label": "异常子宫出血（原称“功能性子宫出血”）"},
+      {"value": "卵巢早衰", "label": "早发性卵巢功能不全（卵巢早衰）"},
       {"value": "激素紊乱", "label": "激素紊乱"},
       {"value": "甲亢或甲减", "label": "甲亢或甲减"},
       {"value": "糖尿病或胰岛素抵抗", "label": "糖尿病或胰岛素抵抗"},
@@ -699,7 +506,7 @@ final onboardingQuestionDefs = {
       {"value": "罕见凝血因子缺乏家族史", "label": "罕见凝血因子缺乏家族史"},
       {"value": "其它", "label": "其它（可在下一步补充）"},
     ],
-    "note": "实现建议：支持搜索 + Tag 展示（本阶段先用多选列表）。",
+    "note": "可多选。",
   },
   "F2_condition_source": {
     "id": "F2_condition_source",

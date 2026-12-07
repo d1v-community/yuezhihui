@@ -5,7 +5,34 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_de.dart';
+import 'app_localizations_el.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fa.dart';
+import 'app_localizations_fil.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_he.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_nl.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ro.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_sv.dart';
+import 'app_localizations_sw.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_vi.dart';
 import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
@@ -94,8 +121,36 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('de'),
+    Locale('el'),
     Locale('en'),
+    Locale('es'),
+    Locale('fa'),
+    Locale('fil'),
+    Locale('fr'),
+    Locale('he'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('ms'),
+    Locale('nl'),
+    Locale('pl'),
+    Locale('pt'),
+    Locale('ro'),
+    Locale('ru'),
+    Locale('sv'),
+    Locale('sw'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('uk'),
+    Locale('ur'),
+    Locale('vi'),
     Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
   /// No description provided for @appTitle.
@@ -1331,7 +1386,7 @@ abstract class AppLocalizations {
   /// No description provided for @encyclopediaHeroBody.
   ///
   /// In zh, this message translates to:
-  /// **'经量不是主观感受，而是可理解、可估算的生理指标。'**
+  /// **'经量可以被理解，也可以被估算，它是一项真实的生理指标。'**
   String get encyclopediaHeroBody;
 
   /// No description provided for @copiedLink.
@@ -1397,7 +1452,7 @@ abstract class AppLocalizations {
   /// No description provided for @kbVitalBullet1.
   ///
   /// In zh, this message translates to:
-  /// **'记录是为了掌握变化，不是制造焦虑'**
+  /// **'记录是为了看清变化，别让它变成焦虑'**
   String get kbVitalBullet1;
 
   /// No description provided for @kbVitalBullet2.
@@ -1445,7 +1500,7 @@ abstract class AppLocalizations {
   /// No description provided for @kbNormalBullet2.
   ///
   /// In zh, this message translates to:
-  /// **'经期 3-8 天较常见，超过 7 天且量多需关注'**
+  /// **'经期多为 3-7 天，超过 8 天属于经期延长，需关注'**
   String get kbNormalBullet2;
 
   /// No description provided for @kbNormalBullet3.
@@ -2142,6 +2197,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'WHO：子宫内膜异位症'**
   String get sourceWhoEndometriosis;
+
+  /// No description provided for @ritualRecordSavedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已记录'**
+  String get ritualRecordSavedTitle;
+
+  /// No description provided for @ritualRecordSavedBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天的身体数据已安全保存。'**
+  String get ritualRecordSavedBody;
+
+  /// No description provided for @ritualFirstRecordTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一条记录完成'**
+  String get ritualFirstRecordTitle;
+
+  /// No description provided for @ritualFirstRecordBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'这是你身体数据的起点。坚持记录，规律会慢慢浮现。'**
+  String get ritualFirstRecordBody;
+
+  /// No description provided for @ritualOnboardingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'身体档案已建立'**
+  String get ritualOnboardingTitle;
+
+  /// No description provided for @ritualOnboardingBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'接下来，每一次记录都会让你更了解自己。'**
+  String get ritualOnboardingBody;
 }
 
 class _AppLocalizationsDelegate
@@ -2154,18 +2245,113 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'de',
+    'el',
+    'en',
+    'es',
+    'fa',
+    'fil',
+    'fr',
+    'he',
+    'hi',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'ms',
+    'nl',
+    'pl',
+    'pt',
+    'ro',
+    'ru',
+    'sv',
+    'sw',
+    'th',
+    'tr',
+    'uk',
+    'ur',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'de':
+      return AppLocalizationsDe();
+    case 'el':
+      return AppLocalizationsEl();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fa':
+      return AppLocalizationsFa();
+    case 'fil':
+      return AppLocalizationsFil();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'he':
+      return AppLocalizationsHe();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'nl':
+      return AppLocalizationsNl();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ro':
+      return AppLocalizationsRo();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'sv':
+      return AppLocalizationsSv();
+    case 'sw':
+      return AppLocalizationsSw();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
     case 'zh':
       return AppLocalizationsZh();
   }

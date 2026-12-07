@@ -9,6 +9,7 @@ import '../../features/onboarding/data/onboarding_api.dart';
 import '../../features/share/data/share_api.dart';
 import '../../features/user/data/user_api.dart';
 import '../config/app_config.dart';
+import '../demo/demo_api.dart';
 import '../network/api_client.dart';
 import '../storage/app_storage.dart';
 
@@ -138,7 +139,7 @@ class SessionController extends Notifier<SessionState> {
       clearError: true,
     );
     final storage = await ref.read(appStorageProvider.future);
-    final token = storage.getAuthToken();
+    final token = DemoApi.enabled ? 'demo' : storage.getAuthToken();
     if (token == null || token.isEmpty) {
       state = state.copyWith(
         status: SessionStatus.loggedOut,

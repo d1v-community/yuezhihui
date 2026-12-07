@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/session/session_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/analysis_api.dart';
+import '../../../l10n/content/app_content.dart';
 
 final cycleDetailProvider = FutureProvider.family<AnalysisCycleDetail, int>((
   ref,
@@ -71,7 +72,11 @@ class CycleDetailPage extends ConsumerWidget {
                       spacing: 8,
                       runSpacing: 8,
                       children: [
-                        for (final label in _focusHighlights(l10n, data))
+                        for (final label in _focusHighlights(
+                          context,
+                          l10n,
+                          data,
+                        ))
                           Chip(label: Text(label)),
                       ],
                     ),
@@ -79,7 +84,9 @@ class CycleDetailPage extends ConsumerWidget {
                     FilledButton.tonalIcon(
                       onPressed: () async {
                         await Clipboard.setData(
-                          ClipboardData(text: _buildCycleSummary(l10n, data)),
+                          ClipboardData(
+                            text: _buildCycleSummary(context, l10n, data),
+                          ),
                         );
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -97,7 +104,7 @@ class CycleDetailPage extends ConsumerWidget {
                         for (final item in [
                           (
                             l10n.level,
-                            _localizedCycleText(
+                            localizedServerText(
                               context,
                               data.cycle.levelStatus,
                             ),
@@ -105,7 +112,7 @@ class CycleDetailPage extends ConsumerWidget {
                           ),
                           (
                             l10n.distribution,
-                            _localizedCycleText(
+                            localizedServerText(
                               context,
                               data.cycle.distributionStatus,
                             ),
@@ -113,7 +120,7 @@ class CycleDetailPage extends ConsumerWidget {
                           ),
                           (
                             l10n.color,
-                            _localizedCycleText(
+                            localizedServerText(
                               context,
                               data.cycle.colorStatus,
                             ),
@@ -121,12 +128,12 @@ class CycleDetailPage extends ConsumerWidget {
                           ),
                           (
                             l10n.clot,
-                            _localizedCycleText(context, data.cycle.clotStatus),
+                            localizedServerText(context, data.cycle.clotStatus),
                             data.cycle.clotLink,
                           ),
                         ])
                           ActionChip(
-                            label: Text('${item.$1}${item.$2}'),
+                            label: Text('${item.$1} · ${item.$2}'),
                             onPressed: () async {
                               await Clipboard.setData(
                                 ClipboardData(text: item.$3),
@@ -164,17 +171,18 @@ class CycleDetailPage extends ConsumerWidget {
                         contentPadding: EdgeInsets.zero,
                         title: Text('D${day.dayIndex} · ${day.date}'),
                         subtitle: Text(
+                          // Generated parameters are sorted: clot, color, symptoms.
                           l10n.dayDetails(
-                            _localizedCycleText(
-                              context,
-                              day.dayColor ?? l10n.notRecorded,
-                            ),
-                            _localizedCycleText(context, day.clotLevel),
-                            day.symptoms
-                                .map(
-                                  (item) => _localizedCycleText(context, item),
-                                )
-                                .join(', '),
+                            localizedServerText(context, day.clotLevel),
+                            _dayColorLabel(l10n, day.dayColor),
+                            day.symptoms.isEmpty
+                                ? localizedServerText(context, '无')
+                                : day.symptoms
+                                      .map(
+                                        (item) =>
+                                            localizedServerText(context, item),
+                                      )
+                                      .join(', '),
                           ),
                         ),
                         trailing: Text(
@@ -201,7 +209,7 @@ class CycleDetailPage extends ConsumerWidget {
                       for (final text in data.settlementTexts)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
-                          child: Text(_localizedCycleText(context, text)),
+                          child: Text(localizedServerText(context, text)),
                         ),
                     ],
                   ),
@@ -241,12 +249,13 @@ class CycleDetailPage extends ConsumerWidget {
   }
 
   List<String> _focusHighlights(
+    BuildContext context,
     AppLocalizations l10n,
     AnalysisCycleDetail detail,
   ) {
     final tags = <String>[];
     if (detail.cycle.levelStatus.isNotEmpty) {
-      tags.add(detail.cycle.levelStatus);
+      tags.add(localizedServerText(context, detail.cycle.levelStatus));
     }
     if (detail.cycle.distributionStatus == '异常') {
       tags.add(l10n.distributionAbnormal);
@@ -263,32 +272,26 @@ class CycleDetailPage extends ConsumerWidget {
     return tags;
   }
 
-  String _buildCycleSummary(AppLocalizations l10n, AnalysisCycleDetail detail) {
-    final abnormal = _focusHighlights(l10n, detail).join(', ');
+  String _buildCycleSummary(
+    BuildContext context,
+    AppLocalizations l10n,
+    AnalysisCycleDetail detail,
+  ) {
+    final abnormal = _focusHighlights(context, l10n, detail).join(', ');
     return '${detail.cycle.startDate} ~ ${detail.cycle.endDate}'
         '\n${l10n.daysAndVolume(detail.cycle.daysCount, detail.cycle.totalVolumeMl.toStringAsFixed(0))}'
         '\n${l10n.summaryHighlights(abnormal)}';
   }
 }
 
-String _localizedCycleText(BuildContext context, String value) {
-  if (Localizations.localeOf(context).languageCode != 'en') return value;
-  return const {
-        '异常': 'Flagged',
-        '正常': 'Normal',
-        '偏高': 'High',
-        '较高': 'Elevated',
-        '偏低': 'Low',
-        '平稳': 'Stable',
-        '未记录': 'Not recorded',
-        '小血块': 'Small clot',
-        '大血块': 'Large clot',
-        '无': 'None',
-        '粉': 'Pink',
-        '红': 'Red',
-        '锈红': 'Rust',
-        '深红': 'Dark red',
-        '棕': 'Brown',
-      }[value] ??
-      value;
+String _dayColorLabel(AppLocalizations l10n, String? color) {
+  return switch (color) {
+    'pink' => l10n.colorPink,
+    'red' => l10n.colorRed,
+    'rust' => l10n.colorRust,
+    'dark' => l10n.colorDark,
+    'brown' => l10n.colorBrown,
+    null || '' => l10n.notRecorded,
+    final other => other,
+  };
 }

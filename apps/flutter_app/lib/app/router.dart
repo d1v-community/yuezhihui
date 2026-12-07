@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/demo/demo_api.dart';
 import '../core/session/session_controller.dart';
 import '../features/analysis/presentation/analysis_page.dart';
 import '../features/analysis/presentation/cycle_detail_page.dart';
@@ -25,7 +26,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   const publicPaths = {'/login', '/doc', '/encyclopedia'};
   const guestAllowedPaths = {'/login', '/doc', '/encyclopedia', '/guest-gate'};
   return GoRouter(
-    initialLocation: '/encyclopedia',
+    initialLocation: DemoApi.initialRoute ?? '/encyclopedia',
     refreshListenable: refresh,
     redirect: (context, state) {
       final session = ref.read(sessionControllerProvider);
@@ -45,7 +46,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path == '/login' ||
           path == '/doc' ||
           (path == '/onboarding' && !editMode)) {
-        return '/home';
+        return DemoApi.initialRoute ?? '/home';
       }
       return null;
     },

@@ -132,68 +132,79 @@ class AppShell extends ConsumerWidget {
           ),
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.05),
-                blurRadius: 24,
-                offset: const Offset(0, 10),
+      // Keep the home-indicator inset outside the floating capsule so the
+      // bar does not carry an empty band under its labels.
+      bottomNavigationBar: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.only(bottom: 14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.outlineVariant,
               ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(28),
-            child: NavigationBar(
-              selectedIndex: currentIndex,
-              onDestinationSelected: (index) async {
-                if (isGuest && index != 2) {
-                  await _promptLogin(context);
-                  return;
-                }
-                switch (index) {
-                  case 0:
-                    context.go('/home');
-                    break;
-                  case 1:
-                    context.go('/analysis');
-                    break;
-                  case 2:
-                    context.go('/encyclopedia');
-                    break;
-                  case 3:
-                    context.go('/settings');
-                    break;
-                }
-              },
-              destinations: [
-                NavigationDestination(
-                  icon: const Icon(Icons.edit_note_outlined),
-                  selectedIcon: const Icon(Icons.edit_note_rounded),
-                  label: l10n.homeTab,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.ssid_chart_outlined),
-                  selectedIcon: const Icon(Icons.ssid_chart_rounded),
-                  label: l10n.analysisTab,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.auto_stories_outlined),
-                  selectedIcon: const Icon(Icons.auto_stories_rounded),
-                  label: l10n.encyclopediaTab,
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.account_circle_outlined),
-                  selectedIcon: const Icon(Icons.account_circle_rounded),
-                  label: l10n.settingsTab,
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  blurRadius: 24,
+                  offset: const Offset(0, 10),
                 ),
               ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+              removeBottom: true,
+                child: NavigationBar(
+                  selectedIndex: currentIndex,
+                  onDestinationSelected: (index) async {
+                    if (isGuest && index != 2) {
+                      await _promptLogin(context);
+                      return;
+                    }
+                    switch (index) {
+                      case 0:
+                        context.go('/home');
+                        break;
+                      case 1:
+                        context.go('/analysis');
+                        break;
+                      case 2:
+                        context.go('/encyclopedia');
+                        break;
+                      case 3:
+                        context.go('/settings');
+                        break;
+                    }
+                  },
+                  destinations: [
+                    NavigationDestination(
+                      icon: const Icon(Icons.edit_note_outlined),
+                      selectedIcon: const Icon(Icons.edit_note_rounded),
+                      label: l10n.homeTab,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.ssid_chart_outlined),
+                      selectedIcon: const Icon(Icons.ssid_chart_rounded),
+                      label: l10n.analysisTab,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.auto_stories_outlined),
+                      selectedIcon: const Icon(Icons.auto_stories_rounded),
+                      label: l10n.encyclopediaTab,
+                    ),
+                    NavigationDestination(
+                      icon: const Icon(Icons.account_circle_outlined),
+                      selectedIcon: const Icon(Icons.account_circle_rounded),
+                      label: l10n.settingsTab,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

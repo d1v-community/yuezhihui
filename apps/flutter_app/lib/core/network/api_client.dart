@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../demo/demo_api.dart';
+
 class ApiClient {
   ApiClient({required this.baseUrl, required this.tokenProvider});
 
@@ -34,6 +36,9 @@ class ApiClient {
     Map<String, String>? query,
     Object? body,
   }) async {
+    if (DemoApi.enabled) {
+      return DemoApi.respond(method, path, query: query);
+    }
     final token = await tokenProvider();
     final uri = Uri.parse('$baseUrl$path').replace(queryParameters: query);
     final headers = <String, String>{

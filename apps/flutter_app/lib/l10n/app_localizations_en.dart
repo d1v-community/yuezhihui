@@ -666,7 +666,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get encyclopediaHeroBody =>
-      'Volume is not just a feeling. It is a measurable health signal.';
+      'Flow volume can be understood and estimated. It is a real health signal.';
 
   @override
   String get copiedLink => 'Link copied';
@@ -702,7 +702,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Consistent records turn vague symptoms into comparable data you can discuss with a clinician.';
 
   @override
-  String get kbVitalBullet1 => 'Track changes for clarity, not anxiety';
+  String get kbVitalBullet1 =>
+      'Track changes to see them clearly, without the worry';
 
   @override
   String get kbVitalBullet2 => 'Patterns matter more than a single unusual day';
@@ -729,7 +730,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kbNormalBullet2 =>
-      'Periods often last 3-8 days; heavy bleeding beyond 7 days needs attention';
+      'Periods usually last 3-7 days; bleeding for more than 8 days is prolonged and needs attention';
 
   @override
   String get kbNormalBullet3 =>
@@ -1117,4 +1118,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourceWhoEndometriosis => 'WHO: Endometriosis';
+
+  @override
+  String get ritualRecordSavedTitle => 'Recorded';
+
+  @override
+  String get ritualRecordSavedBody => 'Today\'s body data is safely saved.';
+
+  @override
+  String get ritualFirstRecordTitle => 'Your first record';
+
+  @override
+  String get ritualFirstRecordBody =>
+      'This is where your body data begins. Keep going, and patterns will emerge.';
+
+  @override
+  String get ritualOnboardingTitle => 'Your body profile is ready';
+
+  @override
+  String get ritualOnboardingBody =>
+      'From here on, every entry helps you understand yourself a little better.';
 }

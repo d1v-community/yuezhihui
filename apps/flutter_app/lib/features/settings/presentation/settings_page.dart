@@ -539,9 +539,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 const SizedBox(height: 16),
                 Text(l10n.language),
                 const SizedBox(height: 8),
-                const LanguageSwitcher(
-                  variant: LanguageSwitcherVariant.segmented,
-                ),
+                const LanguageSwitcher(variant: LanguageSwitcherVariant.tile),
               ],
             ),
           ),

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/i18n/app_locales.dart';
 import '../../../core/i18n/locale_controller.dart';
 import '../../../l10n/app_localizations.dart';
 
-enum LanguageSwitcherVariant { compact, segmented }
+enum LanguageSwitcherVariant { compact, tile }
 
 class LanguageSwitcher extends ConsumerWidget {
   const LanguageSwitcher({
@@ -17,43 +18,118 @@ class LanguageSwitcher extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final languageCode = ref.watch(
-      localeControllerProvider.select((state) => state.locale?.languageCode),
+    final tag = ref.watch(
+      localeControllerProvider.select(
+        (state) => state.locale == null ? null : tagForLocale(state.locale!),
+      ),
     );
 
     return switch (variant) {
       LanguageSwitcherVariant.compact => _CompactLanguageSwitcher(
-        languageCode: languageCode,
+        tag: tag,
         l10n: l10n,
         onChanged: (value) => _setLocale(ref, value),
       ),
-      LanguageSwitcherVariant.segmented => SegmentedButton<String?>(
-        segments: [
-          ButtonSegment(value: null, label: Text(l10n.languageSystem)),
-          ButtonSegment(value: 'zh', label: Text(l10n.languageZh)),
-          ButtonSegment(value: 'en', label: Text(l10n.languageEn)),
-        ],
-        selected: {languageCode},
-        onSelectionChanged: (selection) {
-          _setLocale(ref, selection.firstOrNull);
-        },
+      LanguageSwitcherVariant.tile => _LanguageTile(
+        tag: tag,
+        l10n: l10n,
+        onChanged: (value) => _setLocale(ref, value),
       ),
     };
   }
 
-  void _setLocale(WidgetRef ref, String? languageCode) {
-    ref.read(localeControllerProvider.notifier).setLocale(languageCode);
+  void _setLocale(WidgetRef ref, String? tag) {
+    ref.read(localeControllerProvider.notifier).setLocale(tag);
   }
 }
 
-class _CompactLanguageSwitcher extends StatelessWidget {
-  const _CompactLanguageSwitcher({
-    required this.languageCode,
+String _languageLabel(AppLocalizations l10n, String? tag) {
+  return appLanguageForTag(tag)?.nativeName ?? l10n.languageSystem;
+}
+
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({
+    required this.tag,
     required this.l10n,
     required this.onChanged,
   });
 
-  final String? languageCode;
+  final String? tag;
+  final AppLocalizations l10n;
+  final ValueChanged<String?> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        alignment: AlignmentDirectional.centerStart,
+      ),
+      onPressed: () => _openSheet(context),
+      child: Row(
+        children: [
+          Icon(Icons.language_rounded, size: 20, color: colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(child: Text(_languageLabel(l10n, tag))),
+          const Icon(Icons.expand_more_rounded),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _openSheet(BuildContext context) async {
+    final selected = await showModalBottomSheet<_LanguageChoice>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) {
+        final height = MediaQuery.sizeOf(sheetContext).height * 0.7;
+        return SizedBox(
+          height: height,
+          child: ListView(
+            children: [
+              _sheetItem(sheetContext, null, l10n.languageSystem),
+              for (final language in appLanguages)
+                _sheetItem(sheetContext, language.tag, language.nativeName),
+            ],
+          ),
+        );
+      },
+    );
+    if (selected != null) onChanged(selected.tag);
+  }
+
+  Widget _sheetItem(BuildContext context, String? value, String label) {
+    final isSelected = value == tag;
+    return ListTile(
+      title: Text(label),
+      trailing: isSelected
+          ? Icon(
+              Icons.check_rounded,
+              color: Theme.of(context).colorScheme.primary,
+            )
+          : null,
+      selected: isSelected,
+      onTap: () => Navigator.of(context).pop(_LanguageChoice(value)),
+    );
+  }
+}
+
+class _LanguageChoice {
+  const _LanguageChoice(this.tag);
+
+  final String? tag;
+}
+
+class _CompactLanguageSwitcher extends StatelessWidget {
+  const _CompactLanguageSwitcher({
+    required this.tag,
+    required this.l10n,
+    required this.onChanged,
+  });
+
+  final String? tag;
   final AppLocalizations l10n;
   final ValueChanged<String?> onChanged;
 
@@ -63,9 +139,9 @@ class _CompactLanguageSwitcher extends StatelessWidget {
       tooltip: l10n.language,
       onSelected: (value) => onChanged(value == 'system' ? null : value),
       itemBuilder: (context) => [
-        _item('system', l10n.languageSystem, languageCode == null),
-        _item('zh', l10n.languageZh, languageCode == 'zh'),
-        _item('en', l10n.languageEn, languageCode == 'en'),
+        _item('system', l10n.languageSystem, tag == null),
+        for (final language in appLanguages)
+          _item(language.tag, language.nativeName, tag == language.tag),
       ],
       child: DecoratedBox(
         decoration: BoxDecoration(
@@ -117,11 +193,5 @@ class _CompactLanguageSwitcher extends StatelessWidget {
     );
   }
 
-  String get _label {
-    return switch (languageCode) {
-      'zh' => l10n.languageZh,
-      'en' => l10n.languageEn,
-      _ => l10n.languageSystem,
-    };
-  }
+  String get _label => _languageLabel(l10n, tag);
 }

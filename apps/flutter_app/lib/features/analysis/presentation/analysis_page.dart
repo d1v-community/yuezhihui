@@ -7,6 +7,7 @@ import '../../../core/session/session_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shared/presentation/flow_page.dart';
 import '../data/analysis_api.dart';
+import '../../../l10n/content/app_content.dart';
 
 class AnalysisPage extends ConsumerStatefulWidget {
   const AnalysisPage({super.key});
@@ -196,14 +197,14 @@ class _AnalysisPageState extends ConsumerState<AnalysisPage> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      risk.title,
+                                      localizedServerText(context, risk.title),
                                       style: Theme.of(
                                         context,
                                       ).textTheme.titleMedium,
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      _localizedAnalysisText(
+                                      localizedServerText(
                                         context,
                                         risk.triggerText,
                                       ),
@@ -214,7 +215,7 @@ class _AnalysisPageState extends ConsumerState<AnalysisPage> {
                               const SizedBox(width: 12),
                               Chip(
                                 label: Text(
-                                  _localizedAnalysisText(context, risk.level),
+                                  localizedServerText(context, risk.level),
                                 ),
                               ),
                             ],
@@ -490,20 +491,17 @@ class _CycleListItem extends StatelessWidget {
                       runSpacing: 8,
                       children: [
                         _CycleTag(
-                          text: _localizedAnalysisText(
-                            context,
-                            item.levelStatus,
-                          ),
+                          text: localizedServerText(context, item.levelStatus),
                           emphasis: item.levelStatus.contains('偏'),
                         ),
                         _CycleTag(
                           text:
-                              '${l10n.distribution} · ${_localizedAnalysisText(context, item.distributionStatus)}',
+                              '${l10n.distribution} · ${localizedServerText(context, item.distributionStatus)}',
                           emphasis: item.distributionStatus == '异常',
                         ),
                         _CycleTag(
                           text:
-                              '${l10n.color} · ${_localizedAnalysisText(context, item.colorStatus)}',
+                              '${l10n.color} · ${localizedServerText(context, item.colorStatus)}',
                           emphasis: item.colorStatus == '异常',
                         ),
                       ],
@@ -578,27 +576,52 @@ class _OverviewCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                '${overview.healthScore}',
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: Colors.white,
-                  fontSize: 56,
-                ),
-              ),
-              const SizedBox(width: 8),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Text(
-                  l10n.scoreUnit,
-                  style: theme.textTheme.titleLarge?.copyWith(
+          // Score counts up and its ring fills, so opening the report
+          // feels like a reveal rather than a static number.
+          TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: overview.healthScore.toDouble()),
+            duration: const Duration(milliseconds: 1100),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, _) => Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  '${value.round()}',
+                  style: theme.textTheme.displaySmall?.copyWith(
                     color: Colors.white,
+                    fontSize: 56,
+                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    l10n.scoreUnit,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: SizedBox(
+                    width: 52,
+                    height: 52,
+                    child: CircularProgressIndicator(
+                      value: (value / 100).clamp(0.0, 1.0),
+                      strokeWidth: 5,
+                      strokeCap: StrokeCap.round,
+                      backgroundColor: Colors.white.withValues(alpha: 0.14),
+                      valueColor: const AlwaysStoppedAnimation(
+                        Color(0xFFFFD7C2),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 14),
           Wrap(
@@ -607,15 +630,12 @@ class _OverviewCard extends StatelessWidget {
             children: [
               _MetricPill(
                 label: l10n.trend,
-                value: _localizedAnalysisText(context, overview.trendStatus),
+                value: localizedServerText(context, overview.trendStatus),
                 inverse: true,
               ),
               _MetricPill(
                 label: l10n.regularity,
-                value: _localizedAnalysisText(
-                  context,
-                  overview.regularityStatus,
-                ),
+                value: localizedServerText(context, overview.regularityStatus),
                 inverse: true,
               ),
               _MetricPill(
@@ -636,13 +656,14 @@ class _OverviewCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
+                  // Generated parameters are sorted: days, interval, start, volume.
                   l10n.cycleTimelineItem(
-                    item.startLabel,
                     item.menstrualDays,
-                    item.totalVolumeMl.toStringAsFixed(0),
                     item.intervalDays == null
                         ? ''
                         : l10n.cycleInterval(item.intervalDays!),
+                    item.startLabel,
+                    item.totalVolumeMl.toStringAsFixed(0),
                   ),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: Colors.white.withValues(alpha: 0.82),
@@ -701,26 +722,6 @@ class _MetricPill extends StatelessWidget {
       ),
     );
   }
-}
-
-String _localizedAnalysisText(BuildContext context, String value) {
-  if (Localizations.localeOf(context).languageCode != 'en') return value;
-  return const {
-        '异常': 'Flagged',
-        '正常': 'Normal',
-        '偏高': 'High',
-        '较高': 'Elevated',
-        '偏低': 'Low',
-        '平稳': 'Stable',
-        '规律': 'Regular',
-        '不规律': 'Irregular',
-        '经量偏多': 'Heavy flow',
-        '经量偏少': 'Light flow',
-        '分布异常': 'Distribution flagged',
-        '颜色异常': 'Color flagged',
-        '血块异常': 'Clots flagged',
-      }[value] ??
-      value;
 }
 
 class _CycleTag extends StatelessWidget {
