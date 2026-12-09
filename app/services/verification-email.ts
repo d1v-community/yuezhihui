@@ -27,6 +27,8 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
 }
 
+const BRAND_LOCAL_NAME: Partial<Record<LocaleCode, string>> = { "zh-CN": "月知会", "zh-TW": "月知會" };
+
 function fill(template: string, vars: Record<string, string | number>) {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 }
@@ -39,6 +41,9 @@ export function buildVerificationEmail(code: string, expiresInMinutes = 10, loca
   const h = (key: MessageKey) => escapeHtml(tr(key));
   const dir = getLocaleDir(locale);
   const align = dir === "rtl" ? "right" : "left";
+  // The Chinese name only appears for Chinese readers; everyone else sees "FlowSense".
+  const localName = BRAND_LOCAL_NAME[locale];
+  const brand = localName ? `FlowSense · ${localName}` : "FlowSense";
   const safeCode = escapeHtml(code);
   const digits = safeCode
     .split("")
@@ -53,7 +58,7 @@ export function buildVerificationEmail(code: string, expiresInMinutes = 10, loca
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
-<title>FlowSense · 月知会</title>
+<title>${brand}</title>
 </head>
 <body style="margin:0;padding:0;background-color:${BRAND.paper};-webkit-text-size-adjust:100%;">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${BRAND.paper};">${h("email.code.preheader")}</div>
@@ -63,7 +68,7 @@ export function buildVerificationEmail(code: string, expiresInMinutes = 10, loca
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
         <tr>
           <td align="center" style="padding:0 0 24px 0;font-family:${SERIF};font-size:20px;line-height:1;color:${BRAND.ink};letter-spacing:0.2px;">
-            <span style="color:${BRAND.wine};">&#9679;</span>&nbsp; FlowSense <span style="color:${BRAND.rose};">·</span> <span style="color:${BRAND.muted};letter-spacing:2px;font-size:17px;">月知会</span>
+            <span dir="ltr"><span style="color:${BRAND.wine};">&#9679;</span>&nbsp; FlowSense${localName ? ` <span style="color:${BRAND.rose};">·</span> <span style="color:${BRAND.muted};letter-spacing:2px;font-size:17px;">${localName}</span>` : ""}</span>
           </td>
         </tr>
         <tr>
@@ -109,9 +114,9 @@ export function buildVerificationEmail(code: string, expiresInMinutes = 10, loca
         </tr>
         <tr>
           <td align="center" style="padding:24px 16px 0 16px;font-family:${SANS};font-size:12px;line-height:1.7;color:${BRAND.muted};">
-            <span style="font-family:${SERIF};font-size:13px;color:${BRAND.ink};">FlowSense · 月知会</span><br>
+            <span dir="ltr" style="font-family:${SERIF};font-size:13px;color:${BRAND.ink};">${brand}</span><br>
             ${h("email.code.automated")}<br>
-            &copy; ${year} FlowSense
+            <span dir="ltr">&copy; ${year} FlowSense</span>
           </td>
         </tr>
       </table>
@@ -122,7 +127,7 @@ export function buildVerificationEmail(code: string, expiresInMinutes = 10, loca
 </html>`;
 
   const text = [
-    "FlowSense · 月知会",
+    brand,
     "",
     tr("email.code.label"),
     "",
