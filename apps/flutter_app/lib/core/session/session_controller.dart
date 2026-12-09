@@ -10,6 +10,7 @@ import '../../features/share/data/share_api.dart';
 import '../../features/user/data/user_api.dart';
 import '../config/app_config.dart';
 import '../demo/demo_api.dart';
+import '../i18n/locale_controller.dart';
 import '../network/api_client.dart';
 import '../storage/app_storage.dart';
 
@@ -155,7 +156,13 @@ class SessionController extends Notifier<SessionState> {
   Future<SendCodeResult> sendCode(String email) async {
     state = state.copyWith(isBusy: true, clearError: true);
     try {
-      final result = await ref.read(authApiProvider).sendCode(email);
+      // Send the UI language so the code email arrives in the same language.
+      final locale =
+          ref.read(localeControllerProvider).locale ??
+          PlatformDispatcher.instance.locale;
+      final result = await ref
+          .read(authApiProvider)
+          .sendCode(email, locale: locale.toLanguageTag());
       state = state.copyWith(isBusy: false, clearError: true);
       return result;
     } catch (e) {

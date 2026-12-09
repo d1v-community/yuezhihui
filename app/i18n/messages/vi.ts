@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Đăng nhập để gửi góp ý",
   "suggest.loginBody": "Khi đăng nhập, chúng mình có thể liên hệ với bạn nếu có thắc mắc.",
   "suggest.loginCta": "Đăng nhập",
+  "email.code.subject": "{code} là mã xác minh FlowSense của bạn",
+  "email.code.preheader": "Mã FlowSense của bạn là {code}, có hiệu lực trong {minutes} phút.",
+  "email.code.eyebrow": "Mã đăng nhập",
+  "email.code.title": "Đây là mã xác minh của bạn",
+  "email.code.intro": "Nhập mã này trên trang đăng nhập FlowSense để tiếp tục.",
+  "email.code.label": "Mã xác minh của bạn: {code}",
+  "email.code.expiry": "Mã có hiệu lực trong {minutes} phút và chỉ dùng được một lần.",
+  "email.code.security": "Nếu bạn không yêu cầu mã này, hãy bỏ qua email này. Tài khoản của bạn vẫn an toàn. Đừng bao giờ chia sẻ mã này với bất kỳ ai.",
+  "email.code.automated": "Đây là email tự động, vui lòng không trả lời.",
 };
 
 export default messages;

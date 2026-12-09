@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Öneri göndermek için giriş yap",
   "suggest.loginBody": "Giriş yaptığında, sorumuz olursa sana ulaşabiliriz.",
   "suggest.loginCta": "Giriş yap",
+  "email.code.subject": "{code}, FlowSense doğrulama kodun",
+  "email.code.preheader": "FlowSense kodun {code}. {minutes} dakika içinde geçerliliğini yitirir.",
+  "email.code.eyebrow": "Giriş kodu",
+  "email.code.title": "İşte doğrulama kodun",
+  "email.code.intro": "Devam etmek için bu kodu FlowSense giriş sayfasına gir.",
+  "email.code.label": "Doğrulama kodun: {code}",
+  "email.code.expiry": "Bu kod {minutes} dakika geçerlidir ve yalnızca bir kez kullanılabilir.",
+  "email.code.security": "Bu kodu sen istemediysen bu e-postayı yok sayabilirsin. Hesabın güvende. Bu kodu asla kimseyle paylaşma.",
+  "email.code.automated": "Bu otomatik bir mesajdır. Lütfen yanıtlama.",
 };
 
 export default messages;

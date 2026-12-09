@@ -5,10 +5,10 @@ class AuthApi {
 
   final ApiClient _client;
 
-  Future<SendCodeResult> sendCode(String email) async {
+  Future<SendCodeResult> sendCode(String email, {String? locale}) async {
     final json = await _client.post(
       '/api/auth/send-code',
-      body: {'email': email},
+      body: {'email': email, 'locale': ?locale},
     );
     if (json['success'] != true) {
       throw ApiException(

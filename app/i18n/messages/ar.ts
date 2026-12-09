@@ -297,6 +297,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "سجّلي الدخول لإرسال اقتراح",
   "suggest.loginBody": "يتيح لنا تسجيل الدخول التواصل معكِ إذا كانت لدينا أسئلة.",
   "suggest.loginCta": "تسجيل الدخول",
+  "email.code.subject": "{code} هو رمز التحقق الخاص بكِ في FlowSense",
+  "email.code.preheader": "رمزكِ في FlowSense هو {code}، وتنتهي صلاحيته خلال {minutes} دقيقة.",
+  "email.code.eyebrow": "رمز تسجيل الدخول",
+  "email.code.title": "إليكِ رمز التحقق",
+  "email.code.intro": "أدخلي هذا الرمز في صفحة تسجيل الدخول إلى FlowSense للمتابعة.",
+  "email.code.label": "رمز التحقق الخاص بكِ: {code}",
+  "email.code.expiry": "تنتهي صلاحية هذا الرمز خلال {minutes} دقيقة، ويمكن استخدامه مرة واحدة فقط.",
+  "email.code.security": "إذا لم تطلبي هذا الرمز، يمكنكِ تجاهل هذه الرسالة، فحسابكِ لا يزال آمنًا. لا تشاركي هذا الرمز مع أي شخص.",
+  "email.code.automated": "هذه رسالة تلقائية، يُرجى عدم الرد عليها.",
 };
 
 export default messages;

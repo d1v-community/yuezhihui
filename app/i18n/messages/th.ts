@@ -318,6 +318,16 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "เข้าสู่ระบบเพื่อส่งคำแนะนำ",
   "suggest.loginBody": "เมื่อเข้าสู่ระบบ เราจะติดต่อคุณได้หากมีคำถาม",
   "suggest.loginCta": "เข้าสู่ระบบ",
+  // Verification email
+  "email.code.subject": "{code} คือรหัสยืนยัน FlowSense ของคุณ",
+  "email.code.preheader": "รหัส FlowSense ของคุณคือ {code} ใช้ได้ภายใน {minutes} นาที",
+  "email.code.eyebrow": "รหัสเข้าสู่ระบบ",
+  "email.code.title": "นี่คือรหัสยืนยันของคุณ",
+  "email.code.intro": "กรอกรหัสนี้ในหน้าเข้าสู่ระบบ FlowSense เพื่อดำเนินการต่อ",
+  "email.code.label": "รหัสยืนยันของคุณ: {code}",
+  "email.code.expiry": "รหัสนี้ใช้ได้ภายใน {minutes} นาที และใช้ได้เพียงครั้งเดียว",
+  "email.code.security": "หากคุณไม่ได้ขอรหัสนี้ สามารถเพิกเฉยต่ออีเมลนี้ได้ บัญชีของคุณยังปลอดภัย โปรดอย่าบอกรหัสนี้กับใคร",
+  "email.code.automated": "นี่คือข้อความอัตโนมัติ โปรดอย่าตอบกลับ",
 };
 
 export default messages;

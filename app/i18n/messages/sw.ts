@@ -318,6 +318,16 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Ingia ili kutuma pendekezo",
   "suggest.loginBody": "Ukiingia, tunaweza kuwasiliana nawe tukiwa na maswali.",
   "suggest.loginCta": "Ingia",
+  // Verification email
+  "email.code.subject": "{code} ni msimbo wako wa uthibitishaji wa FlowSense",
+  "email.code.preheader": "Msimbo wako wa FlowSense ni {code}. Utaisha baada ya dakika {minutes}.",
+  "email.code.eyebrow": "Msimbo wa kuingia",
+  "email.code.title": "Huu hapa msimbo wako wa uthibitishaji",
+  "email.code.intro": "Weka msimbo huu kwenye ukurasa wa kuingia wa FlowSense ili kuendelea.",
+  "email.code.label": "Msimbo wako wa uthibitishaji: {code}",
+  "email.code.expiry": "Msimbo huu utaisha baada ya dakika {minutes} na unaweza kutumika mara moja tu.",
+  "email.code.security": "Ikiwa hukuomba msimbo huu, unaweza kupuuza barua pepe hii. Akaunti yako iko salama. Usimpe mtu yeyote msimbo huu.",
+  "email.code.automated": "Huu ni ujumbe wa kiotomatiki. Tafadhali usijibu.",
 };
 
 export default messages;

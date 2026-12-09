@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Log masuk untuk menghantar cadangan",
   "suggest.loginBody": "Dengan log masuk, kami boleh menghubungi anda jika ada pertanyaan.",
   "suggest.loginCta": "Log masuk",
+  "email.code.subject": "{code} ialah kod pengesahan FlowSense anda",
+  "email.code.preheader": "Kod FlowSense anda ialah {code}. Kod ini tamat tempoh dalam {minutes} minit.",
+  "email.code.eyebrow": "Kod log masuk",
+  "email.code.title": "Ini kod pengesahan anda",
+  "email.code.intro": "Masukkan kod ini di halaman log masuk FlowSense untuk meneruskan.",
+  "email.code.label": "Kod pengesahan anda: {code}",
+  "email.code.expiry": "Kod ini tamat tempoh dalam {minutes} minit dan hanya boleh digunakan sekali.",
+  "email.code.security": "Jika anda tidak meminta kod ini, abaikan sahaja e-mel ini. Akaun anda kekal selamat. Jangan sekali-kali kongsi kod ini dengan sesiapa.",
+  "email.code.automated": "Ini ialah mesej automatik. Sila jangan balas.",
 };
 
 export default messages;

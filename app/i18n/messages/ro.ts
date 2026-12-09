@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Autentifică-te pentru a trimite o sugestie",
   "suggest.loginBody": "Dacă ești autentificată, te putem contacta când avem întrebări.",
   "suggest.loginCta": "Autentificare",
+  "email.code.subject": "{code} este codul tău de verificare FlowSense",
+  "email.code.preheader": "Codul tău FlowSense este {code}. Expiră în {minutes} minute.",
+  "email.code.eyebrow": "Cod de autentificare",
+  "email.code.title": "Iată codul tău de verificare",
+  "email.code.intro": "Introdu acest cod pe pagina de autentificare FlowSense pentru a continua.",
+  "email.code.label": "Codul tău de verificare: {code}",
+  "email.code.expiry": "Acest cod expiră în {minutes} minute și poate fi folosit o singură dată.",
+  "email.code.security": "Dacă nu ai cerut acest cod, poți ignora acest email. Contul tău rămâne în siguranță. Nu împărtăși niciodată acest cod cu nimeni.",
+  "email.code.automated": "Acesta este un mesaj automat. Te rugăm să nu răspunzi.",
 };
 
 export default messages;

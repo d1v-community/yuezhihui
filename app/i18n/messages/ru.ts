@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Войдите, чтобы отправить предложение",
   "suggest.loginBody": "После входа мы сможем связаться с вами, если появятся вопросы.",
   "suggest.loginCta": "Войти",
+  "email.code.subject": "{code} — ваш код подтверждения FlowSense",
+  "email.code.preheader": "Ваш код FlowSense: {code}. Он действует {minutes} мин.",
+  "email.code.eyebrow": "Код для входа",
+  "email.code.title": "Ваш код подтверждения",
+  "email.code.intro": "Введите этот код на странице входа FlowSense, чтобы продолжить.",
+  "email.code.label": "Ваш код подтверждения: {code}",
+  "email.code.expiry": "Код действует {minutes} мин. и может быть использован только один раз.",
+  "email.code.security": "Если вы не запрашивали этот код, просто проигнорируйте это письмо — ваш аккаунт в безопасности. Никому не сообщайте этот код.",
+  "email.code.automated": "Это автоматическое сообщение. Пожалуйста, не отвечайте на него.",
 };
 
 export default messages;

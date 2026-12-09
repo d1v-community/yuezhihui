@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Mag-sign in para magpadala ng mungkahi",
   "suggest.loginBody": "Kapag naka-sign in ka, makakausap ka namin kung may tanong kami.",
   "suggest.loginCta": "Mag-sign in",
+  "email.code.subject": "{code} ang iyong FlowSense verification code",
+  "email.code.preheader": "Ang iyong FlowSense code ay {code}. Mag-e-expire ito sa loob ng {minutes} minuto.",
+  "email.code.eyebrow": "Sign-in code",
+  "email.code.title": "Narito ang iyong verification code",
+  "email.code.intro": "Ilagay ang code na ito sa sign-in page ng FlowSense para magpatuloy.",
+  "email.code.label": "Ang iyong verification code: {code}",
+  "email.code.expiry": "Mag-e-expire ang code na ito sa loob ng {minutes} minuto at isang beses lang magagamit.",
+  "email.code.security": "Kung hindi ikaw ang humiling ng code na ito, puwede mong balewalain ang email na ito. Ligtas pa rin ang iyong account. Huwag kailanman ibahagi ang code na ito kaninuman.",
+  "email.code.automated": "Awtomatikong mensahe ito. Pakiusap, huwag mag-reply.",
 };
 
 export default messages;

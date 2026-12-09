@@ -328,6 +328,17 @@ const messages: Messages = {
   "admin.forbidden.title": "这个页面仅限管理员访问",
   "admin.forbidden.body": "当前账号没有访问权限，请使用管理员账号登录。",
   "admin.forbidden.home": "返回首页",
+
+  // Verification email
+  "email.code.subject": "{code} 是你的月知会验证码",
+  "email.code.preheader": "你的月知会验证码是 {code}，{minutes} 分钟内有效。",
+  "email.code.eyebrow": "登录验证码",
+  "email.code.title": "这是你的验证码",
+  "email.code.intro": "请在月知会登录页输入以下验证码继续。",
+  "email.code.label": "你的验证码：{code}",
+  "email.code.expiry": "验证码 {minutes} 分钟内有效，仅可使用一次。",
+  "email.code.security": "如果这不是你本人的操作，请忽略这封邮件，你的账户不会受到影响。请勿将验证码告诉任何人。",
+  "email.code.automated": "此邮件由系统自动发送，请勿回复。",
 };
 
 export default messages;

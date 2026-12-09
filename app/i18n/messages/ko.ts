@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "로그인하고 제안 보내기",
   "suggest.loginBody": "로그인하면 궁금한 점이 있을 때 연락드릴 수 있어요.",
   "suggest.loginCta": "로그인",
+  "email.code.subject": "FlowSense 인증번호: {code}",
+  "email.code.preheader": "FlowSense 인증번호는 {code}예요. {minutes}분 후에 만료돼요.",
+  "email.code.eyebrow": "로그인 인증번호",
+  "email.code.title": "인증번호를 알려 드려요",
+  "email.code.intro": "FlowSense 로그인 화면에 이 인증번호를 입력해 계속하세요.",
+  "email.code.label": "인증번호: {code}",
+  "email.code.expiry": "이 인증번호는 {minutes}분 동안 유효하며 한 번만 사용할 수 있어요.",
+  "email.code.security": "직접 요청하지 않았다면 이 메일은 무시하셔도 돼요. 계정은 안전하게 유지돼요. 인증번호는 누구에게도 알려 주지 마세요.",
+  "email.code.automated": "발신 전용 메일입니다. 회신하지 마세요.",
 };
 
 export default messages;

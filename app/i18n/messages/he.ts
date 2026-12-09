@@ -297,6 +297,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "היכנסי כדי לשלוח הצעה",
   "suggest.loginBody": "כשאת מחוברת, נוכל לחזור אלייך אם יהיו לנו שאלות.",
   "suggest.loginCta": "כניסה",
+  "email.code.subject": "{code} הוא קוד האימות שלך ל-FlowSense",
+  "email.code.preheader": "קוד ה-FlowSense שלך הוא {code}. הוא יפוג בעוד {minutes} דקות.",
+  "email.code.eyebrow": "קוד כניסה",
+  "email.code.title": "זה קוד האימות שלך",
+  "email.code.intro": "הזיני את הקוד הזה בדף הכניסה של FlowSense כדי להמשיך.",
+  "email.code.label": "קוד האימות שלך: {code}",
+  "email.code.expiry": "הקוד יפוג בעוד {minutes} דקות וניתן להשתמש בו פעם אחת בלבד.",
+  "email.code.security": "אם לא ביקשת את הקוד הזה, אפשר להתעלם מהאימייל. החשבון שלך נשאר מוגן. לעולם אל תשתפי את הקוד הזה עם אף אחד.",
+  "email.code.automated": "זוהי הודעה אוטומטית. נא לא להשיב עליה.",
 };
 
 export default messages;

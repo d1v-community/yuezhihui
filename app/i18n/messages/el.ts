@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Συνδεθείτε για να στείλετε πρόταση",
   "suggest.loginBody": "Με τη σύνδεση μπορούμε να επικοινωνήσουμε μαζί σας αν έχουμε ερωτήσεις.",
   "suggest.loginCta": "Σύνδεση",
+  "email.code.subject": "{code} είναι ο κωδικός επαλήθευσής σας για το FlowSense",
+  "email.code.preheader": "Ο κωδικός σας FlowSense είναι {code}. Λήγει σε {minutes} λεπτά.",
+  "email.code.eyebrow": "Κωδικός σύνδεσης",
+  "email.code.title": "Ορίστε ο κωδικός επαλήθευσής σας",
+  "email.code.intro": "Εισαγάγετε αυτόν τον κωδικό στη σελίδα σύνδεσης του FlowSense για να συνεχίσετε.",
+  "email.code.label": "Ο κωδικός επαλήθευσής σας: {code}",
+  "email.code.expiry": "Ο κωδικός λήγει σε {minutes} λεπτά και μπορεί να χρησιμοποιηθεί μία φορά.",
+  "email.code.security": "Αν δεν ζητήσατε αυτόν τον κωδικό, μπορείτε να αγνοήσετε αυτό το email. Ο λογαριασμός σας παραμένει ασφαλής. Μην κοινοποιείτε ποτέ αυτόν τον κωδικό σε κανέναν.",
+  "email.code.automated": "Αυτό είναι ένα αυτόματο μήνυμα. Παρακαλούμε μην απαντήσετε.",
 };
 
 export default messages;

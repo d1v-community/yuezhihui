@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Masuk untuk mengirim saran",
   "suggest.loginBody": "Dengan masuk, kami bisa menghubungimu jika ada pertanyaan.",
   "suggest.loginCta": "Masuk",
+  "email.code.subject": "{code} adalah kode verifikasi FlowSense-mu",
+  "email.code.preheader": "Kode FlowSense-mu adalah {code}. Berlaku selama {minutes} menit.",
+  "email.code.eyebrow": "Kode masuk",
+  "email.code.title": "Ini kode verifikasimu",
+  "email.code.intro": "Masukkan kode ini di halaman masuk FlowSense untuk melanjutkan.",
+  "email.code.label": "Kode verifikasimu: {code}",
+  "email.code.expiry": "Kode ini berlaku selama {minutes} menit dan hanya bisa digunakan sekali.",
+  "email.code.security": "Jika kamu tidak meminta kode ini, abaikan saja email ini. Akunmu tetap aman. Jangan pernah membagikan kode ini kepada siapa pun.",
+  "email.code.automated": "Ini adalah pesan otomatis. Mohon tidak membalas.",
 };
 
 export default messages;

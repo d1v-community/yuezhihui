@@ -350,4 +350,15 @@ export default {
   "admin.forbidden.title": "This page is for administrators",
   "admin.forbidden.body": "Your account doesn't have access. Sign in with an admin account to continue.",
   "admin.forbidden.home": "Back to home",
+
+  // Verification email
+  "email.code.subject": "{code} is your FlowSense verification code",
+  "email.code.preheader": "Your FlowSense code is {code}. It expires in {minutes} minutes.",
+  "email.code.eyebrow": "Sign-in code",
+  "email.code.title": "Here is your verification code",
+  "email.code.intro": "Enter this code on the FlowSense sign-in page to continue.",
+  "email.code.label": "Your verification code: {code}",
+  "email.code.expiry": "This code expires in {minutes} minutes and can be used once.",
+  "email.code.security": "If you didn't request this code, you can ignore this email. Your account stays safe. Never share this code with anyone.",
+  "email.code.automated": "This is an automated message. Please do not reply.",
 } as const;

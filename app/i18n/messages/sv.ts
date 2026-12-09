@@ -318,6 +318,16 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "Logga in för att skicka ett förslag",
   "suggest.loginBody": "När du är inloggad kan vi höra av oss om vi har frågor.",
   "suggest.loginCta": "Logga in",
+  // Verification email
+  "email.code.subject": "{code} är din verifieringskod för FlowSense",
+  "email.code.preheader": "Din FlowSense-kod är {code}. Den går ut om {minutes} minuter.",
+  "email.code.eyebrow": "Inloggningskod",
+  "email.code.title": "Här är din verifieringskod",
+  "email.code.intro": "Ange koden på inloggningssidan för FlowSense för att fortsätta.",
+  "email.code.label": "Din verifieringskod: {code}",
+  "email.code.expiry": "Koden går ut om {minutes} minuter och kan bara användas en gång.",
+  "email.code.security": "Om du inte har begärt den här koden kan du ignorera mejlet. Ditt konto är fortfarande säkert. Dela aldrig koden med någon.",
+  "email.code.automated": "Det här är ett automatiskt meddelande. Svara inte på det.",
 };
 
 export default messages;

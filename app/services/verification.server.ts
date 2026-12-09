@@ -5,6 +5,7 @@ import { eq, and, gt, isNull } from "drizzle-orm";
 import { env } from "~/utils/env.server";
 import { randomUUID } from "crypto";
 import { buildVerificationEmail } from "~/services/verification-email";
+import type { LocaleCode } from "~/i18n/locales";
 
 const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 
@@ -38,20 +39,20 @@ export async function generateVerificationCode(email: string) {
   return code;
 }
 
-export async function sendVerificationEmail(email: string, code: string) {
+export async function sendVerificationEmail(email: string, code: string, locale: LocaleCode = "en") {
   if (!resend) {
     console.warn("RESEND_API_KEY not configured, skipping email send");
     console.log(`Verification code for ${email}: ${code}`);
     return { success: true, id: "dev-mode" };
   }
 
-  const { html, text } = buildVerificationEmail(code, 10);
+  const { subject, html, text } = buildVerificationEmail(code, 10, locale);
 
   try {
     const result = await resend.emails.send({
       from: "Verification Code <send@dontreply.d1v.xyz>",
       to: [email],
-      subject: "Your verification code",
+      subject,
       html,
       text,
     });

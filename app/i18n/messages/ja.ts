@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "ログインして提案を送る",
   "suggest.loginBody": "ログインしておくと、確認したいことがあるときにご連絡できます。",
   "suggest.loginCta": "ログイン",
+  "email.code.subject": "FlowSense の認証コード: {code}",
+  "email.code.preheader": "FlowSense の認証コードは {code} です。有効期限は {minutes} 分です。",
+  "email.code.eyebrow": "ログインコード",
+  "email.code.title": "認証コードをお送りします",
+  "email.code.intro": "FlowSense のログイン画面でこのコードを入力して、続行してください。",
+  "email.code.label": "認証コード：{code}",
+  "email.code.expiry": "このコードの有効期限は {minutes} 分で、1 回のみ使用できます。",
+  "email.code.security": "このコードに心当たりがない場合は、このメールを無視してください。アカウントは安全なままです。このコードは誰にも教えないでください。",
+  "email.code.automated": "このメールは送信専用です。返信はできません。",
 };
 
 export default messages;

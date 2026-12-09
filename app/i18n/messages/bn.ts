@@ -318,6 +318,16 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "পরামর্শ পাঠাতে সাইন ইন করুন",
   "suggest.loginBody": "সাইন ইন করলে কোনো প্রশ্ন থাকলে আমরা আপনার সঙ্গে যোগাযোগ করতে পারব।",
   "suggest.loginCta": "সাইন ইন",
+  // Verification email
+  "email.code.subject": "{code} আপনার FlowSense যাচাইকরণ কোড",
+  "email.code.preheader": "আপনার FlowSense কোড {code}। এটি {minutes} মিনিটের মধ্যে মেয়াদোত্তীর্ণ হবে।",
+  "email.code.eyebrow": "সাইন-ইন কোড",
+  "email.code.title": "এই নিন আপনার যাচাইকরণ কোড",
+  "email.code.intro": "চালিয়ে যেতে FlowSense-এর সাইন-ইন পেজে এই কোডটি লিখুন।",
+  "email.code.label": "আপনার যাচাইকরণ কোড: {code}",
+  "email.code.expiry": "এই কোডটি {minutes} মিনিট পর্যন্ত বৈধ এবং একবারই ব্যবহার করা যাবে।",
+  "email.code.security": "আপনি এই কোডের অনুরোধ না করে থাকলে এই ইমেইলটি উপেক্ষা করুন। আপনার অ্যাকাউন্ট নিরাপদ আছে। এই কোড কখনো কারও সঙ্গে শেয়ার করবেন না।",
+  "email.code.automated": "এটি একটি স্বয়ংক্রিয় বার্তা। অনুগ্রহ করে উত্তর দেবেন না।",
 };
 
 export default messages;

@@ -297,6 +297,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "برای ارسال پیشنهاد وارد شوید",
   "suggest.loginBody": "با ورود به حساب، اگر سؤالی داشته باشیم می‌توانیم با شما تماس بگیریم.",
   "suggest.loginCta": "ورود",
+  "email.code.subject": "{code} کد تأیید FlowSense شماست",
+  "email.code.preheader": "کد FlowSense شما {code} است و تا {minutes} دقیقه دیگر منقضی می‌شود.",
+  "email.code.eyebrow": "کد ورود",
+  "email.code.title": "این کد تأیید شماست",
+  "email.code.intro": "برای ادامه، این کد را در صفحهٔ ورود FlowSense وارد کنید.",
+  "email.code.label": "کد تأیید شما: {code}",
+  "email.code.expiry": "این کد تا {minutes} دقیقه معتبر است و فقط یک بار قابل استفاده است.",
+  "email.code.security": "اگر این کد را درخواست نکرده‌اید، می‌توانید این ایمیل را نادیده بگیرید؛ حساب شما امن است. این کد را هرگز با کسی در میان نگذارید.",
+  "email.code.automated": "این پیام به‌صورت خودکار ارسال شده است. لطفاً به آن پاسخ ندهید.",
 };
 
 export default messages;

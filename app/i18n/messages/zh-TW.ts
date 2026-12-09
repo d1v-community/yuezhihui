@@ -269,6 +269,15 @@ const messages: Partial<Messages> = {
   "suggest.loginTitle": "登入後即可提交建議",
   "suggest.loginBody": "登入後，如果我們有疑問可以聯絡到你。",
   "suggest.loginCta": "去登入",
+  "email.code.subject": "{code} 是你的月知會驗證碼",
+  "email.code.preheader": "你的月知會驗證碼是 {code}，{minutes} 分鐘內有效。",
+  "email.code.eyebrow": "登入驗證碼",
+  "email.code.title": "這是你的驗證碼",
+  "email.code.intro": "請在月知會登入頁輸入以下驗證碼以繼續。",
+  "email.code.label": "你的驗證碼：{code}",
+  "email.code.expiry": "驗證碼 {minutes} 分鐘內有效，僅能使用一次。",
+  "email.code.security": "如果這不是你本人的操作，請忽略這封郵件，你的帳戶不會受到影響。請勿將驗證碼告訴任何人。",
+  "email.code.automated": "此郵件由系統自動寄出，請勿回覆。",
 };
 
 export default messages;
