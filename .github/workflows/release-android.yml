@@ -5,8 +5,18 @@ on:
     branches:
       - dev
       - main
+    # Only changes that affect the Android APK.
     paths:
       - "apps/flutter_app/**"
+      - "!apps/flutter_app/ios/**"
+      - "!apps/flutter_app/macos/**"
+      - "!apps/flutter_app/web/**"
+      - "!apps/flutter_app/windows/**"
+      - "!apps/flutter_app/linux/**"
+      - "!apps/flutter_app/docs/**"
+      - "!apps/flutter_app/test/**"
+      - "!apps/flutter_app/**/*.md"
+      - "scripts/prepare-flutter-android-release.mjs"
       - ".github/workflows/release-android.yml"
   workflow_dispatch:
 

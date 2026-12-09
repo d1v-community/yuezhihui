@@ -4,9 +4,28 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "apps/flutter_app/**"
-      - ".github/workflows/release-android.yml"
+    # Only what the web build (Remix + Taro H5 under /app) actually consumes.
+    paths:
+      - "app/**"
+      - "api/**"
+      - "apps/app/**"
+      - "public/**"
+      - "scripts/build-taro-h5.mjs"
+      - "scripts/check-deploy-env.mjs"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "vite.config.ts"
+      - "tailwind.config.ts"
+      - "postcss.config.js"
+      - "tsconfig.json"
+      - "vercel.json"
+      - ".vercelignore"
+      - ".node-version"
+      - ".nvmrc"
+      - ".github/workflows/deploy-vercel.yml"
+      - "!**/*.md"
+  workflow_dispatch:
 
 permissions:
   contents: read
