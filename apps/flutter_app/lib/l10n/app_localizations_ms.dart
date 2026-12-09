@@ -1150,4 +1150,25 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Mulai sekarang, setiap catatan membantu anda memahami diri sendiri dengan lebih baik.';
+
+  @override
+  String get suggestEntry => 'Cadangkan idea';
+
+  @override
+  String get suggestBody =>
+      'Ada yang terasa kurang kena, atau ciri yang anda harapkan? Pasukan kami membaca setiap mesej.';
+
+  @override
+  String get suggestHint =>
+      'Terangkan idea anda atau masalah yang anda hadapi…';
+
+  @override
+  String get suggestSend => 'Hantar';
+
+  @override
+  String get suggestThanks =>
+      'Cadangan anda telah sampai kepada pasukan. Kami membaca setiap satu.';
+
+  @override
+  String get suggestFailed => 'Tidak dapat dihantar. Sila cuba lagi.';
 }

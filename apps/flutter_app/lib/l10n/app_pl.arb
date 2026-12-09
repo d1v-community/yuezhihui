@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Twój pierwszy wpis",
   "ritualFirstRecordBody": "Tu zaczynają się dane o Twoim ciele. Notuj dalej, a pojawią się wzorce.",
   "ritualOnboardingTitle": "Twój profil ciała jest gotowy",
-  "ritualOnboardingBody": "Od teraz każdy wpis pomoże Ci choć trochę lepiej zrozumieć siebie."
+  "ritualOnboardingBody": "Od teraz każdy wpis pomoże Ci choć trochę lepiej zrozumieć siebie.",
+  "suggestEntry": "Zaproponuj pomysł",
+  "suggestBody": "Coś nie działa tak, jak powinno, albo brakuje Ci jakiejś funkcji? Zespół czyta każdą wiadomość.",
+  "suggestHint": "Opisz swój pomysł lub problem, na który trafiłaś…",
+  "suggestSend": "Wyślij",
+  "suggestThanks": "Twoja sugestia dotarła do zespołu. Czytamy każdą z nich.",
+  "suggestFailed": "Nie udało się wysłać. Spróbuj ponownie."
 }

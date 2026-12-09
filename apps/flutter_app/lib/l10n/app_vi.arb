@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Ghi chép đầu tiên của bạn",
   "ritualFirstRecordBody": "Đây là khởi đầu cho dữ liệu cơ thể của bạn. Hãy tiếp tục, quy luật sẽ dần hiện ra.",
   "ritualOnboardingTitle": "Hồ sơ cơ thể của bạn đã sẵn sàng",
-  "ritualOnboardingBody": "Từ đây, mỗi lần ghi chép sẽ giúp bạn hiểu bản thân hơn một chút."
+  "ritualOnboardingBody": "Từ đây, mỗi lần ghi chép sẽ giúp bạn hiểu bản thân hơn một chút.",
+  "suggestEntry": "Góp ý cho nhà phát triển",
+  "suggestBody": "Có điều gì chưa ổn, hay tính năng nào bạn mong có? Đội ngũ đọc từng tin nhắn.",
+  "suggestHint": "Mô tả ý tưởng của bạn hoặc vấn đề bạn gặp phải…",
+  "suggestSend": "Gửi",
+  "suggestThanks": "Góp ý của bạn đã đến tay đội ngũ. Chúng mình đọc từng góp ý.",
+  "suggestFailed": "Không gửi được. Vui lòng thử lại."
 }

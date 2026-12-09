@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Taro from '@tarojs/taro'
 import { View, Text, Image } from '@tarojs/components'
-import { STORAGE_KEYS } from '../../storage/keys'
-import { removeStorage, setStorageString } from '../../storage/storage'
+import { clearAuthToken, restoreAuthToken, setAuthToken } from '../../storage/authToken'
 import { authMe, authSendCode, authVerifyLogin } from '../../services/auth'
 import { onboardingV2State } from '../../services/onboardingV2'
 import { FCButton, FCCodeInput, FCTextButton, FCTextField } from '../../ui'
@@ -31,6 +30,24 @@ export default function LoginPage() {
     return window.matchMedia?.('(pointer: fine)').matches ?? window.innerWidth >= 960
   }, [])
 
+  // Already signed in on the website (same origin)? Continue without asking again.
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      const token = await restoreAuthToken()
+      if (!token || cancelled) return
+      try {
+        await goNextAfterLogin()
+      } catch {
+        // Stale session: stay on the login form.
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     if (cooldown <= 0) return
     const t = setInterval(() => setCooldown((s) => Math.max(0, s - 1)), 1000)
@@ -48,7 +65,7 @@ export default function LoginPage() {
   const goNextAfterLogin = async () => {
     const me = await authMe()
     if (!('authenticated' in me) || me.authenticated !== true) {
-      removeStorage(STORAGE_KEYS.authToken)
+      clearAuthToken()
       throw new Error('登录态无效，请重新登录')
     }
 
@@ -104,7 +121,7 @@ export default function LoginPage() {
       if (!res?.success || !res.token) {
         throw new Error(res?.error || '验证码无效或已过期')
       }
-      setStorageString(STORAGE_KEYS.authToken, res.token)
+      setAuthToken(res.token)
       await goNextAfterLogin()
     } catch (e) {
       Taro.showToast({ title: e instanceof Error ? e.message : '登录失败', icon: 'none' })

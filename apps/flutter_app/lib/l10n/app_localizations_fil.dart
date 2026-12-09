@@ -1151,4 +1151,25 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Mula ngayon, bawat tala ay tutulong sa iyong mas maunawaan ang sarili mo.';
+
+  @override
+  String get suggestEntry => 'Magmungkahi ng ideya';
+
+  @override
+  String get suggestBody =>
+      'May hindi ba tama sa pakiramdam, o may feature kang gustong idagdag namin? Binabasa ng team ang bawat mensahe.';
+
+  @override
+  String get suggestHint =>
+      'Ilarawan ang iyong ideya o ang problemang naranasan mo…';
+
+  @override
+  String get suggestSend => 'Ipadala';
+
+  @override
+  String get suggestThanks =>
+      'Natanggap na ng team ang iyong mungkahi. Binabasa namin ang bawat isa.';
+
+  @override
+  String get suggestFailed => 'Hindi naipadala. Pakisubukang muli.';
 }

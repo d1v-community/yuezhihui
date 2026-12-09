@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import Taro, { useLoad } from '@tarojs/taro'
 import { View, Text, Switch } from '@tarojs/components'
 import { STORAGE_KEYS } from '../../storage/keys'
-import { getStorageJson, removeStorage, setStorageJson } from '../../storage/storage'
+import { getStorageJson, setStorageJson } from '../../storage/storage'
+import { clearAuthToken } from '../../storage/authToken'
 import { authMe } from '../../services/auth'
 import { onboardingV2Position, onboardingV2State } from '../../services/onboardingV2'
 import { updateUserProfile } from '../../services/user'
@@ -143,7 +144,7 @@ export default function SettingPage() {
   }
 
   const onLogout = async () => {
-    removeStorage(STORAGE_KEYS.authToken)
+    clearAuthToken({ serverLogout: true })
     Taro.reLaunch({ url: '/pages/login/index' })
   }
 

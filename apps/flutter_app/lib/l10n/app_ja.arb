@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "はじめての記録",
   "ritualFirstRecordBody": "ここからあなたの体のデータが始まります。続けるうちに、パターンが見えてきます。",
   "ritualOnboardingTitle": "体のプロフィールができました",
-  "ritualOnboardingBody": "これからの記録ひとつひとつが、あなた自身をもっと知る手がかりになります。"
+  "ritualOnboardingBody": "これからの記録ひとつひとつが、あなた自身をもっと知る手がかりになります。",
+  "suggestEntry": "開発者に提案する",
+  "suggestBody": "使いにくいところや、あったらいいなと思う機能はありますか？いただいたメッセージはすべて読んでいます。",
+  "suggestHint": "アイデアや困ったことを書いてください…",
+  "suggestSend": "送信",
+  "suggestThanks": "ご提案は開発チームに届きました。ひとつひとつ大切に読んでいます。",
+  "suggestFailed": "送信できませんでした。もう一度お試しください。"
 }

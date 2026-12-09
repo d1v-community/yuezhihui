@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@remix-run/react";
 import { AppFooter } from "~/components/AppFooter";
 import { AppHeader, type AppHeaderUser } from "~/components/AppHeader";
+import { clearClientAuth } from "~/utils/clientAuth";
 
 interface AppShellProps {
   user: AppHeaderUser;
@@ -31,7 +32,7 @@ export function AppShell({ user, envWarning, children }: AppShellProps) {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       try {
-        localStorage.removeItem("auth-token");
+        clearClientAuth();
       } catch {
         // noop: 静默处理清理 token 失败
       }

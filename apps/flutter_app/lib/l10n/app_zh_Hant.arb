@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "完成第一筆記錄",
   "ritualFirstRecordBody": "這是你身體資料的起點。持續記錄，規律會慢慢浮現。",
   "ritualOnboardingTitle": "身體檔案已建立",
-  "ritualOnboardingBody": "接下來，每一次記錄都會讓你更了解自己。"
+  "ritualOnboardingBody": "接下來，每一次記錄都會讓你更了解自己。",
+  "suggestEntry": "給開發者提建議",
+  "suggestBody": "哪裡用得不順手，或者希望多一個什麼功能？每一則我們都會認真看。",
+  "suggestHint": "寫下你的想法，或遇到的問題…",
+  "suggestSend": "傳送",
+  "suggestThanks": "你的建議已經送到開發團隊，每一則都會被認真閱讀。",
+  "suggestFailed": "傳送失敗，請稍後再試。"
 }

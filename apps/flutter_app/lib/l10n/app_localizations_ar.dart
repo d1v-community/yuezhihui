@@ -1132,4 +1132,23 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'من الآن فصاعدًا، كل تسجيل يساعدك على فهم نفسك أكثر قليلًا.';
+
+  @override
+  String get suggestEntry => 'اقترحي فكرة';
+
+  @override
+  String get suggestBody =>
+      'هل هناك ما لا يبدو مريحًا، أو ميزة تتمنين وجودها؟ يقرأ الفريق كل رسالة.';
+
+  @override
+  String get suggestHint => 'صِفي فكرتك أو المشكلة التي واجهتِها…';
+
+  @override
+  String get suggestSend => 'إرسال';
+
+  @override
+  String get suggestThanks => 'وصل اقتراحك إلى الفريق. نقرأ كل اقتراح.';
+
+  @override
+  String get suggestFailed => 'تعذّر الإرسال. يُرجى المحاولة مرة أخرى.';
 }

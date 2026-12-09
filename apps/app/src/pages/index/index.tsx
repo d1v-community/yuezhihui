@@ -2,7 +2,8 @@ import { useState } from 'react'
 import Taro, { getCurrentInstance, useLoad } from '@tarojs/taro'
 import { View, Text } from '@tarojs/components'
 import { STORAGE_KEYS } from '../../storage/keys'
-import { getStorageString, removeStorage, setStorageString } from '../../storage/storage'
+import { setStorageString } from '../../storage/storage'
+import { clearAuthToken, restoreAuthToken } from '../../storage/authToken'
 import { authMe } from '../../services/auth'
 import { onboardingV2State } from '../../services/onboardingV2'
 import { computeOnboardingAnchorDate } from '../../onboardingV2/anchorDate'
@@ -16,7 +17,7 @@ export default function Index() {
   const bootstrap = async () => {
     setBooting(true)
     try {
-      const token = getStorageString(STORAGE_KEYS.authToken)
+      const token = await restoreAuthToken()
       if (!token) {
         Taro.redirectTo({ url: '/pages/login/index' })
         return
@@ -24,7 +25,7 @@ export default function Index() {
 
       const me = await authMe()
       if (!('authenticated' in me) || me.authenticated !== true) {
-        removeStorage(STORAGE_KEYS.authToken)
+        clearAuthToken()
         Taro.redirectTo({ url: '/pages/login/index' })
         return
       }
@@ -39,7 +40,7 @@ export default function Index() {
 
       Taro.redirectTo({ url: '/pages/onboarding/index' })
     } catch {
-      removeStorage(STORAGE_KEYS.authToken)
+      clearAuthToken()
       Taro.redirectTo({ url: '/pages/login/index' })
     } finally {
       setBooting(false)
@@ -85,7 +86,7 @@ export default function Index() {
                   variant="secondary"
                   fullWidth
                   onClick={() => {
-                    removeStorage(STORAGE_KEYS.authToken)
+                    clearAuthToken({ serverLogout: true })
                     Taro.redirectTo({ url: '/pages/login/index' })
                   }}
                 >

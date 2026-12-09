@@ -1100,4 +1100,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get ritualOnboardingBody => 'これからの記録ひとつひとつが、あなた自身をもっと知る手がかりになります。';
+
+  @override
+  String get suggestEntry => '開発者に提案する';
+
+  @override
+  String get suggestBody =>
+      '使いにくいところや、あったらいいなと思う機能はありますか？いただいたメッセージはすべて読んでいます。';
+
+  @override
+  String get suggestHint => 'アイデアや困ったことを書いてください…';
+
+  @override
+  String get suggestSend => '送信';
+
+  @override
+  String get suggestThanks => 'ご提案は開発チームに届きました。ひとつひとつ大切に読んでいます。';
+
+  @override
+  String get suggestFailed => '送信できませんでした。もう一度お試しください。';
 }

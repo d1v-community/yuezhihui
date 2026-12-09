@@ -4,6 +4,7 @@ import { verificationCodes, users } from "~/db/schema";
 import { eq, and, gt, isNull } from "drizzle-orm";
 import { env } from "~/utils/env.server";
 import { randomUUID } from "crypto";
+import { buildVerificationEmail } from "~/services/verification-email";
 
 const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 
@@ -44,19 +45,15 @@ export async function sendVerificationEmail(email: string, code: string) {
     return { success: true, id: "dev-mode" };
   }
 
+  const { html, text } = buildVerificationEmail(code, 10);
+
   try {
     const result = await resend.emails.send({
       from: "Verification Code <send@dontreply.d1v.xyz>",
       to: [email],
       subject: "Your verification code",
-      html: `
-        <div style="font-family: Arial, sans-serif; padding: 20px;">
-          <h2>Verification Code</h2>
-          <p>Your verification code is:</p>
-          <h1 style="font-size: 36px; letter-spacing: 4px; color: #333;">${code}</h1>
-          <p>This code will expire in 10 minutes.</p>
-        </div>
-      `,
+      html,
+      text,
     });
 
     if (result.error) {

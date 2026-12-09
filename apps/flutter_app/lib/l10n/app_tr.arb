@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "İlk kaydın",
   "ritualFirstRecordBody": "Vücut verilerin burada başlıyor. Devam et, örüntüler zamanla ortaya çıkacak.",
   "ritualOnboardingTitle": "Vücut profilin hazır",
-  "ritualOnboardingBody": "Bundan sonra her kayıt kendini biraz daha iyi anlamana yardımcı olacak."
+  "ritualOnboardingBody": "Bundan sonra her kayıt kendini biraz daha iyi anlamana yardımcı olacak.",
+  "suggestEntry": "Fikir öner",
+  "suggestBody": "Bir şey yolunda gitmiyor mu, ya da olmasını istediğin bir özellik mi var? Ekip her mesajı okuyor.",
+  "suggestHint": "Fikrini ya da karşılaştığın sorunu anlat…",
+  "suggestSend": "Gönder",
+  "suggestThanks": "Önerin ekibe ulaştı. Her birini okuyoruz.",
+  "suggestFailed": "Gönderilemedi. Lütfen tekrar dene."
 }

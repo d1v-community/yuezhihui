@@ -2233,6 +2233,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'接下来，每一次记录都会让你更了解自己。'**
   String get ritualOnboardingBody;
+
+  /// No description provided for @suggestEntry.
+  ///
+  /// In zh, this message translates to:
+  /// **'给开发者提建议'**
+  String get suggestEntry;
+
+  /// No description provided for @suggestBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'哪里用得不顺手，或者希望多一个什么功能？每一条我们都会认真看。'**
+  String get suggestBody;
+
+  /// No description provided for @suggestHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'写下你的想法，或遇到的问题…'**
+  String get suggestHint;
+
+  /// No description provided for @suggestSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送'**
+  String get suggestSend;
+
+  /// No description provided for @suggestThanks.
+  ///
+  /// In zh, this message translates to:
+  /// **'你的建议已经送到开发团队，每一条都会被认真阅读。'**
+  String get suggestThanks;
+
+  /// No description provided for @suggestFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送失败，请稍后再试。'**
+  String get suggestFailed;
 }
 
 class _AppLocalizationsDelegate

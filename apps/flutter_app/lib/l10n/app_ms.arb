@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Rekod pertama anda",
   "ritualFirstRecordBody": "Di sinilah data badan anda bermula. Teruskan, dan corak akan mula kelihatan.",
   "ritualOnboardingTitle": "Profil badan anda sudah sedia",
-  "ritualOnboardingBody": "Mulai sekarang, setiap catatan membantu anda memahami diri sendiri dengan lebih baik."
+  "ritualOnboardingBody": "Mulai sekarang, setiap catatan membantu anda memahami diri sendiri dengan lebih baik.",
+  "suggestEntry": "Cadangkan idea",
+  "suggestBody": "Ada yang terasa kurang kena, atau ciri yang anda harapkan? Pasukan kami membaca setiap mesej.",
+  "suggestHint": "Terangkan idea anda atau masalah yang anda hadapi…",
+  "suggestSend": "Hantar",
+  "suggestThanks": "Cadangan anda telah sampai kepada pasukan. Kami membaca setiap satu.",
+  "suggestFailed": "Tidak dapat dihantar. Sila cuba lagi."
 }

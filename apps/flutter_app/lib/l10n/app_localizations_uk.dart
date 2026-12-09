@@ -1148,4 +1148,24 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Відтепер кожен запис допомагає краще розуміти себе.';
+
+  @override
+  String get suggestEntry => 'Запропонувати ідею';
+
+  @override
+  String get suggestBody =>
+      'Щось незручно або бракує якоїсь функції? Команда читає кожне повідомлення.';
+
+  @override
+  String get suggestHint =>
+      'Опишіть свою ідею або проблему, з якою зіткнулися…';
+
+  @override
+  String get suggestSend => 'Надіслати';
+
+  @override
+  String get suggestThanks => 'Вашу пропозицію отримано. Ми читаємо кожну.';
+
+  @override
+  String get suggestFailed => 'Не вдалося надіслати. Спробуйте ще раз.';
 }

@@ -12,6 +12,7 @@ import '../../../l10n/content/app_content.dart';
 import '../../menstrual/data/menstrual_api.dart';
 import '../../shared/presentation/flow_page.dart';
 import '../../shared/presentation/ritual_overlay.dart';
+import '../../feedback/presentation/suggestion_sheet.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -621,6 +622,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       title: l10n.homeTitle,
       subtitle: l10n.homeSubtitleActive,
       actions: [
+        const SuggestionIconButton(),
         IconButton(
           onPressed: () async {
             setState(() => _stripStart = _reanchorStrip(todayYmd()));

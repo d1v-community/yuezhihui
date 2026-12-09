@@ -425,6 +425,34 @@
     animation: lp-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
   }
 
+  /* Suggestion dialog: backdrop fades, the sheet rises into place. */
+  .sg-root {
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 360ms;
+  }
+  .sg-root[data-open="true"] {
+    visibility: visible;
+    pointer-events: auto;
+    transition: visibility 0s;
+  }
+  .sg-backdrop {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+  .sg-root[data-open="true"] .sg-backdrop {
+    opacity: 1;
+  }
+  .sg-panel {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+    transition: opacity 260ms ease, transform 360ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  .sg-root[data-open="true"] .sg-panel {
+    opacity: 1;
+    transform: none;
+  }
+
   /* Language panel: soft scale-in from its trigger. */
   .ls-panel {
     opacity: 0;
@@ -1205,6 +1233,8 @@
       display: none;
     }
     .ls-panel,
+    .sg-backdrop,
+    .sg-panel,
     .fc-bar,
     .fc-morph,
     .fc-morph-dot,

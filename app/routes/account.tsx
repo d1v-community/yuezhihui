@@ -1,11 +1,13 @@
 import { json, redirect, type LoaderFunctionArgs, type MetaFunction } from "@remix-run/node";
-import { useLoaderData, useNavigate } from "@remix-run/react";
+import { Link, useLoaderData, useNavigate } from "@remix-run/react";
 import { useState } from "react";
 import { AppShell } from "~/components/AppShell";
 import { useT } from "~/i18n/I18nProvider";
 import { getMetaI18n, pageTitle } from "~/i18n/meta";
-import { getUserFromRequest } from "~/utils/auth.server";
+import { getUserFromRequest, isAdmin } from "~/utils/auth.server";
 import { getEnvWarningMessage } from "~/utils/env.server";
+import { clearClientAuth } from "~/utils/clientAuth";
+import { SuggestionButton } from "~/components/SuggestionDialog";
 
 export const meta: MetaFunction = ({ matches }) => {
   const { t } = getMetaI18n(matches);
@@ -30,6 +32,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       displayName: user.displayName,
       email: user.email,
       username: user.username,
+      isAdmin: isAdmin(user),
     },
   });
 }
@@ -47,7 +50,7 @@ export default function AccountPage() {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       try {
-        localStorage.removeItem("auth-token");
+        clearClientAuth();
       } catch {
         // noop
       }
@@ -73,7 +76,7 @@ export default function AccountPage() {
       }
 
       try {
-        localStorage.removeItem("auth-token");
+        clearClientAuth();
       } catch {
         // noop
       }
@@ -129,6 +132,15 @@ export default function AccountPage() {
               >
                 {t("account.backToApp")}
               </button>
+              <SuggestionButton className="inline-flex items-center justify-center rounded-full border border-brand-wine/25 bg-white px-5 py-3 text-sm font-medium text-brand-wine transition hover:bg-brand-wine/5" />
+              {user.isAdmin ? (
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-medium text-brand-text transition hover:bg-brand-primary/35"
+                >
+                  {t("admin.title")}
+                </Link>
+              ) : null}
             </div>
           </section>
 

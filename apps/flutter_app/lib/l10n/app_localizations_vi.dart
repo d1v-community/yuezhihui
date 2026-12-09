@@ -1144,4 +1144,24 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Từ đây, mỗi lần ghi chép sẽ giúp bạn hiểu bản thân hơn một chút.';
+
+  @override
+  String get suggestEntry => 'Góp ý cho nhà phát triển';
+
+  @override
+  String get suggestBody =>
+      'Có điều gì chưa ổn, hay tính năng nào bạn mong có? Đội ngũ đọc từng tin nhắn.';
+
+  @override
+  String get suggestHint => 'Mô tả ý tưởng của bạn hoặc vấn đề bạn gặp phải…';
+
+  @override
+  String get suggestSend => 'Gửi';
+
+  @override
+  String get suggestThanks =>
+      'Góp ý của bạn đã đến tay đội ngũ. Chúng mình đọc từng góp ý.';
+
+  @override
+  String get suggestFailed => 'Không gửi được. Vui lòng thử lại.';
 }

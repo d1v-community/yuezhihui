@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Je eerste registratie",
   "ritualFirstRecordBody": "Hier beginnen je lichaamsgegevens. Blijf bijhouden, dan worden patronen zichtbaar.",
   "ritualOnboardingTitle": "Je lichaamsprofiel is klaar",
-  "ritualOnboardingBody": "Vanaf nu helpt elke registratie je om jezelf een beetje beter te begrijpen."
+  "ritualOnboardingBody": "Vanaf nu helpt elke registratie je om jezelf een beetje beter te begrijpen.",
+  "suggestEntry": "Stel een idee voor",
+  "suggestBody": "Voelt iets niet goed, of mis je een functie? Het team leest elk bericht.",
+  "suggestHint": "Beschrijf je idee of het probleem waar je tegenaan liep…",
+  "suggestSend": "Versturen",
+  "suggestThanks": "Je suggestie is bij het team aangekomen. We lezen ze allemaal.",
+  "suggestFailed": "Versturen is niet gelukt. Probeer het opnieuw."
 }

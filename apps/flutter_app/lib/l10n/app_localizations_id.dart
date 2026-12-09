@@ -1144,4 +1144,24 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Mulai sekarang, setiap catatan membantumu lebih memahami diri sendiri.';
+
+  @override
+  String get suggestEntry => 'Usulkan ide';
+
+  @override
+  String get suggestBody =>
+      'Ada yang terasa kurang pas, atau fitur yang kamu harapkan? Tim membaca setiap pesan.';
+
+  @override
+  String get suggestHint => 'Ceritakan idemu atau masalah yang kamu alami…';
+
+  @override
+  String get suggestSend => 'Kirim';
+
+  @override
+  String get suggestThanks =>
+      'Saranmu sudah sampai ke tim. Kami membaca setiap saran.';
+
+  @override
+  String get suggestFailed => 'Gagal mengirim. Silakan coba lagi.';
 }

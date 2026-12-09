@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Din första registrering",
   "ritualFirstRecordBody": "Här börjar din kroppsdata. Fortsätt registrera, så framträder mönster.",
   "ritualOnboardingTitle": "Din kroppsprofil är klar",
-  "ritualOnboardingBody": "Från och med nu hjälper varje registrering dig att förstå dig själv lite bättre."
+  "ritualOnboardingBody": "Från och med nu hjälper varje registrering dig att förstå dig själv lite bättre.",
+  "suggestEntry": "Föreslå en idé",
+  "suggestBody": "Känns något fel, eller saknar du en funktion? Teamet läser varje meddelande.",
+  "suggestHint": "Beskriv din idé eller problemet du stötte på…",
+  "suggestSend": "Skicka",
+  "suggestThanks": "Ditt förslag har nått teamet. Vi läser vartenda ett.",
+  "suggestFailed": "Det gick inte att skicka. Försök igen."
 }

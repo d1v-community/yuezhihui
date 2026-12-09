@@ -1137,4 +1137,24 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'از این پس، هر ثبت کمک می‌کند خودتان را کمی بهتر بشناسید.';
+
+  @override
+  String get suggestEntry => 'پیشنهاد یک ایده';
+
+  @override
+  String get suggestBody =>
+      'چیزی درست به نظر نمی‌رسد یا قابلیتی را دوست دارید داشته باشیم؟ تیم همهٔ پیام‌ها را می‌خواند.';
+
+  @override
+  String get suggestHint => 'ایده یا مشکلی را که با آن روبه‌رو شدید بنویسید…';
+
+  @override
+  String get suggestSend => 'ارسال';
+
+  @override
+  String get suggestThanks =>
+      'پیشنهاد شما به تیم رسید. همهٔ پیشنهادها را می‌خوانیم.';
+
+  @override
+  String get suggestFailed => 'ارسال نشد. لطفاً دوباره تلاش کنید.';
 }

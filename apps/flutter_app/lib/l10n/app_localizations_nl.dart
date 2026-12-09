@@ -1158,4 +1158,25 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Vanaf nu helpt elke registratie je om jezelf een beetje beter te begrijpen.';
+
+  @override
+  String get suggestEntry => 'Stel een idee voor';
+
+  @override
+  String get suggestBody =>
+      'Voelt iets niet goed, of mis je een functie? Het team leest elk bericht.';
+
+  @override
+  String get suggestHint =>
+      'Beschrijf je idee of het probleem waar je tegenaan liep…';
+
+  @override
+  String get suggestSend => 'Versturen';
+
+  @override
+  String get suggestThanks =>
+      'Je suggestie is bij het team aangekomen. We lezen ze allemaal.';
+
+  @override
+  String get suggestFailed => 'Versturen is niet gelukt. Probeer het opnieuw.';
 }

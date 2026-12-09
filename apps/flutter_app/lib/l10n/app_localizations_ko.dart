@@ -1105,4 +1105,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ritualOnboardingBody => '이제부터 하나하나의 기록이 나를 조금 더 이해하는 데 도움이 될 거예요.';
+
+  @override
+  String get suggestEntry => '개발자에게 제안하기';
+
+  @override
+  String get suggestBody => '불편한 점이 있거나 있었으면 하는 기능이 있나요? 모든 메시지를 꼼꼼히 읽고 있어요.';
+
+  @override
+  String get suggestHint => '아이디어나 겪은 문제를 적어 주세요…';
+
+  @override
+  String get suggestSend => '보내기';
+
+  @override
+  String get suggestThanks => '제안이 개발팀에 잘 전달됐어요. 하나하나 꼼꼼히 읽을게요.';
+
+  @override
+  String get suggestFailed => '보내지 못했어요. 다시 시도해 주세요.';
 }

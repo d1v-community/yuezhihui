@@ -17,6 +17,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       displayName: user.displayName,
       avatarUrl: user.avatarUrl,
       useTampon: user.useTampon ?? null,
+      role: user.role,
     },
   });
 }

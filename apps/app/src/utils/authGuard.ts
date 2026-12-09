@@ -1,11 +1,10 @@
 import Taro from '@tarojs/taro'
 import { authMe } from '../services/auth'
 import { onboardingV2State } from '../services/onboardingV2'
-import { STORAGE_KEYS } from '../storage/keys'
-import { getStorageString, removeStorage } from '../storage/storage'
+import { clearAuthToken, restoreAuthToken } from '../storage/authToken'
 
 export async function ensureAuthedOrRedirect(): Promise<boolean> {
-  const token = getStorageString(STORAGE_KEYS.authToken)
+  const token = await restoreAuthToken()
   if (!token) {
     Taro.redirectTo({ url: '/pages/login/index' })
     return false
@@ -14,13 +13,13 @@ export async function ensureAuthedOrRedirect(): Promise<boolean> {
   try {
     const me = await authMe()
     if (!('authenticated' in me) || me.authenticated !== true) {
-      removeStorage(STORAGE_KEYS.authToken)
+      clearAuthToken()
       Taro.redirectTo({ url: '/pages/login/index' })
       return false
     }
     return true
   } catch {
-    removeStorage(STORAGE_KEYS.authToken)
+    clearAuthToken()
     Taro.redirectTo({ url: '/pages/login/index' })
     return false
   }

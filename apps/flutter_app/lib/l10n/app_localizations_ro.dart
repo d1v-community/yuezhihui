@@ -1156,4 +1156,24 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'De acum înainte, fiecare înregistrare te ajută să te înțelegi puțin mai bine.';
+
+  @override
+  String get suggestEntry => 'Propune o idee';
+
+  @override
+  String get suggestBody =>
+      'Ceva nu pare în regulă sau îți dorești o funcție nouă? Echipa citește fiecare mesaj.';
+
+  @override
+  String get suggestHint => 'Descrie ideea ta sau problema întâlnită…';
+
+  @override
+  String get suggestSend => 'Trimite';
+
+  @override
+  String get suggestThanks =>
+      'Sugestia ta a ajuns la echipă. Le citim pe toate.';
+
+  @override
+  String get suggestFailed => 'Nu s-a putut trimite. Încearcă din nou.';
 }

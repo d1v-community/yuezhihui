@@ -9,6 +9,8 @@ export const users = pgTable("users", {
   avatarUrl: text("avatar_url"),
   // User preference: whether they typically use tampons. NULL means "unset".
   useTampon: boolean("use_tampon"),
+  // "user" | "admin". Admins can open /admin.
+  role: text("role").notNull().default("user"),
   deletedAt: timestamp("deleted_at", { withTimezone: false }),
   deletionReason: text("deletion_reason"),
   createdAt: timestamp("created_at", { withTimezone: false }).defaultNow().notNull(),
@@ -210,10 +212,13 @@ export const feedback = pgTable(
     contact: text("contact"),
     images: jsonb("images"),
     meta: jsonb("meta"),
+    // "open" | "done"; triaged from /admin.
+    status: text("status").notNull().default("open"),
     createdAt: timestamp("created_at", { withTimezone: false }).defaultNow().notNull(),
   },
   (table) => ({
     userIdIdx: index("feedback_user_id_idx").on(table.userId),
+    statusIdx: index("feedback_status_idx").on(table.status),
     createdAtIdx: index("feedback_created_at_idx").on(table.createdAt),
   }),
 );

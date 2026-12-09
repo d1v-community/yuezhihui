@@ -1,6 +1,5 @@
 import Taro from '@tarojs/taro'
-import { STORAGE_KEYS } from '../storage/keys'
-import { getStorageString, removeStorage } from '../storage/storage'
+import { clearAuthToken, getAuthToken } from '../storage/authToken'
 
 const DEFAULT_MINI_PROGRAM_API_BASE = 'https://www.yuezhihui.xyz'
 
@@ -32,7 +31,7 @@ type ApiRequestOptions = {
 
 export async function apiRequest<T>(opts: ApiRequestOptions): Promise<T> {
   const baseUrl = getApiBaseUrl()
-  const token = getStorageString(STORAGE_KEYS.authToken)
+  const token = getAuthToken()
   const url = `${baseUrl}${opts.path}`
 
   const res = await Taro.request<T>({
@@ -48,7 +47,7 @@ export async function apiRequest<T>(opts: ApiRequestOptions): Promise<T> {
   // Basic auth recovery: if server returns 401, clear token.
   // (Do not auto-redirect here; keep it UI-driven.)
   if (res.statusCode === 401) {
-    removeStorage(STORAGE_KEYS.authToken)
+    clearAuthToken()
   }
 
   return res.data

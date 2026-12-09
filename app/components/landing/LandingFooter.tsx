@@ -1,5 +1,6 @@
 import { Link } from "@remix-run/react";
 import { BrandLockup } from "~/components/BrandMark";
+import { SuggestionButton } from "~/components/SuggestionDialog";
 import { GITHUB_REPO_URL } from "~/constants/app";
 import { useT } from "~/i18n/I18nProvider";
 
@@ -28,6 +29,7 @@ export function LandingFooter({ showWordmark = false }: LandingFooterProps) {
             <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-brand-ink">
               GitHub
             </a>
+            <SuggestionButton className="inline-flex items-center gap-1.5 rounded-full border border-brand-wine/20 px-3 py-1.5 text-brand-wine transition-colors hover:border-brand-wine/40 hover:bg-brand-wine/5" />
             <div className="flex items-center gap-1">
               <span>© {new Date().getFullYear()} ·</span>
               <a href="https://d1v.ai" target="_blank" rel="noreferrer" className="transition-colors hover:text-brand-ink">

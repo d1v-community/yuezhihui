@@ -1146,4 +1146,23 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Bundan sonra her kayıt kendini biraz daha iyi anlamana yardımcı olacak.';
+
+  @override
+  String get suggestEntry => 'Fikir öner';
+
+  @override
+  String get suggestBody =>
+      'Bir şey yolunda gitmiyor mu, ya da olmasını istediğin bir özellik mi var? Ekip her mesajı okuyor.';
+
+  @override
+  String get suggestHint => 'Fikrini ya da karşılaştığın sorunu anlat…';
+
+  @override
+  String get suggestSend => 'Gönder';
+
+  @override
+  String get suggestThanks => 'Önerin ekibe ulaştı. Her birini okuyoruz.';
+
+  @override
+  String get suggestFailed => 'Gönderilemedi. Lütfen tekrar dene.';
 }

@@ -1134,4 +1134,23 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'นับจากนี้ ทุกการบันทึกจะช่วยให้คุณเข้าใจตัวเองมากขึ้นอีกนิด';
+
+  @override
+  String get suggestEntry => 'เสนอไอเดีย';
+
+  @override
+  String get suggestBody =>
+      'มีอะไรที่ใช้แล้วไม่สะดวก หรืออยากให้มีฟีเจอร์ไหนเพิ่มไหม ทีมงานอ่านทุกข้อความ';
+
+  @override
+  String get suggestHint => 'เล่าไอเดียของคุณ หรือปัญหาที่เจอ…';
+
+  @override
+  String get suggestSend => 'ส่ง';
+
+  @override
+  String get suggestThanks => 'คำแนะนำของคุณถึงทีมแล้ว เราอ่านทุกข้อ';
+
+  @override
+  String get suggestFailed => 'ส่งไม่สำเร็จ โปรดลองอีกครั้ง';
 }

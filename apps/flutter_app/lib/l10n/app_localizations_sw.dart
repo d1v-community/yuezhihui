@@ -1151,4 +1151,24 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'Kuanzia sasa, kila rekodi itakusaidia kujielewa vizuri zaidi kidogo.';
+
+  @override
+  String get suggestEntry => 'Pendekeza wazo';
+
+  @override
+  String get suggestBody =>
+      'Kuna kitu hakiko sawa, au kipengele ungependa tuongeze? Timu inasoma kila ujumbe.';
+
+  @override
+  String get suggestHint => 'Eleza wazo lako au tatizo ulilokutana nalo…';
+
+  @override
+  String get suggestSend => 'Tuma';
+
+  @override
+  String get suggestThanks =>
+      'Pendekezo lako limefika kwa timu. Tunasoma kila moja.';
+
+  @override
+  String get suggestFailed => 'Imeshindwa kutuma. Tafadhali jaribu tena.';
 }

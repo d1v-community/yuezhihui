@@ -353,4 +353,10 @@
   ,"ritualFirstRecordBody": "This is where your body data begins. Keep going, and patterns will emerge."
   ,"ritualOnboardingTitle": "Your body profile is ready"
   ,"ritualOnboardingBody": "From here on, every entry helps you understand yourself a little better."
+  ,"suggestEntry": "Suggest an idea"
+  ,"suggestBody": "Something feel off, or a feature you wish we had? The team reads every message."
+  ,"suggestHint": "Describe your idea or the problem you ran into…"
+  ,"suggestSend": "Send"
+  ,"suggestThanks": "Your suggestion reached the team. We read every one of them."
+  ,"suggestFailed": "Couldn't send it. Please try again."
 }

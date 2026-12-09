@@ -13,6 +13,7 @@ import { getMetaI18n, pageTitle } from "~/i18n/meta";
 import { getReleaseSummaries, getRepoSummary, type ReleaseSummary } from "~/services/github.server";
 import { getUserFromRequest } from "~/utils/auth.server";
 import { getEnvWarningMessage } from "~/utils/env.server";
+import { clearClientAuth } from "~/utils/clientAuth";
 
 export const meta: MetaFunction = ({ matches }) => {
   const { t } = getMetaI18n(matches);
@@ -484,7 +485,7 @@ export default function DownloadPage() {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       try {
-        localStorage.removeItem("auth-token");
+        clearClientAuth();
       } catch {
         // noop
       }

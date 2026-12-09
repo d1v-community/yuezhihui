@@ -8,6 +8,7 @@ import '../../../core/utils/json_utils.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../shared/presentation/flow_page.dart';
 import '../../shared/presentation/language_switcher.dart';
+import '../../feedback/presentation/suggestion_sheet.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -776,6 +777,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 ),
                 const SizedBox(height: 12),
                 FilledButton(
+                  onPressed: () => showSuggestionSheet(context),
+                  child: Text(l10n.suggestEntry),
+                ),
+                const SizedBox(height: 12),
+                OutlinedButton(
                   onPressed: () => context.go('/feedback'),
                   child: Text(l10n.submitFeedback),
                 ),

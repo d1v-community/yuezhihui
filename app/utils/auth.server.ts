@@ -46,9 +46,22 @@ export async function requireUser(request: Request): Promise<User> {
   return user;
 }
 
+export function isAdmin(user: Pick<User, "role"> | null | undefined): boolean {
+  return user?.role === "admin";
+}
+
+/** Throws 401 when signed out and 403 when the user is not an admin. */
+export async function requireAdmin(request: Request): Promise<User> {
+  const user = await requireUser(request);
+  if (!isAdmin(user)) {
+    throw new Response("Forbidden", { status: 403 });
+  }
+  return user;
+}
+
 export function createAuthHeaders(token: string): HeadersInit {
   return {
-    "Set-Cookie": `auth-token=${token}; HttpOnly; Path=/; SameSite=None; Max-Age=${7 * 24 * 60 * 60}; ${process.env.NODE_ENV === "production" ? "Secure;" : ""}`,
+    "Set-Cookie": `auth-token=${token}; HttpOnly; Path=/; SameSite=None; Max-Age=${30 * 24 * 60 * 60}; ${process.env.NODE_ENV === "production" ? "Secure;" : ""}`,
   };
 }
 

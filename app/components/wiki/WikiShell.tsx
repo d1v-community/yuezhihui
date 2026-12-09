@@ -3,6 +3,7 @@ import { useNavigate } from "@remix-run/react";
 import type { AppHeaderUser } from "~/components/AppHeader";
 import { LandingFooter } from "~/components/landing/LandingFooter";
 import { LandingHeader } from "~/components/landing/LandingHeader";
+import { clearClientAuth } from "~/utils/clientAuth";
 
 interface WikiShellProps {
   user: AppHeaderUser;
@@ -32,7 +33,7 @@ export function WikiShell({ user, envWarning, children }: WikiShellProps) {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       try {
-        localStorage.removeItem("auth-token");
+        clearClientAuth();
       } catch {
         // noop: 静默处理清理 token 失败
       }

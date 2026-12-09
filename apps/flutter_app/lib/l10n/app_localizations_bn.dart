@@ -1142,4 +1142,24 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get ritualOnboardingBody =>
       'এখন থেকে প্রতিটি এন্ট্রি আপনাকে নিজেকে আরেকটু ভালোভাবে বুঝতে সাহায্য করবে।';
+
+  @override
+  String get suggestEntry => 'একটি আইডিয়া জানান';
+
+  @override
+  String get suggestBody =>
+      'কিছু ঠিক লাগছে না, বা কোনো ফিচার চান? আমাদের দল প্রতিটি বার্তা পড়ে।';
+
+  @override
+  String get suggestHint => 'আপনার আইডিয়া বা যে সমস্যায় পড়েছেন তা লিখুন…';
+
+  @override
+  String get suggestSend => 'পাঠান';
+
+  @override
+  String get suggestThanks =>
+      'আপনার পরামর্শ দলের কাছে পৌঁছেছে। আমরা প্রতিটি পরামর্শ পড়ি।';
+
+  @override
+  String get suggestFailed => 'পাঠানো যায়নি। আবার চেষ্টা করুন।';
 }

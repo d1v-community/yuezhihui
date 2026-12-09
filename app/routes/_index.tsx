@@ -14,6 +14,7 @@ import { HeroFigure } from "~/components/landing/HeroFigure";
 import { InteractiveTimelineDemo } from "~/components/landing/InteractiveTimelineDemo";
 import { useT } from "~/i18n/I18nProvider";
 import { getMetaI18n } from "~/i18n/meta";
+import { clearClientAuth } from "~/utils/clientAuth";
 
 export const meta: MetaFunction = ({ matches }) => {
   const { t } = getMetaI18n(matches);
@@ -70,7 +71,7 @@ export default function Index() {
       await fetch("/api/auth/logout", { method: "POST" });
     } finally {
       try {
-        localStorage.removeItem("auth-token");
+        clearClientAuth();
       } catch {
         // noop: 静默处理清理 token 失败
       }

@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "첫 번째 기록",
   "ritualFirstRecordBody": "여기서부터 당신의 몸 데이터가 시작돼요. 꾸준히 기록하면 패턴이 보이기 시작해요.",
   "ritualOnboardingTitle": "나의 몸 프로필이 만들어졌어요",
-  "ritualOnboardingBody": "이제부터 하나하나의 기록이 나를 조금 더 이해하는 데 도움이 될 거예요."
+  "ritualOnboardingBody": "이제부터 하나하나의 기록이 나를 조금 더 이해하는 데 도움이 될 거예요.",
+  "suggestEntry": "개발자에게 제안하기",
+  "suggestBody": "불편한 점이 있거나 있었으면 하는 기능이 있나요? 모든 메시지를 꼼꼼히 읽고 있어요.",
+  "suggestHint": "아이디어나 겪은 문제를 적어 주세요…",
+  "suggestSend": "보내기",
+  "suggestThanks": "제안이 개발팀에 잘 전달됐어요. 하나하나 꼼꼼히 읽을게요.",
+  "suggestFailed": "보내지 못했어요. 다시 시도해 주세요."
 }

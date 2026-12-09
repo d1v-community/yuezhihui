@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Prima ta înregistrare",
   "ritualFirstRecordBody": "Aici încep datele despre corpul tău. Continuă și tiparele vor apărea.",
   "ritualOnboardingTitle": "Profilul tău este gata",
-  "ritualOnboardingBody": "De acum înainte, fiecare înregistrare te ajută să te înțelegi puțin mai bine."
+  "ritualOnboardingBody": "De acum înainte, fiecare înregistrare te ajută să te înțelegi puțin mai bine.",
+  "suggestEntry": "Propune o idee",
+  "suggestBody": "Ceva nu pare în regulă sau îți dorești o funcție nouă? Echipa citește fiecare mesaj.",
+  "suggestHint": "Descrie ideea ta sau problema întâlnită…",
+  "suggestSend": "Trimite",
+  "suggestThanks": "Sugestia ta a ajuns la echipă. Le citim pe toate.",
+  "suggestFailed": "Nu s-a putut trimite. Încearcă din nou."
 }

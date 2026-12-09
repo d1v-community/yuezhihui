@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Ang una mong tala",
   "ritualFirstRecordBody": "Dito nagsisimula ang body data mo. Ituloy lang, at unti-unting lalabas ang mga pattern.",
   "ritualOnboardingTitle": "Handa na ang body profile mo",
-  "ritualOnboardingBody": "Mula ngayon, bawat tala ay tutulong sa iyong mas maunawaan ang sarili mo."
+  "ritualOnboardingBody": "Mula ngayon, bawat tala ay tutulong sa iyong mas maunawaan ang sarili mo.",
+  "suggestEntry": "Magmungkahi ng ideya",
+  "suggestBody": "May hindi ba tama sa pakiramdam, o may feature kang gustong idagdag namin? Binabasa ng team ang bawat mensahe.",
+  "suggestHint": "Ilarawan ang iyong ideya o ang problemang naranasan mo…",
+  "suggestSend": "Ipadala",
+  "suggestThanks": "Natanggap na ng team ang iyong mungkahi. Binabasa namin ang bawat isa.",
+  "suggestFailed": "Hindi naipadala. Pakisubukang muli."
 }

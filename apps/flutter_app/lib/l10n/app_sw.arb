@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "Rekodi yako ya kwanza",
   "ritualFirstRecordBody": "Hapa ndipo data ya mwili wako inapoanzia. Endelea, na mitindo itajitokeza.",
   "ritualOnboardingTitle": "Wasifu wa mwili wako uko tayari",
-  "ritualOnboardingBody": "Kuanzia sasa, kila rekodi itakusaidia kujielewa vizuri zaidi kidogo."
+  "ritualOnboardingBody": "Kuanzia sasa, kila rekodi itakusaidia kujielewa vizuri zaidi kidogo.",
+  "suggestEntry": "Pendekeza wazo",
+  "suggestBody": "Kuna kitu hakiko sawa, au kipengele ungependa tuongeze? Timu inasoma kila ujumbe.",
+  "suggestHint": "Eleza wazo lako au tatizo ulilokutana nalo…",
+  "suggestSend": "Tuma",
+  "suggestThanks": "Pendekezo lako limefika kwa timu. Tunasoma kila moja.",
+  "suggestFailed": "Imeshindwa kutuma. Tafadhali jaribu tena."
 }

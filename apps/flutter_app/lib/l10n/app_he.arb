@@ -345,5 +345,11 @@
   "ritualFirstRecordTitle": "הרישום הראשון שלך",
   "ritualFirstRecordBody": "כאן מתחילים נתוני הגוף שלך. המשיכי, והדפוסים יתבהרו.",
   "ritualOnboardingTitle": "פרופיל הגוף שלך מוכן",
-  "ritualOnboardingBody": "מעכשיו, כל רישום עוזר לך להכיר את עצמך עוד קצת."
+  "ritualOnboardingBody": "מעכשיו, כל רישום עוזר לך להכיר את עצמך עוד קצת.",
+  "suggestEntry": "הציעי רעיון",
+  "suggestBody": "משהו לא מרגיש נכון, או שיש תכונה שהיית רוצה? הצוות קורא כל הודעה.",
+  "suggestHint": "תארי את הרעיון שלך או את הבעיה שנתקלת בה…",
+  "suggestSend": "שליחה",
+  "suggestThanks": "ההצעה שלך הגיעה לצוות. אנחנו קוראים כל אחת.",
+  "suggestFailed": "השליחה נכשלה. נסי שוב."
 }

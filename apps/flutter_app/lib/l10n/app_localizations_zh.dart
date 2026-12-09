@@ -1094,6 +1094,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get ritualOnboardingBody => '接下来，每一次记录都会让你更了解自己。';
+
+  @override
+  String get suggestEntry => '给开发者提建议';
+
+  @override
+  String get suggestBody => '哪里用得不顺手，或者希望多一个什么功能？每一条我们都会认真看。';
+
+  @override
+  String get suggestHint => '写下你的想法，或遇到的问题…';
+
+  @override
+  String get suggestSend => '发送';
+
+  @override
+  String get suggestThanks => '你的建议已经送到开发团队，每一条都会被认真阅读。';
+
+  @override
+  String get suggestFailed => '发送失败，请稍后再试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2186,4 +2204,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get ritualOnboardingBody => '接下來，每一次記錄都會讓你更了解自己。';
+
+  @override
+  String get suggestEntry => '給開發者提建議';
+
+  @override
+  String get suggestBody => '哪裡用得不順手，或者希望多一個什麼功能？每一則我們都會認真看。';
+
+  @override
+  String get suggestHint => '寫下你的想法，或遇到的問題…';
+
+  @override
+  String get suggestSend => '傳送';
+
+  @override
+  String get suggestThanks => '你的建議已經送到開發團隊，每一則都會被認真閱讀。';
+
+  @override
+  String get suggestFailed => '傳送失敗，請稍後再試。';
 }
