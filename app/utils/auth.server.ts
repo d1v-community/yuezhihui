@@ -59,9 +59,12 @@ export async function requireAdmin(request: Request): Promise<User> {
   return user;
 }
 
+// Browsers cap cookie lifetime at ~400 days; /api/auth/me refreshes it on each visit.
+const SESSION_COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
+
 export function createAuthHeaders(token: string): HeadersInit {
   return {
-    "Set-Cookie": `auth-token=${token}; HttpOnly; Path=/; SameSite=None; Max-Age=${30 * 24 * 60 * 60}; ${process.env.NODE_ENV === "production" ? "Secure;" : ""}`,
+    "Set-Cookie": `auth-token=${token}; HttpOnly; Path=/; SameSite=None; Max-Age=${SESSION_COOKIE_MAX_AGE}; ${process.env.NODE_ENV === "production" ? "Secure;" : ""}`,
   };
 }
 

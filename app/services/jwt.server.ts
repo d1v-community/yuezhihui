@@ -7,15 +7,16 @@ interface TokenPayload {
 }
 
 export function generateToken(payload: TokenPayload): string {
-  const token = jwt.sign(payload, env.JWT_SECRET, {
-    expiresIn: "30d",
-  });
+  // Sessions do not expire: users stay signed in until they log out or the
+  // account is deleted (getUserFromRequest rejects soft-deleted users).
+  const token = jwt.sign(payload, env.JWT_SECRET);
   return token;
 }
 
 export function verifyToken(token: string): TokenPayload | null {
   try {
-    const decoded = jwt.verify(token, env.JWT_SECRET) as TokenPayload;
+    // Also accept tokens issued earlier with an `exp`, so existing logins persist.
+    const decoded = jwt.verify(token, env.JWT_SECRET, { ignoreExpiration: true }) as TokenPayload;
     return decoded;
   } catch {
     return null;
