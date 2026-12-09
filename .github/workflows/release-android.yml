@@ -49,6 +49,8 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Pin the SDK so a new stable release cannot break CI unannounced.
+          flutter-version: 3.50.2
           cache: true
 
       - name: Prepare release config
@@ -66,7 +68,9 @@ jobs:
         run: flutter pub get
 
       - name: Analyze Flutter app
-        run: flutter analyze
+        # Infos (e.g. the Flutter 3.47+ material.dart -> material_ui deprecation)
+        # are reported but do not fail the release; warnings and errors still do.
+        run: flutter analyze --no-fatal-infos
 
       - name: Build Android release APK
         run: |
