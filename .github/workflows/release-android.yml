@@ -50,7 +50,9 @@ jobs:
         with:
           channel: stable
           # Pin the SDK so a new stable release cannot break CI unannounced.
-          flutter-version: 3.50.2
+          # 3.47.8 is the last version verified to build this project; 3.50+
+          # requires Gradle >= 9.3.1 (project uses 8.14 / AGP 8.11).
+          flutter-version: 3.47.8
           cache: true
 
       - name: Prepare release config
