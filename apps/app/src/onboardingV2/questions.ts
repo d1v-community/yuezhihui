@@ -526,7 +526,7 @@ export const QUESTION_DEFS: Record<OnboardingV2QuestionId, QuestionDef> = {
       { value: '月经稀发', label: '月经稀发' },
       { value: '非经期出血', label: '非经期出血' },
       { value: '黄体功能不足', label: '黄体功能不足' },
-      { value: '功能性子宫出血', label: '功能性子宫出血' },
+      { value: '功能性子宫出血', label: '异常子宫出血（原称“功能性子宫出血”）' },
       { value: '卵巢早衰', label: '卵巢早衰' },
       { value: '激素紊乱', label: '激素紊乱' },
       { value: '甲亢或甲减', label: '甲亢或甲减' },
