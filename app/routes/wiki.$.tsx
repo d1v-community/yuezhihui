@@ -5,13 +5,14 @@ import { getEnvWarningMessage } from "~/utils/env.server";
 import { getWikiNav, getWikiContent } from "~/utils/wiki.server";
 import { WikiShell } from "~/components/wiki/WikiShell";
 import { WikiLayout } from "~/components/wiki/WikiLayout";
-import { APP_TITLE } from "~/constants/app";
+import { getMetaI18n, pageTitle } from "~/i18n/meta";
 
-export const meta: MetaFunction<typeof loader> = ({ data }) => {
-  const title = data?.page?.title ? `${data.page.title} · 百科 · ${APP_TITLE}` : `百科 · ${APP_TITLE}`;
+export const meta: MetaFunction<typeof loader> = ({ data, matches }) => {
+  const { t } = getMetaI18n(matches);
+  const title = data?.page?.title ? pageTitle(t, data.page.title, t("nav.wiki")) : pageTitle(t, t("nav.wiki"));
   return [
     { title },
-    { name: "description", content: "月知百科，提供结构化的女性健康与月经知识内容。" },
+    { name: "description", content: t("wiki.meta.description") },
   ];
 };
 

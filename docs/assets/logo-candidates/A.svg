@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- FlowSense app tile: a sleepy crescent moon with a gold sparkle. -->
+  <defs>
+    <linearGradient id="fs-tile" x1="160" y1="0" x2="864" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8E3A54"/>
+      <stop offset="1" stop-color="#571C2D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#fs-tile)"/>
+  <path fill="#FBF2EC" d="M799.2 580.7A310 310 0 1 1 484.2 206.2A246 246 0 1 0 799.2 580.7Z"/>
+  <g transform="translate(354 626) rotate(-14)">
+      <ellipse cx="-82" cy="30" rx="24" ry="14" fill="#F4A6A0" fill-opacity=".85"/>
+      <ellipse cx="82" cy="30" rx="24" ry="14" fill="#F4A6A0" fill-opacity=".85"/>
+      <path d="M-68 -6q24 24 48 0M20 -6q24 24 48 0" fill="none" stroke="#3A1420" stroke-width="11" stroke-linecap="round"/>
+      <path d="M-12 34q12 12 24 0" fill="none" stroke="#3A1420" stroke-width="9" stroke-linecap="round"/>
+    </g>
+  <path transform="translate(609.0 303.0) scale(6.25)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" fill="#F2C66A"/>
+  <path transform="translate(792.0 662.0) scale(2.5)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" fill="#FBF2EC"/>
+</svg>

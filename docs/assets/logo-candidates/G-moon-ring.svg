@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- FlowSense app tile: a moon-ring that swells like a cycle's flow, with a gold bead marking today. -->
+  <defs>
+    <linearGradient id="fs-tile" x1="160" y1="0" x2="864" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8E3A54"/>
+      <stop offset="1" stop-color="#571C2D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#fs-tile)"/>
+  <g transform="translate(512 512) scale(0.68) translate(-512 -512)">
+    <mask id="fs-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="741.7" cy="282.3" r="86" fill="#000"/>
+    </mask>
+    <path mask="url(#fs-gap)" fill-rule="evenodd" fill="#FBF2EC" d="M172 512a340 340 0 1 0 680 0a340 340 0 1 0 -680 0ZM294 474a256 256 0 1 0 512 0a256 256 0 1 0 -512 0Z"/>
+    <circle cx="741.7" cy="282.3" r="60" fill="#F2C66A"/>
+  </g>
+</svg>

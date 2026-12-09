@@ -1,5 +1,7 @@
 import { Link, NavLink } from "@remix-run/react";
 import { useEffect, useRef } from "react";
+import { interpolate } from "~/i18n/format";
+import { useI18n } from "~/i18n/I18nProvider";
 import type { WikiNavGroup } from "~/utils/wiki.server";
 
 interface WikiLayoutProps {
@@ -12,6 +14,11 @@ interface WikiLayoutProps {
 export function WikiLayout({ nav, routePath, title, html }: WikiLayoutProps) {
   const current = routePath ? `/wiki/${routePath}` : "/wiki";
   const articleRef = useRef<HTMLElement | null>(null);
+  const { t, locale } = useI18n();
+  const imageMissing = t("wiki.imageMissing");
+  const imageMissingWithAlt = t("wiki.imageMissingWithAlt");
+  // Wiki articles are authored in Chinese only.
+  const showChineseOnlyNotice = !locale.startsWith("zh");
 
   useEffect(() => {
     const article = articleRef.current;
@@ -26,7 +33,7 @@ export function WikiLayout({ nav, routePath, title, html }: WikiLayoutProps) {
         image.dataset.broken = "true";
         const fallback = document.createElement("div");
         fallback.className = "wiki-image-fallback";
-        fallback.textContent = image.alt ? `图片暂未提供：${image.alt}` : "图片暂未提供";
+        fallback.textContent = image.alt ? interpolate(imageMissingWithAlt, { alt: image.alt }) : imageMissing;
         image.insertAdjacentElement("afterend", fallback);
       };
 
@@ -41,23 +48,23 @@ export function WikiLayout({ nav, routePath, title, html }: WikiLayoutProps) {
     return () => {
       for (const cleanup of cleanups) cleanup();
     };
-  }, [html]);
+  }, [html, imageMissing, imageMissingWithAlt]);
 
   return (
     <div className="bg-brand-primary/20">
       <div className="mx-auto max-w-7xl px-4 py-8">
         <div className="mb-6">
-          <div className="text-xs tracking-[0.14em] uppercase text-brand-muted">Knowledge</div>
+          <div className="text-xs tracking-[0.14em] uppercase text-brand-muted">{t("wiki.eyebrow")}</div>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight text-brand-text md:text-3xl">
             {title}
           </h1>
           <div className="mt-3 flex items-center gap-2 text-sm text-brand-muted">
             <Link to="/" className="hover:text-brand-text transition-colors">
-              首页
+              {t("nav.home")}
             </Link>
             <span aria-hidden>/</span>
             <Link to="/wiki" className="hover:text-brand-text transition-colors">
-              百科
+              {t("nav.wiki")}
             </Link>
           </div>
         </div>
@@ -65,7 +72,7 @@ export function WikiLayout({ nav, routePath, title, html }: WikiLayoutProps) {
         <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
           <aside className="rounded-3xl border border-black/5 bg-white/80 p-4 shadow-sm">
             <div className="mb-3 text-xs font-medium tracking-[0.12em] uppercase text-brand-muted">
-              目录
+              {t("wiki.toc")}
             </div>
 
             <div className="flex flex-col gap-1.5">
@@ -80,7 +87,7 @@ export function WikiLayout({ nav, routePath, title, html }: WikiLayoutProps) {
                   }`
                 }
               >
-                月知百科
+                {t("wiki.rootLabel")}
               </NavLink>
 
               {nav.map((g) => (
@@ -116,7 +123,12 @@ export function WikiLayout({ nav, routePath, title, html }: WikiLayoutProps) {
           </aside>
 
           <article ref={articleRef} className="rounded-3xl border border-black/5 bg-white/80 p-6 shadow-sm md:p-8">
-            <div className="wiki-article" dangerouslySetInnerHTML={{ __html: html }} />
+            {showChineseOnlyNotice ? (
+              <p role="note" className="mb-6 rounded-2xl border border-black/5 bg-brand-primary/30 px-4 py-3 text-sm text-brand-muted">
+                {t("wiki.chineseOnlyNotice")}
+              </p>
+            ) : null}
+            <div className="wiki-article" lang="zh-CN" dir="ltr" dangerouslySetInnerHTML={{ __html: html }} />
           </article>
         </div>
       </div>

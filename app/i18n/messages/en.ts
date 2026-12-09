@@ -1,0 +1,301 @@
+/**
+ * Source of truth for all web UI copy.
+ *
+ * - Keys are flat and dot-separated.
+ * - `{name}` placeholders are interpolated at runtime; keep them verbatim in translations.
+ * - Other locales live next to this file as `<locale-code>.ts` and export
+ *   `default { ... } satisfies Partial<Messages>`; missing keys fall back to English.
+ */
+export default {
+  // Brand
+  "app.title": "FlowSense",
+  "app.name": "FlowSense",
+
+  // Shared / chrome
+  "meta.default.description":
+    "Fine-grained period tracking for women: record, calculate and understand your body's rhythm.",
+  "common.language": "Language",
+  "common.titleSeparator": " · ",
+  "nav.download": "Download",
+  "nav.wiki": "Encyclopedia",
+  "nav.problem": "Problem",
+  "nav.demo": "Demo",
+  "nav.philosophy": "Philosophy",
+  "nav.privacy": "Privacy",
+  "nav.faq": "FAQ",
+  "nav.home": "Home",
+  "nav.openApp": "Open app",
+  "nav.account": "Account settings",
+  "nav.logout": "Log out",
+  "nav.login": "Log in",
+  "theme.switchToLight": "Switch to light mode",
+  "theme.switchToDark": "Switch to dark mode",
+  "error.title": "Something went wrong",
+  "error.pageTitle": "App Error",
+
+  // Landing footer
+  "footer.tagline": "Log with care, and slowly learn your body.",
+  "footer.downloadApp": "Download the app",
+  "footer.builtWith": "Built with d1v.ai",
+
+  // Landing page
+  "landing.badge.infra": "FemTech Data Infrastructure",
+  "landing.badge.analytics": "Personal Body Analytics",
+  "landing.hero.titleLine1": "Track your period,",
+  "landing.hero.titleLine2": "understand your body.",
+  "landing.hero.subtitle":
+    "Log bleeding, period products, symptoms and mood day by day. FlowSense turns them into an intensity curve and long-term trends you can actually read.",
+  "landing.hero.ctaDownload": "Download the app",
+  "landing.hero.ctaTry": "Try it now",
+  "landing.hero.feature1.title": "Daily logging",
+  "landing.hero.feature1.desc": "Bleeding · Period products · Symptoms · Mood",
+  "landing.hero.feature2.title": "Intensity model",
+  "landing.hero.feature2.desc": "Turn how it \"feels\" into a measurable intensity",
+  "landing.hero.feature3.title": "Long-term trends",
+  "landing.hero.feature3.desc": "Rhythm · Stability · Anomaly alerts",
+  "landing.hero.curveTitle": "Body rhythm curve (illustrative)",
+  "landing.hero.curveCaption":
+    "The more days you log, the clearer the curve.",
+  "landing.problem.eyebrow": "Problem",
+  "landing.problem.title": "A period is a stretch of change, with highs and lows",
+  "landing.problem.body":
+    "Most period apps track a start, an end and a predicted date. What shapes your days is how flow, products, symptoms and mood rise and fall together.",
+  "landing.problem.card1.title": "Your body leaves a trail",
+  "landing.problem.card1.desc":
+    "Break subjective feelings down into trackable dimensions: bleeding, pain, fatigue, mood and physical sensations.",
+  "landing.problem.card2.title": "Feelings have reference points",
+  "landing.problem.card2.desc":
+    "Product-change events act as objective anchors for intensity, helping build a more reliable personal model.",
+  "landing.problem.card3.title": "Logging can feel light",
+  "landing.problem.card3.desc":
+    "Designed around your body's rhythm. No streaks to keep, and a log takes seconds.",
+  "landing.demo.eyebrow": "Product Demo",
+  "landing.demo.title": "Try logging a day yourself",
+  "landing.demo.body":
+    "Move between days, add a product change, and watch the intensity curve respond.",
+  "landing.philosophy.eyebrow": "Philosophy",
+  "landing.philosophy.title": "Record → Calculate → Understand",
+  "landing.philosophy.behavior.title": "Behavior Layer",
+  "landing.philosophy.behavior.desc": "Log daily behavior: bleeding · period products · symptoms · mood",
+  "landing.philosophy.data.title": "Data Layer",
+  "landing.philosophy.data.desc": "Calculate: flow intensity model · cycle stability · rhythm curve",
+  "landing.philosophy.insight.title": "Insight Layer",
+  "landing.philosophy.insight.desc": "Output: body profile · long-term trends · risk alerts",
+  "landing.privacy.eyebrow": "Privacy",
+  "landing.privacy.title": "Your data belongs to you",
+  "landing.privacy.body":
+    "What you log is your body. What we collect, where it lives and whether you can take it with you were the first things we decided.",
+  "landing.privacy.card1.title": "Minimal collection",
+  "landing.privacy.card1.desc":
+    "We only collect the dimensions needed for modeling and refuse unnecessary profiling.",
+  "landing.privacy.card2.title": "Portable and exportable",
+  "landing.privacy.card2.desc": "Your data goes with you. No platform lock-in.",
+  "landing.privacy.card3.title": "Transparent and explainable",
+  "landing.privacy.card3.desc":
+    "Model outputs are as explainable as possible, so you know why it says what it says.",
+  "landing.cta.title": "Start tracking your body's rhythm today.",
+  "landing.cta.body": "Your first log takes about a minute.",
+  "landing.cta.download": "Download the latest version",
+  "landing.cta.openWeb": "Open the web app",
+
+  // Interactive demo (landing)
+  "demo.title": "Drag the timeline to simulate logging",
+  "demo.submit": "Submit",
+  "demo.submitting": "Submitting…",
+  "demo.submitted": "Saved",
+  "demo.curveCaption": "The curve updates as you log (sample data).",
+  "demo.timelineTitle": "Cycle timeline ({days} days)",
+  "demo.dayLabel": "Day {day}",
+  "demo.todayRecord": "Today's log",
+  "demo.bleedingQuestion": "Any bleeding?",
+  "demo.intensity": "Flow intensity",
+  "demo.intensity.none": "None",
+  "demo.intensity.light": "Light",
+  "demo.intensity.medium": "Medium",
+  "demo.intensity.heavy": "Heavy",
+  "demo.products": "Period product events",
+  "demo.addPad": "Pad +1",
+  "demo.addTampon": "Tampon +1",
+  "demo.clear": "Clear",
+  "demo.feedbackTitle": "Live feedback",
+  "demo.feedbackBody":
+    "Record → Calculate → Understand. Every event you add instantly affects the day's \"intensity model\" (illustrative).",
+  "demo.estimatedIntensity": "Estimated intensity",
+  "demo.productCount": "Product count",
+  "demo.productCountValue": "Pads {pads} · Tampons {tampons}",
+  "demo.hintTitle": "Tip (illustrative)",
+  "demo.hint.high": "Intensity is on the high side. Rest and stay hydrated.",
+  "demo.hint.stable": "Your rhythm is steady. Keep logging to get more value.",
+  "demo.hint.incomplete": "Today's log isn't complete yet.",
+
+  // Download page
+  "download.meta.title": "Download the app",
+  "download.meta.description":
+    "Download the FlowSense app and browse auto-built GitHub releases, assets and changelogs.",
+  "download.changelogLabel": "Full changelog:",
+  "download.badge.latestRelease": "Latest Release",
+  "download.hero.title": "Download the latest auto-built app.",
+  "download.hero.body":
+    "Every time the Flutter release workflow finishes, the new APK, release date and changelog show up here automatically.",
+  "download.downloadAsset": "Download {name}",
+  "download.viewRelease": "View release page",
+  "download.stat.version": "Version",
+  "download.stat.publishedAt": "Released",
+  "download.stat.fileSize": "File size",
+  "download.stat.pending": "Pending",
+  "download.logoAlt": "FlowSense app logo",
+  "download.phone.tagline": "Built automatically from the open-source repo, ready for real installs and continuous updates.",
+  "download.phone.downloads": "{count} downloads",
+  "download.empty.title": "The first public release is on its way",
+  "download.empty.body":
+    "The repository is public. Once GitHub Actions finishes the automated build, downloadable packages and release notes will appear here.",
+  "download.empty.cta": "Open GitHub Releases",
+  "download.repo.eyebrow": "Open Source",
+  "download.repo.label": "Repository",
+  "download.repo.visibility": "Visibility",
+  "download.repo.stars": "Stars",
+  "download.repo.issues": "Issues",
+  "download.repo.title": "The GitHub repository is public",
+  "download.repo.body":
+    "This page reads directly from the public repository: versions, assets and changelogs all come from GitHub Releases.",
+  "download.repo.descriptionFallback": "Open source FlowSense repository",
+  "download.repo.view": "View GitHub repository",
+  "download.repo.openWeb": "Open the web version",
+  "download.feed.eyebrow": "Release Feed",
+  "download.feed.latest": "Latest",
+  "download.feed.archive": "Archive",
+  "download.feed.prerelease": "Pre-release",
+  "download.feed.title": "Versions and changelog",
+  "download.feed.viewAll": "View all releases",
+  "download.feed.publishedOn": "Released {date}",
+  "download.feed.downloadCount": "{count} downloads",
+  "download.feed.binaryAsset": "binary asset",
+  "download.feed.noAssets": "This release has no downloadable assets yet.",
+  "download.feed.noNotes": "No release notes yet.",
+
+  // FAQ page
+  "faq.title": "Frequently asked questions",
+  "faq.subtitle": "Learn about menstrual health and take better care of yourself",
+  "faq.copyright": "© 2024 {appTitle}. All rights reserved.",
+  "faq.q1.question": "What is menstruation?",
+  "faq.q1.answer":
+    "Menstruation is the process in which, when pregnancy hasn't occurred, falling estrogen and progesterone levels cause the uterine lining to shed and leave the body through the vagina along with blood. It marks the end of one cycle and the start of the next. How regular your periods are, how heavy they are and how long they last are all important signs of reproductive health.",
+  "faq.q2.question": "How do I track my menstrual cycle?",
+  "faq.q2.answer":
+    "Tracking your cycle helps you understand your body's patterns. Record the start date, end date, period length and flow of each period. Over time you can spot patterns, predict your next period and notice anything unusual early.",
+  "faq.q3.question": "How long is a normal menstrual cycle?",
+  "faq.q3.answer":
+    "A normal cycle is usually 21–35 days, about 28 days on average. A cycle is counted from the first day of one period to the first day of the next. A period usually lasts 3–7 days; bleeding for more than 8 days is considered prolonged and is worth checking with a doctor. Every cycle can be different; what matters is knowing your own pattern.",
+  "faq.q4.question": "How much menstrual flow is normal?",
+  "faq.q4.answer":
+    "Total blood loss in one period is usually 20–80 mL. Medically, more than 80 mL counts as heavy and less than 5 mL as light. Pads and tampons vary so much in size and absorbency that counting them is not a reliable way to estimate flow. More useful signs are: needing to change every 1–2 hours, getting up at night to change or using two products at once, passing clots about 2.5 cm (1 inch) or larger, or feeling tired or dizzy. If any of these apply, consider seeing a doctor. A clear drop in flow is also worth tracking and discussing with a doctor.",
+  "faq.q5.question": "Is period pain normal?",
+  "faq.q5.answer":
+    "Mild period pain is normal and usually feels like a slight heaviness in the lower abdomen. But if the pain seriously affects daily life or comes with nausea, vomiting or dizziness, see a doctor promptly. Primary and secondary dysmenorrhea have different causes and need a doctor's diagnosis and treatment.",
+  "faq.q6.question": "Can I exercise during my period?",
+  "faq.q6.answer":
+    "Yes. Normal exercise is safe during your period, and regular exercise may even help ease period pain. Walking, running, yoga, swimming and strength training are all fine; just adjust the intensity to how you feel. You can swim as usual with a tampon or menstrual cup. If pain or fatigue is significant, ease off or rest.",
+  "faq.q7.question": "What should I pay attention to in my diet during my period?",
+  "faq.q7.answer":
+    "A balanced diet is all you need; there are no foods you must avoid. People with heavy periods are prone to iron deficiency, so include iron-rich foods (such as red meat, liver, beans and lentils, and dark leafy greens), ideally with foods rich in vitamin C to help absorption. Stay well hydrated. Caffeine and alcohol can make some people feel worse, so you may want to cut down. If a particular food makes you uncomfortable, adjust based on how you feel.",
+  "faq.q8.question": "What if my periods are irregular?",
+  "faq.q8.answer":
+    "Occasional irregular periods can be normal and may be related to stress, lifestyle or diet. If irregularity persists, track your periods and consult a doctor. They may suggest tests to rule out conditions such as polycystic ovary syndrome or thyroid dysfunction.",
+
+  // Login page
+  "login.back": "Back",
+  "login.backAria": "Go back to previous page",
+  "login.logoAlt": "{appName} logo",
+  "login.subtitle": "Sign in with an email code to continue your tracking and insights.",
+  "login.emailLabel": "Email address",
+  "login.emailPlaceholder": "name@example.com",
+  "login.sending": "Sending...",
+  "login.sendCode": "Send code",
+  "login.codeSentTo": "We sent a verification code to",
+  "login.info.devCodeShown": "Development mode: the code is shown below.",
+  "login.info.codeSent": "Verification code sent. Please check your inbox.",
+  "login.devMode": "Development mode",
+  "login.devCurrentCode": "Current code: ",
+  "login.codeLabel": "Verification code",
+  "login.codeHint": "Type with your keyboard or tap the keypad below.",
+  "login.keypad": "Keypad",
+  "login.keypadDelete": "Delete",
+  "login.keypadConfirm": "Confirm",
+  "login.backToEmail": "Back",
+  "login.verifying": "Verifying...",
+  "login.verifyAndLogin": "Verify and sign in",
+  "login.resend": "Didn't get the code? Resend",
+  "login.secureNote": "Secure email verification sign-in",
+  "login.error.sendFailed": "Failed to send verification code",
+  "login.error.invalidCode": "Invalid verification code",
+  "login.error.verifyFailed": "Verification failed",
+
+  // Account page
+  "account.meta.title": "Account settings",
+  "account.meta.description":
+    "Manage your sign-in details, check your account status, and delete your account and related data in the app.",
+  "account.eyebrow": "Account",
+  "account.title": "Account settings",
+  "account.intro":
+    "Here you can see who you're signed in as, log out, or delete your account and related personal data directly, as required by Apple's review guidelines.",
+  "account.field.displayName": "Display Name",
+  "account.field.email": "Email",
+  "account.field.username": "Username",
+  "account.notSet": "Not set",
+  "account.backToApp": "Back to app",
+  "account.danger.badge": "Dangerous Action",
+  "account.delete.title": "Delete account",
+  "account.delete.body":
+    "Once deleted, your account is deactivated and signed out immediately. Data is soft-deleted on the server and kept for possible manual recovery in the future.",
+  "account.delete.listTitle": "Data that will be deleted",
+  "account.delete.item1": "Your profile will be deactivated and sign-in credentials revoked immediately",
+  "account.delete.item2": "Period logs, analysis results, shared data and other content linked to you will be taken offline",
+  "account.delete.item3": "Active verification codes for this email will be cleared",
+  "account.delete.confirmLabel": "Type {word} to confirm",
+  "account.delete.confirmError": "Please type \"{word}\" to confirm account deletion.",
+  "account.delete.failed": "Failed to delete account",
+  "account.delete.deleting": "Deleting account...",
+  "account.delete.submit": "Delete and deactivate account",
+
+  // Share page
+  "share.meta.period": "Shared menstrual cycle",
+  "share.meta.overview": "Shared menstrual overview",
+  "share.title.period": "Cycle share",
+  "share.title.overview": "Overview share",
+  "share.owner": "From {name}",
+  "share.ownerFallback": "Shared by a user",
+  "share.createdAt": "Created: {date}",
+  "share.expiresAt": "Expires: {date}",
+  "share.unknown": "Unknown",
+  "share.copyLink": "Copy link",
+  "share.copied": "Link copied",
+  "share.healthScore": "Health score",
+  "share.trend": "Trend",
+  "share.regularity": "Regularity",
+  "share.cycleCount": "Cycles",
+  "share.risks": "Risk alerts",
+  "share.riskLink": "Explanation link:",
+  "share.noRisks": "No risk alerts.",
+  "share.cycle": "Cycle",
+  "share.cycleSummary": "{start} ~ {end} · {days} days · {volume} mL",
+  "share.tag.distribution": "Distribution: {status}",
+  "share.tag.color": "Color: {status}",
+  "share.tag.clot": "Clots: {status}",
+  "share.dailyDetails": "Daily details",
+  "share.dayDetail": "Color: {color}; Clots: {clot}",
+  "share.daySymptoms": "; Symptoms: {symptoms}",
+  "share.notRecorded": "Not recorded",
+  "share.listSeparator": ", ",
+  "share.noDays": "No daily details yet.",
+  "share.unsupported": "This share type isn't supported yet.",
+
+  // Wiki chrome
+  "wiki.meta.description":
+    "The FlowSense Encyclopedia: structured knowledge about women's health and menstruation.",
+  "wiki.eyebrow": "Knowledge",
+  "wiki.toc": "Contents",
+  "wiki.rootLabel": "FlowSense Encyclopedia",
+  "wiki.imageMissing": "Image not available yet",
+  "wiki.imageMissingWithAlt": "Image not available yet: {alt}",
+  "wiki.chineseOnlyNotice": "Encyclopedia articles are currently available in Chinese only.",
+} as const;

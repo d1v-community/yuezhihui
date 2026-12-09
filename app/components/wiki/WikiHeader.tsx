@@ -1,6 +1,7 @@
 import { Link, NavLink } from "@remix-run/react";
 import type { AppHeaderUser } from "~/components/AppHeader";
-import { APP_TITLE } from "~/constants/app";
+import { LanguageSwitcher } from "~/components/LanguageSwitcher";
+import { useT } from "~/i18n/I18nProvider";
 
 interface WikiHeaderProps {
   user: AppHeaderUser;
@@ -9,13 +10,14 @@ interface WikiHeaderProps {
 
 export function WikiHeader({ user, onLogout }: WikiHeaderProps) {
   const displayName = user?.displayName || user?.username || user?.email;
+  const t = useT();
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-white/70 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 py-3">
         <div className="flex items-center justify-between gap-4">
           <Link to="/" className="text-sm font-semibold tracking-tight text-brand-text hover:text-black">
-            {APP_TITLE}
+            {t("app.title")}
           </Link>
 
           <nav className="hidden md:flex items-center gap-5 text-sm text-brand-muted">
@@ -24,26 +26,27 @@ export function WikiHeader({ user, onLogout }: WikiHeaderProps) {
               className={({ isActive }) => isActive ? "text-brand-text" : "hover:text-brand-text transition-colors"}
               end
             >
-              百科
+              {t("nav.wiki")}
             </NavLink>
             <NavLink
               to="/faq"
               className={({ isActive }) => isActive ? "text-brand-text" : "hover:text-brand-text transition-colors"}
             >
-              问答
+              {t("nav.faq")}
             </NavLink>
             <Link to="/" className="hover:text-brand-text transition-colors">
-              首页
+              {t("nav.home")}
             </Link>
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <Link
               to="/app"
               reloadDocument
               className="rounded-full bg-brand-text px-4 py-2 text-sm font-medium text-white hover:bg-black/90 transition"
             >
-              进入应用
+              {t("nav.openApp")}
             </Link>
 
             {user ? (
@@ -57,7 +60,7 @@ export function WikiHeader({ user, onLogout }: WikiHeaderProps) {
                     onClick={onLogout}
                     className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-brand-text shadow-sm hover:bg-brand-primary/35 transition"
                   >
-                    退出登录
+                    {t("nav.logout")}
                   </button>
                 </div>
               </div>
@@ -66,7 +69,7 @@ export function WikiHeader({ user, onLogout }: WikiHeaderProps) {
                 to="/login"
                 className="rounded-full border border-black/10 bg-white px-3 py-2 text-sm text-brand-muted hover:text-brand-text hover:bg-brand-primary/35 transition"
               >
-                登录
+                {t("nav.login")}
               </Link>
             )}
           </div>

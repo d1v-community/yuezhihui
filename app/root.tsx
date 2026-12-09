@@ -1,26 +1,53 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useRouteError, useRevalidator } from "@remix-run/react";
+import { json, type LoaderFunctionArgs, type MetaFunction } from "@remix-run/node";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  isRouteErrorResponse,
+  useRouteError,
+  useRouteLoaderData,
+  useRevalidator,
+} from "@remix-run/react";
 import { useEffect } from "react";
 import favicon32Href from "~/assets/branding/favicon-32x32.png?url";
 import faviconIcoHref from "~/assets/branding/favicon.ico?url";
+import faviconSvgHref from "~/assets/branding/flowsense-favicon.svg?url";
 import tailwindStyles from "./tailwind.css?url";
-import { APP_TITLE } from "~/constants/app";
+import { I18nProvider, useT } from "~/i18n/I18nProvider";
+import { detectLocale, getI18nData } from "~/i18n/i18n.server";
+import { DEFAULT_LOCALE } from "~/i18n/locales";
+import { getMetaI18n } from "~/i18n/meta";
 
 export const links = () => [
   { rel: "icon", href: faviconIcoHref, sizes: "any" },
   { rel: "icon", type: "image/png", href: favicon32Href, sizes: "32x32" },
+  { rel: "icon", type: "image/svg+xml", href: faviconSvgHref },
   { rel: "stylesheet", href: tailwindStyles },
 ];
 
-export const meta = () => {
+export const loader = async ({ request }: LoaderFunctionArgs) => {
+  const { locale, setCookie } = detectLocale(request);
+  return json(getI18nData(locale), setCookie ? { headers: { "Set-Cookie": setCookie } } : undefined);
+};
+
+export const meta: MetaFunction = ({ matches }) => {
+  const { t } = getMetaI18n(matches);
   return [
-    { title: APP_TITLE },
-    { name: "description", content: "女性月经精细化管理：记录、计算、理解你的身体节律。" },
+    { title: t("app.title") },
+    { name: "description", content: t("meta.default.description") },
   ];
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  // Loader data may be missing when the root loader itself threw (ErrorBoundary).
+  const i18n = useRouteLoaderData<typeof loader>("root");
+  const locale = i18n?.locale ?? DEFAULT_LOCALE;
+  const dir = i18n?.dir ?? "ltr";
+
   return (
-    <html lang="zh-CN">
+    <html lang={locale} dir={dir}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,7 +66,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        {children}
+        <I18nProvider locale={locale} dir={dir} messages={i18n?.messages}>
+          {children}
+        </I18nProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -76,42 +105,32 @@ export default function App() {
   return <Outlet />;
 }
 
+// Rendered inside `Layout`, which already provides <html lang dir>, <head> and the i18n context.
 export function ErrorBoundary() {
   const error = useRouteError();
+  const t = useT();
+  const hasMessages = useRouteLoaderData<typeof loader>("root") != null;
+  const genericTitle = hasMessages ? t("error.title") : "Something went wrong";
+  useEffect(() => {
+    document.title = isRouteErrorResponse(error)
+      ? `${error.status} ${error.statusText}`
+      : hasMessages
+        ? t("error.pageTitle")
+        : "App Error";
+  }, [error, hasMessages, t]);
+
   if (isRouteErrorResponse(error)) {
     return (
-      <html lang="zh-CN">
-        <head>
-          <meta charSet="utf-8" />
-          <meta name="viewport" content="width=device-width, initial-scale=1" />
-          <Meta />
-          <Links />
-          <title>{`${error.status} ${error.statusText}`}</title>
-        </head>
-        <body>
-          <h1>{error.status} {error.statusText}</h1>
-          <p>{String(error.data)}</p>
-          <ScrollRestoration />
-          <Scripts />
-        </body>
-      </html>
+      <>
+        <h1>{error.status} {error.statusText}</h1>
+        <p>{String(error.data)}</p>
+      </>
     );
   }
   return (
-    <html lang="zh-CN">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Meta />
-        <Links />
-        <title>App Error</title>
-      </head>
-      <body>
-        <h1>Something went wrong</h1>
-        <pre>{String(error)}</pre>
-        <ScrollRestoration />
-        <Scripts />
-      </body>
-    </html>
+    <>
+      <h1>{genericTitle}</h1>
+      <pre>{String(error)}</pre>
+    </>
   );
 }

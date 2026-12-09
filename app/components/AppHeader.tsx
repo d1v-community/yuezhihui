@@ -1,6 +1,7 @@
 import { Link } from "@remix-run/react";
 import { ThemeToggleButton } from "~/components/ThemeToggleButton";
-import { APP_TITLE } from "~/constants/app";
+import { LanguageSwitcher } from "~/components/LanguageSwitcher";
+import { useT } from "~/i18n/I18nProvider";
 
 export type AppHeaderUser = {
   displayName: string | null;
@@ -15,6 +16,7 @@ interface AppHeaderProps {
 
 export function AppHeader({ user, onLogout }: AppHeaderProps) {
   const displayName = user?.displayName || user?.username || user?.email;
+  const t = useT();
 
   return (
     <header className="w-full border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
@@ -24,10 +26,11 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
             to="/"
             className="text-base font-semibold tracking-tight text-slate-900 transition-colors hover:text-slate-700 dark:text-slate-100 dark:hover:text-white"
           >
-            {APP_TITLE}
+            {t("app.title")}
           </Link>
 
           <div className="flex items-center gap-3">
+            <LanguageSwitcher className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800" />
             <ThemeToggleButton />
 
             {user ? (
@@ -43,13 +46,13 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
                     to="/account"
                     className="mb-2 block px-3 py-1 text-sm text-slate-900 bg-white rounded shadow hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
                   >
-                    账号设置
+                    {t("nav.account")}
                   </Link>
                   <button
                     onClick={onLogout}
                     className="px-3 py-1 text-sm text-white bg-gray-800 rounded shadow hover:bg-gray-900 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white"
                   >
-                    退出登录
+                    {t("nav.logout")}
                   </button>
                 </div>
               </div>
@@ -58,7 +61,7 @@ export function AppHeader({ user, onLogout }: AppHeaderProps) {
                 to="/login"
                 className="text-sm text-gray-700 hover:text-gray-900 dark:text-slate-200 dark:hover:text-white"
               >
-                Login
+                {t("nav.login")}
               </Link>
             )}
           </div>

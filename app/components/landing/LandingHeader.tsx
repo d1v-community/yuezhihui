@@ -1,12 +1,19 @@
-import type { MouseEvent } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { Link, useLocation } from "@remix-run/react";
+import { BrandLockup } from "~/components/BrandMark";
 import type { AppHeaderUser } from "~/components/AppHeader";
-import { APP_TITLE } from "~/constants/app";
+import { LanguageSwitcher } from "~/components/LanguageSwitcher";
+import { useT } from "~/i18n/I18nProvider";
 
 interface LandingHeaderProps {
   user: AppHeaderUser;
   onLogout: () => void;
+  /** Transparent over a hero until the page scrolls (home page). */
+  overlay?: boolean;
 }
+
+const NAV_LINK =
+  "rounded-full px-3 py-1.5 transition-colors hover:bg-brand-ink/[0.05] hover:text-brand-ink active:opacity-70";
 
 function scrollToSection(e: MouseEvent<HTMLAnchorElement>, hash: string) {
   e.preventDefault();
@@ -18,9 +25,21 @@ function scrollToSection(e: MouseEvent<HTMLAnchorElement>, hash: string) {
   }
 }
 
-export function LandingHeader({ user, onLogout }: LandingHeaderProps) {
+export function LandingHeader({ user, onLogout, overlay = false }: LandingHeaderProps) {
   const displayName = user?.displayName || user?.username || user?.email;
   const location = useLocation();
+  const t = useT();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (!overlay) return;
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [overlay]);
+
+  const solid = !overlay || scrolled;
 
   const handleSectionNav = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
     if (location.pathname !== "/") return;
@@ -28,63 +47,75 @@ export function LandingHeader({ user, onLogout }: LandingHeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/70 backdrop-blur">
-      <div className="mx-auto max-w-7xl px-4 py-3">
+    <header
+      className={[
+        "lp-header sticky top-0 z-40 border-b",
+        solid
+          ? "border-brand-ink/[0.06] bg-brand-paper/80 shadow-[0_1px_0_rgba(255,255,255,0.6)_inset] backdrop-blur-xl"
+          : "border-transparent bg-transparent",
+      ].join(" ")}
+    >
+      <div className="mx-auto max-w-7xl px-4 py-3 md:px-6">
         <div className="flex items-center justify-between gap-4">
-          <Link to="/" className="text-sm font-semibold tracking-tight text-brand-text hover:text-black">
-            {APP_TITLE}
+          <Link to="/" className="group flex min-w-0 items-center" aria-label={t("app.title")}>
+            <BrandLockup
+              title={t("app.title")}
+              compact
+              markClassName="h-[1.9rem] w-[1.9rem] transition-transform duration-700 ease-out group-hover:-rotate-[24deg]"
+            />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1 text-sm text-brand-muted">
+          <nav className={["hidden lg:flex items-center gap-0.5 text-sm", solid ? "text-brand-muted" : "text-brand-ink/80"].join(" ")}>
             <Link
               to="/download"
-              className="px-3 py-2 -mx-1 hover:text-brand-text transition-colors active:opacity-70"
+              className={NAV_LINK}
             >
-              下载
+              {t("nav.download")}
             </Link>
             <Link
               to="/wiki"
-              className="px-3 py-2 -mx-1 hover:text-brand-text transition-colors active:opacity-70"
+              className={NAV_LINK}
             >
-              百科
+              {t("nav.wiki")}
             </Link>
             <Link
               to="/#problem"
               onClick={(e) => handleSectionNav(e, "#problem")}
-              className="px-3 py-2 -mx-1 hover:text-brand-text transition-colors active:opacity-70 cursor-pointer"
+              className={NAV_LINK}
             >
-              痛点
+              {t("nav.problem")}
             </Link>
             <Link
               to="/#demo"
               onClick={(e) => handleSectionNav(e, "#demo")}
-              className="px-3 py-2 -mx-1 hover:text-brand-text transition-colors active:opacity-70 cursor-pointer"
+              className={NAV_LINK}
             >
-              Demo
+              {t("nav.demo")}
             </Link>
             <Link
               to="/#philosophy"
               onClick={(e) => handleSectionNav(e, "#philosophy")}
-              className="px-3 py-2 -mx-1 hover:text-brand-text transition-colors active:opacity-70 cursor-pointer"
+              className={NAV_LINK}
             >
-              理念
+              {t("nav.philosophy")}
             </Link>
             <Link
               to="/#privacy"
               onClick={(e) => handleSectionNav(e, "#privacy")}
-              className="px-3 py-2 -mx-1 hover:text-brand-text transition-colors active:opacity-70 cursor-pointer"
+              className={NAV_LINK}
             >
-              隐私
+              {t("nav.privacy")}
             </Link>
           </nav>
 
           <div className="flex items-center gap-2">
+            <LanguageSwitcher />
             <Link
               to="/app"
               reloadDocument
-              className="rounded-full bg-brand-text px-4 py-2 text-sm font-medium text-white hover:bg-black/90 transition"
+              className="lp-cta hidden rounded-full bg-brand-ink px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-wine-deep sm:inline-flex"
             >
-              进入应用
+              {t("nav.openApp")}
             </Link>
 
             {user ? (
@@ -97,23 +128,23 @@ export function LandingHeader({ user, onLogout }: LandingHeaderProps) {
                     to="/account"
                     className="mb-2 block rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-brand-text shadow-sm hover:bg-brand-primary/35 transition"
                   >
-                    账号设置
+                    {t("nav.account")}
                   </Link>
                   <button
                     type="button"
                     onClick={onLogout}
                     className="rounded-xl border border-black/10 bg-white px-3 py-2 text-sm text-brand-text shadow-sm hover:bg-brand-primary/35 transition"
                   >
-                    退出登录
+                    {t("nav.logout")}
                   </button>
                 </div>
               </div>
             ) : (
               <Link
                 to="/login"
-                className="rounded-full border border-black/10 bg-white px-3 py-2 text-sm text-brand-muted hover:text-brand-text hover:bg-brand-primary/35 transition"
+                className="whitespace-nowrap rounded-full border border-brand-ink/10 bg-white/70 px-3 py-2 text-sm text-brand-muted transition hover:bg-white hover:text-brand-ink"
               >
-                登录
+                {t("nav.login")}
               </Link>
             )}
           </div>

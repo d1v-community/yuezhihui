@@ -9,9 +9,11 @@ type RevealProps = {
    */
   threshold?: number;
   rootMargin?: string;
+  /** Extra delay (ms) before revealing, used to stagger siblings. */
+  delay?: number;
 };
 
-export function Reveal({ children, className, threshold = 0.12, rootMargin = "0px 0px -10% 0px" }: RevealProps) {
+export function Reveal({ children, className, threshold = 0.12, rootMargin = "0px 0px -10% 0px", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(true); // SSR-friendly default (no hidden content before hydration)
 
@@ -44,7 +46,12 @@ export function Reveal({ children, className, threshold = 0.12, rootMargin = "0p
   }, [options]);
 
   return (
-    <div ref={ref} data-visible={visible ? "true" : "false"} className={["lp-reveal", className].filter(Boolean).join(" ")}>
+    <div
+      ref={ref}
+      data-visible={visible ? "true" : "false"}
+      className={["lp-reveal", className].filter(Boolean).join(" ")}
+      style={delay ? ({ "--lp-delay": `${delay}ms` } as React.CSSProperties) : undefined}
+    >
       {children}
     </div>
   );

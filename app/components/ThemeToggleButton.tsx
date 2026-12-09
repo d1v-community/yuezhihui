@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useT } from "~/i18n/I18nProvider";
 
 type Theme = "light" | "dark";
 
@@ -36,6 +37,7 @@ interface ThemeToggleButtonProps {
 
 export function ThemeToggleButton({ className }: ThemeToggleButtonProps) {
   const [theme, setTheme] = useState<Theme>("light");
+  const t = useT();
 
   useEffect(() => {
     const initial = getInitialTheme();
@@ -62,7 +64,7 @@ export function ThemeToggleButton({ className }: ThemeToggleButtonProps) {
     <button
       type="button"
       onClick={handleToggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      aria-label={isDark ? t("theme.switchToLight") : t("theme.switchToDark")}
       className={
         "inline-flex h-8 w-8 items-center justify-center rounded-full border text-xs transition " +
         "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:text-slate-900 " +

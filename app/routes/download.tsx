@@ -1,24 +1,29 @@
+import type { ShouldRevalidateFunction } from "@remix-run/react";
+import { isLocaleOnlyChange } from "~/i18n/locales";
 import { json, type LoaderFunctionArgs, type MetaFunction, type SerializeFrom } from "@remix-run/node";
 import { Link, useLoaderData, useNavigate } from "@remix-run/react";
 import { useEffect, useState } from "react";
-import appLogoUrl from "~/assets/branding/app_logo_master.png";
+import { BrandMark } from "~/components/BrandMark";
 import { LandingFooter } from "~/components/landing/LandingFooter";
 import { LandingHeader } from "~/components/landing/LandingHeader";
 import { Reveal } from "~/components/landing/Reveal";
-import { APP_TITLE, GITHUB_REPO_URL } from "~/constants/app";
+import { GITHUB_REPO_URL } from "~/constants/app";
+import { useI18n, useT } from "~/i18n/I18nProvider";
+import { getMetaI18n, pageTitle } from "~/i18n/meta";
 import { getReleaseSummaries, getRepoSummary, type ReleaseSummary } from "~/services/github.server";
 import { getUserFromRequest } from "~/utils/auth.server";
 import { getEnvWarningMessage } from "~/utils/env.server";
 
-export const meta: MetaFunction = () => {
+export const meta: MetaFunction = ({ matches }) => {
+  const { t } = getMetaI18n(matches);
   return [
-    { title: `下载 App · ${APP_TITLE}` },
-    {
-      name: "description",
-      content: "下载 FlowSense App，查看 GitHub 自动打包版本、资产文件与更新记录。",
-    },
+    { title: pageTitle(t, t("download.meta.title")) },
+    { name: "description", content: t("download.meta.description") },
   ];
 };
+
+export const shouldRevalidate: ShouldRevalidateFunction = ({ currentUrl, nextUrl, defaultShouldRevalidate }) =>
+  isLocaleOnlyChange(currentUrl, nextUrl) ? false : defaultShouldRevalidate;
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const [user, repo, releases] = await Promise.all([
@@ -31,24 +36,30 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   return json({ envWarning, releases, repo, user });
 };
 
-function formatReleaseDate(input: string) {
-  return new Intl.DateTimeFormat("zh-CN", {
+function formatReleaseDate(input: string, locale: string) {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
     timeStyle: "short",
   }).format(new Date(input));
 }
 
-function formatFileSize(size: number) {
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
-  return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+function formatFileSize(size: number, locale: string) {
+  const nf = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  if (size < 1024 * 1024) return `${nf.format(size / 1024)} KB`;
+  return `${nf.format(size / (1024 * 1024))} MB`;
 }
 
-function renderInlineText(text: string) {
+function formatCount(value: number, locale: string) {
+  return new Intl.NumberFormat(locale).format(value);
+}
+
+function InlineText({ text }: { text: string }) {
+  const t = useT();
   const changelogMatch = text.match(/\*\*Full Changelog\*\*:\s+(https?:\/\/\S+)/);
   if (changelogMatch) {
     return (
       <>
-        <span className="text-brand-muted">完整提交记录：</span>{" "}
+        <span className="text-brand-muted">{t("download.changelogLabel")}</span>{" "}
         <a href={changelogMatch[1]} target="_blank" rel="noreferrer" className="underline decoration-black/20 underline-offset-4 hover:decoration-black/60">
           GitHub Changelog
         </a>
@@ -56,7 +67,7 @@ function renderInlineText(text: string) {
     );
   }
 
-  return text;
+  return <>{text}</>;
 }
 
 function ReleaseNotes({ body }: { body: string }) {
@@ -93,7 +104,7 @@ function ReleaseNotes({ body }: { body: string }) {
 
         return (
           <p key={`${block}-${index}`} className="text-sm leading-relaxed text-brand-text">
-            {renderInlineText(block)}
+            <InlineText text={block} />
           </p>
         );
       })}
@@ -101,93 +112,353 @@ function ReleaseNotes({ body }: { body: string }) {
   );
 }
 
-function PrimaryDownloadCard({ release }: { release: ReleaseSummary }) {
-  const primaryAsset = release.assets[0];
+function Eyebrow({ index, children, tone = "light" }: { index?: string; children: React.ReactNode; tone?: "light" | "dark" }) {
+  return (
+    <div
+      className={[
+        "flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em]",
+        tone === "dark" ? "text-white/55" : "text-brand-muted",
+      ].join(" ")}
+    >
+      {index ? (
+        <span className={["font-display text-sm tabular-nums", tone === "dark" ? "text-brand-rose" : "text-brand-wine"].join(" ")}>
+          {index}
+        </span>
+      ) : null}
+      <span className={["h-px w-8", tone === "dark" ? "bg-white/25" : "bg-brand-ink/20"].join(" ")} aria-hidden />
+      {children}
+    </div>
+  );
+}
+
+function ArrowDown({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} aria-hidden>
+      <path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ArrowOut({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 16 16" className={className} aria-hidden>
+      <path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** The "object" of the page: a quiet plum card holding the build itself. */
+function InstallCard({ release }: { release: ReleaseSummary }) {
+  const { t, locale } = useI18n();
 
   return (
-    <div className="relative overflow-hidden rounded-[2rem] border border-black/5 bg-[#fffaf6] p-6 shadow-[0_28px_80px_rgba(77,39,47,0.10)] md:p-8">
-      <div className="absolute inset-0 download-radial-bg opacity-90" aria-hidden />
-      <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-brand-muted">
-            Latest Release
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-            GitHub Actions
-          </div>
+    <div className="relative mx-auto w-full max-w-md">
+      <div className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(circle_at_50%_40%,rgba(140,59,77,0.28),transparent_65%)] blur-2xl" aria-hidden />
+      <div className="relative overflow-hidden rounded-[2.5rem] bg-brand-plum p-7 text-white shadow-[0_40px_100px_rgba(42,28,33,0.35)] md:p-9">
+        <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_80%_0%,rgba(213,154,145,0.28),transparent_60%),radial-gradient(70%_50%_at_0%_100%,rgba(140,59,77,0.45),transparent_60%)]" aria-hidden />
+        <svg viewBox="0 0 200 200" className="absolute -end-16 -top-16 h-64 w-64 text-white/10 motion-safe:animate-lp-spin-slow" aria-hidden>
+          <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" strokeDasharray="2 8" />
+          <circle cx="100" cy="8" r="3" fill="#D59A91" />
+        </svg>
 
-          <h1 className="mt-5 max-w-2xl text-4xl font-semibold tracking-tight text-brand-text md:text-6xl">
-            下载自动打包的最新 App 版本。
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-muted md:text-lg">
-            每次 Flutter 端 release 工作流完成后，这里会自动展示新的 APK、发布时间和更新记录。
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            {primaryAsset ? (
-              <a
-                href={primaryAsset.url}
-                className="inline-flex items-center justify-center rounded-full bg-brand-text px-6 py-3 text-sm font-medium text-white transition hover:bg-black/90"
-              >
-                下载 {primaryAsset.name}
-              </a>
-            ) : null}
-            <a
-              href={release.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white/80 px-6 py-3 text-sm font-medium text-brand-text transition hover:bg-white"
-            >
-              查看 Release 页面
-            </a>
-          </div>
-
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-black/5 bg-white/78 p-4 backdrop-blur">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">版本</div>
-              <div className="mt-2 text-lg font-semibold text-brand-text">{release.tagName}</div>
-            </div>
-            <div className="rounded-2xl border border-black/5 bg-white/78 p-4 backdrop-blur">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">发布时间</div>
-              <div className="mt-2 text-lg font-semibold text-brand-text">{formatReleaseDate(release.publishedAt)}</div>
-            </div>
-            <div className="rounded-2xl border border-black/5 bg-white/78 p-4 backdrop-blur">
-              <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">文件体积</div>
-              <div className="mt-2 text-lg font-semibold text-brand-text">
-                {primaryAsset ? formatFileSize(primaryAsset.size) : "待生成"}
-              </div>
+        <div className="relative">
+          <div className="flex items-center gap-4">
+            <BrandMark title={t("download.logoAlt")} className="h-16 w-16 drop-shadow-[0_12px_30px_rgba(0,0,0,0.35)]" />
+            <div className="min-w-0">
+              <div className="text-xs uppercase tracking-[0.2em] text-white/50">FlowSense</div>
+              <div className="mt-1 truncate font-display text-2xl">{release.name || release.tagName}</div>
             </div>
           </div>
-        </div>
+          <p className="mt-6 text-sm leading-relaxed text-white/65">{t("download.phone.tagline")}</p>
 
-        <div className="relative mx-auto flex w-full max-w-md items-center justify-center">
-          <div className="absolute inset-x-12 bottom-6 top-12 rounded-full bg-[#cf6375]/18 blur-3xl" aria-hidden />
-          <div className="relative w-full overflow-hidden rounded-[2.4rem] border border-white/70 bg-[linear-gradient(180deg,#7f2744_0%,#c55b68_48%,#f6c3b0_100%)] p-5 text-white shadow-[0_35px_90px_rgba(95,31,48,0.28)]">
-            <div className="flex items-center justify-between text-xs uppercase tracking-[0.22em] text-white/70">
-              <span>FlowSense App</span>
-              <span>Android</span>
-            </div>
-            <div className="mt-6 rounded-[2rem] bg-white/12 p-5 backdrop-blur-sm">
-              <img src={appLogoUrl} alt="FlowSense App logo" className="h-20 w-20 rounded-[1.25rem] shadow-2xl" />
-              <div className="mt-5 text-3xl font-semibold tracking-tight">{release.name}</div>
-              <div className="mt-2 text-sm leading-relaxed text-white/78">
-                开源仓库自动产出，面向真实安装与持续更新。
-              </div>
-            </div>
-            <div className="mt-5 grid gap-3">
-              {release.assets.slice(0, 3).map((asset) => (
-                <div key={asset.name} className="rounded-[1.4rem] border border-white/15 bg-black/10 px-4 py-3 backdrop-blur-sm">
-                  <div className="text-sm font-medium text-white">{asset.name}</div>
-                  <div className="mt-1 flex items-center justify-between text-xs text-white/72">
-                    <span>{formatFileSize(asset.size)}</span>
-                    <span>{asset.downloadCount} downloads</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <ul className="mt-7 divide-y divide-white/10 border-y border-white/10">
+            {release.assets.slice(0, 3).map((asset) => (
+              <li key={asset.name}>
+                <a href={asset.url} className="group flex items-center gap-4 py-4 transition-colors hover:text-brand-blush">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 transition-colors group-hover:border-brand-rose group-hover:bg-brand-rose/15">
+                    <ArrowDown className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium">{asset.name}</span>
+                    <span className="mt-0.5 block text-xs text-white/45">
+                      {formatFileSize(asset.size, locale)} · {t("download.phone.downloads", { count: formatCount(asset.downloadCount, locale) })}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+            {release.assets.length === 0 ? <li className="py-4 text-sm text-white/55">{t("download.feed.noAssets")}</li> : null}
+          </ul>
+
+          <div className="mt-6 flex items-center justify-between text-xs text-white/45">
+            <span className="font-display text-base text-brand-rose">{release.tagName}</span>
+            <span>{formatReleaseDate(release.publishedAt, locale)}</span>
           </div>
         </div>
       </div>
     </div>
+  );
+}
+
+function Hero({ release }: { release: ReleaseSummary | undefined }) {
+  const { t, locale } = useI18n();
+  const primaryAsset = release?.assets[0];
+
+  const meta = release
+    ? [
+        { label: t("download.stat.version"), value: release.tagName },
+        { label: t("download.stat.publishedAt"), value: formatReleaseDate(release.publishedAt, locale) },
+        { label: t("download.stat.fileSize"), value: primaryAsset ? formatFileSize(primaryAsset.size, locale) : t("download.stat.pending") },
+      ]
+    : [];
+
+  return (
+    <section className="relative -mt-[57px] overflow-hidden pt-[57px]">
+      <div className="lp-hero-mist absolute inset-0" aria-hidden />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 md:px-8 md:pb-28 md:pt-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div>
+          <div className="lp-enter" style={{ "--lp-delay": "60ms" } as React.CSSProperties}>
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-brand-ink/10 bg-white/60 px-3.5 py-1.5 text-xs font-medium text-brand-muted backdrop-blur">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inset-0 rounded-full bg-emerald-500/60 motion-safe:animate-ping" aria-hidden />
+                <span className="relative h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
+              </span>
+              {t("download.badge.latestRelease")}
+              {release ? <span className="font-display text-brand-wine">{release.tagName}</span> : null}
+            </div>
+          </div>
+
+          <h1
+            className="lp-enter mt-7 max-w-2xl text-balance font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.06] tracking-tight text-brand-ink"
+            style={{ "--lp-delay": "160ms" } as React.CSSProperties}
+          >
+            {t("download.hero.title")}
+          </h1>
+          <p
+            className="lp-enter mt-6 max-w-xl text-base leading-relaxed text-brand-muted md:text-lg"
+            style={{ "--lp-delay": "280ms" } as React.CSSProperties}
+          >
+            {t("download.hero.body")}
+          </p>
+
+          <div className="lp-enter mt-10 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ "--lp-delay": "400ms" } as React.CSSProperties}>
+            {primaryAsset ? (
+              <a
+                href={primaryAsset.url}
+                className="lp-cta group inline-flex items-center justify-center gap-2.5 rounded-full bg-brand-wine px-7 py-3.5 text-sm font-medium text-white shadow-[0_14px_30px_rgba(140,59,77,0.28)] hover:bg-brand-wine-deep"
+              >
+                <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
+                {t("download.downloadAsset", { name: primaryAsset.name })}
+              </a>
+            ) : (
+              <a
+                href={`${GITHUB_REPO_URL}/releases`}
+                target="_blank"
+                rel="noreferrer"
+                className="lp-cta inline-flex items-center justify-center rounded-full bg-brand-wine px-7 py-3.5 text-sm font-medium text-white hover:bg-brand-wine-deep"
+              >
+                {t("download.empty.cta")}
+              </a>
+            )}
+            {release ? (
+              <a
+                href={release.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-ink underline decoration-brand-ink/20 underline-offset-[6px] transition-colors hover:decoration-brand-wine"
+              >
+                {t("download.viewRelease")}
+                <ArrowOut className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100" />
+              </a>
+            ) : null}
+          </div>
+
+          {meta.length ? (
+            <dl
+              className="lp-enter mt-14 grid max-w-xl grid-cols-3 divide-x divide-brand-ink/10 border-t border-brand-ink/10 rtl:divide-x-reverse"
+              style={{ "--lp-delay": "520ms" } as React.CSSProperties}
+            >
+              {meta.map((item) => (
+                <div key={item.label} className="px-4 pt-5 first:ps-0">
+                  <dt className="text-xs text-brand-muted">{item.label}</dt>
+                  <dd className="mt-1.5 font-display text-lg leading-snug text-brand-ink md:text-xl">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
+
+        <div className="lp-enter" style={{ "--lp-delay": "360ms" } as React.CSSProperties}>
+          {release ? (
+            <InstallCard release={release} />
+          ) : (
+            <div className="mx-auto max-w-md rounded-[2.5rem] border border-dashed border-brand-ink/15 bg-white/50 p-10 text-center">
+              <BrandMark title={t("download.logoAlt")} className="mx-auto h-16 w-16" />
+              <div className="mt-6 font-display text-2xl text-brand-ink">{t("download.empty.title")}</div>
+              <p className="mt-3 text-sm leading-relaxed text-brand-muted">{t("download.empty.body")}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ReleaseTimeline({ releases }: { releases: ReleaseSummary[] }) {
+  const { t, locale } = useI18n();
+  if (releases.length === 0) return null;
+
+  return (
+    <section className="border-t border-brand-ink/[0.07] bg-white/40">
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <Reveal>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Eyebrow index="01">{t("download.feed.eyebrow")}</Eyebrow>
+              <h2 className="mt-5 font-display text-3xl tracking-tight text-brand-ink md:text-5xl">{t("download.feed.title")}</h2>
+            </div>
+            <a
+              href={`${GITHUB_REPO_URL}/releases`}
+              target="_blank"
+              rel="noreferrer"
+              className="group inline-flex items-center gap-1.5 text-sm text-brand-muted transition-colors hover:text-brand-wine"
+            >
+              {t("download.feed.viewAll")}
+              <ArrowOut className="h-3.5 w-3.5 rtl:-scale-x-100" />
+            </a>
+          </div>
+        </Reveal>
+
+        <ol className="relative mt-14 md:mt-20">
+          <span className="lp-pipe-line absolute bottom-6 start-[7px] top-2 w-px bg-gradient-to-b from-brand-wine/50 via-brand-ink/15 to-transparent md:start-[calc(12rem+7px)]" aria-hidden />
+          {releases.map((release, index) => (
+            <li key={release.tagName} className="relative pb-14 last:pb-0 md:pb-20">
+              <Reveal delay={Math.min(index, 3) * 80}>
+                <div className="grid gap-4 ps-10 md:grid-cols-[12rem_1fr] md:gap-0 md:ps-0">
+                  <div className="md:pe-10 md:text-end">
+                    <div className="font-display text-2xl text-brand-ink md:text-3xl">{release.tagName}</div>
+                    <div className="mt-1 text-xs text-brand-muted">
+                      {t("download.feed.publishedOn", { date: formatReleaseDate(release.publishedAt, locale) })}
+                    </div>
+                  </div>
+
+                  <span
+                    className={[
+                      "absolute start-0 top-2 flex h-[15px] w-[15px] items-center justify-center rounded-full border-2 md:start-48",
+                      index === 0 ? "border-brand-wine bg-brand-paper" : "border-brand-ink/20 bg-brand-paper",
+                    ].join(" ")}
+                    aria-hidden
+                  >
+                    {index === 0 ? <span className="h-1.5 w-1.5 rounded-full bg-brand-wine" /> : null}
+                    {index === 0 ? <span className="lp-halo absolute -inset-1 rounded-full bg-brand-wine/25" /> : null}
+                  </span>
+
+                  <article className="md:ps-12">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.16em]">
+                      <span className={index === 0 ? "text-brand-wine" : "text-brand-muted"}>
+                        {index === 0 ? t("download.feed.latest") : t("download.feed.archive")}
+                      </span>
+                      {release.isPrerelease ? (
+                        <span className="rounded-full border border-brand-ink/10 px-2 py-0.5 normal-case tracking-normal text-brand-muted">
+                          {t("download.feed.prerelease")}
+                        </span>
+                      ) : null}
+                    </div>
+                    <h3 className="mt-2 text-xl font-medium tracking-tight text-brand-ink md:text-2xl">{release.name || release.tagName}</h3>
+
+                    <div className="mt-6 rounded-3xl border border-brand-ink/[0.07] bg-brand-paper/80 p-6 md:p-7">
+                      <ReleaseNotes body={release.body || t("download.feed.noNotes")} />
+                    </div>
+
+                    {release.assets.length > 0 ? (
+                      <div className="mt-5 flex flex-wrap gap-2.5">
+                        {release.assets.map((asset) => (
+                          <a
+                            key={asset.name}
+                            href={asset.url}
+                            className="lp-lift group inline-flex items-center gap-2.5 rounded-full border border-brand-ink/10 bg-white px-4 py-2 text-sm text-brand-ink"
+                          >
+                            <ArrowDown className="h-3.5 w-3.5 text-brand-wine" />
+                            <span className="font-medium">{asset.name}</span>
+                            <span className="text-xs text-brand-muted">
+                              {formatFileSize(asset.size, locale)} · {t("download.feed.downloadCount", { count: formatCount(asset.downloadCount, locale) })}
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="mt-5 text-sm text-brand-muted">{t("download.feed.noAssets")}</p>
+                    )}
+                  </article>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function OpenSource({ repo }: { repo: SerializeFrom<typeof loader>["repo"] }) {
+  const { t, locale } = useI18n();
+  const stats = [
+    { label: t("download.repo.stars"), value: formatCount(repo.stars, locale) },
+    { label: t("download.repo.issues"), value: formatCount(repo.issues, locale) },
+    { label: t("download.repo.visibility"), value: repo.visibility },
+  ];
+
+  return (
+    <section className="bg-brand-plum text-white">
+      <div className="relative mx-auto max-w-6xl overflow-hidden px-5 py-20 md:px-8 md:py-28">
+        <div className="pointer-events-none absolute -end-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(140,59,77,0.55),transparent_65%)] blur-2xl" aria-hidden />
+        <div className="relative grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <Reveal>
+            <Eyebrow index="02" tone="dark">
+              {t("download.repo.eyebrow")}
+            </Eyebrow>
+            <h2 className="mt-5 max-w-xl text-balance font-display text-3xl leading-tight tracking-tight md:text-5xl">{t("download.repo.title")}</h2>
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-white/60">{t("download.repo.body")}</p>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noreferrer"
+                className="lp-cta inline-flex items-center gap-2 rounded-full bg-brand-paper px-7 py-3.5 text-sm font-medium text-brand-wine-deep hover:bg-white"
+              >
+                {t("download.repo.view")}
+                <ArrowOut className="h-3.5 w-3.5 rtl:-scale-x-100" />
+              </a>
+              <Link
+                to="/app"
+                reloadDocument
+                className="text-sm font-medium text-white/80 underline decoration-white/25 underline-offset-[6px] transition-colors hover:text-white hover:decoration-white/70"
+              >
+                {t("download.repo.openWeb")}
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 backdrop-blur md:p-8">
+              <div className="text-xs text-white/45">{t("download.repo.label")}</div>
+              <div className="mt-2 break-all font-display text-2xl text-brand-blush">
+                {repo.owner}/{repo.name}
+              </div>
+              <p className="mt-2 text-sm text-white/55">{repo.description ?? t("download.repo.descriptionFallback")}</p>
+              <dl className="mt-8 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 rtl:divide-x-reverse">
+                {stats.map((s) => (
+                  <div key={s.label} className="px-4 pt-5 first:ps-0">
+                    <dt className="text-xs text-white/45">{s.label}</dt>
+                    <dd className="mt-1.5 font-display text-2xl capitalize tabular-nums">{s.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -222,173 +493,22 @@ export default function DownloadPage() {
     }
   };
 
-  const latestRelease = releases[0];
-
   return (
-    <div className="min-h-screen bg-[#fffdf9] text-brand-text">
+    <div className="lp-grain flex min-h-screen flex-col bg-brand-paper text-brand-ink">
       {envWarning ? (
-        <div className="w-full bg-red-50 border-b border-red-200 text-red-700 text-sm text-center py-2 px-4">
-          {envWarning}
-        </div>
+        <div className="w-full border-b border-red-200 bg-red-50 px-4 py-2 text-center text-sm text-red-700">{envWarning}</div>
       ) : null}
 
-      <LandingHeader user={clientUser ?? user} onLogout={handleLogout} />
+      <div className="lp-scroll-progress" aria-hidden />
+      <LandingHeader user={clientUser ?? user} onLogout={handleLogout} overlay />
 
-      <main className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(246,195,176,0.26),transparent_34%),radial-gradient(circle_at_90%_18%,rgba(127,39,68,0.10),transparent_28%),linear-gradient(180deg,#fffdf9_0%,#fff8f1_100%)]" aria-hidden />
-
-        <section className="relative mx-auto max-w-7xl px-4 pb-14 pt-12 md:pb-20 md:pt-16">
-          <Reveal>
-            {latestRelease ? (
-              <PrimaryDownloadCard release={latestRelease} />
-            ) : (
-              <div className="rounded-[2rem] border border-dashed border-black/10 bg-white/80 p-10 text-center">
-                <div className="text-2xl font-semibold tracking-tight text-brand-text">首个公开 release 正在准备</div>
-                <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-brand-muted">
-                  仓库已经公开。等 GitHub Actions 完成自动打包后，这里会直接展示可下载的安装包和变更说明。
-                </p>
-                <div className="mt-6 flex justify-center">
-                  <a
-                    href={`${GITHUB_REPO_URL}/releases`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center justify-center rounded-full bg-brand-text px-6 py-3 text-sm font-medium text-white transition hover:bg-black/90"
-                  >
-                    打开 GitHub Releases
-                  </a>
-                </div>
-              </div>
-            )}
-          </Reveal>
-        </section>
-
-        <section className="relative mx-auto grid max-w-7xl gap-6 px-4 pb-16 md:grid-cols-[0.78fr_1.22fr] md:pb-24">
-          <Reveal className="h-full">
-            <aside className="h-full rounded-[2rem] border border-black/5 bg-white/78 p-6 shadow-[0_18px_60px_rgba(43,43,43,0.06)] backdrop-blur">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-brand-muted">Open Source</div>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-brand-text">GitHub 仓库已公开</h2>
-              <p className="mt-3 text-sm leading-relaxed text-brand-muted">
-                下载页直接面向公开仓库数据，版本、资产和更新记录都来自 GitHub Releases。
-              </p>
-
-              <div className="mt-6 space-y-3">
-                <div className="rounded-2xl border border-black/5 bg-[#fff8f3] p-4">
-                  <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Repository</div>
-                  <div className="mt-2 text-lg font-semibold text-brand-text">
-                    {repo.owner}/{repo.name}
-                  </div>
-                  <div className="mt-2 text-sm text-brand-muted">{repo.description ?? "Open source FlowSense repository"}</div>
-                </div>
-                <div className="grid gap-3 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-                  <div className="rounded-2xl border border-black/5 bg-white p-4">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Visibility</div>
-                    <div className="mt-2 text-lg font-semibold text-brand-text">{repo.visibility.toUpperCase()}</div>
-                  </div>
-                  <div className="rounded-2xl border border-black/5 bg-white p-4">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Stars</div>
-                    <div className="mt-2 text-lg font-semibold text-brand-text">{repo.stars}</div>
-                  </div>
-                  <div className="rounded-2xl border border-black/5 bg-white p-4">
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Issues</div>
-                    <div className="mt-2 text-lg font-semibold text-brand-text">{repo.issues}</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-col gap-3">
-                <a
-                  href={repo.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center rounded-full bg-brand-text px-5 py-3 text-sm font-medium text-white transition hover:bg-black/90"
-                >
-                  查看 GitHub 仓库
-                </a>
-                <Link
-                  to="/app"
-                  reloadDocument
-                  className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-medium text-brand-text transition hover:bg-brand-primary/35"
-                >
-                  打开 Web 版本
-                </Link>
-              </div>
-            </aside>
-          </Reveal>
-
-          <div className="space-y-5">
-            <Reveal>
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <div className="text-[11px] uppercase tracking-[0.24em] text-brand-muted">Release Feed</div>
-                  <h2 className="mt-3 text-2xl font-semibold tracking-tight text-brand-text md:text-3xl">版本与更新记录</h2>
-                </div>
-                <a href={`${GITHUB_REPO_URL}/releases`} target="_blank" rel="noreferrer" className="text-sm text-brand-muted underline decoration-black/15 underline-offset-4 hover:text-brand-text hover:decoration-black/50">
-                  查看全部 Releases
-                </a>
-              </div>
-            </Reveal>
-
-            {releases.map((release, index) => (
-              <Reveal key={release.tagName}>
-                <article className="overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-[0_18px_60px_rgba(43,43,43,0.05)]">
-                  <div className="border-b border-black/5 bg-[#fff8f1] px-6 py-5">
-                    <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-                      <div>
-                        <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-brand-muted">
-                          <span>{index === 0 ? "Latest" : "Archive"}</span>
-                          {release.isPrerelease ? <span className="rounded-full bg-black/5 px-2 py-0.5 tracking-normal">Pre-release</span> : null}
-                        </div>
-                        <h3 className="mt-2 text-xl font-semibold tracking-tight text-brand-text">{release.name}</h3>
-                        <p className="mt-2 text-sm text-brand-muted">
-                          {release.tagName} · 发布于 {formatReleaseDate(release.publishedAt)}
-                        </p>
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {release.assets.map((asset) => (
-                          <a
-                            key={asset.name}
-                            href={asset.url}
-                            className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-brand-text transition hover:bg-brand-primary/35"
-                          >
-                            下载 {asset.name}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-6 px-6 py-6 lg:grid-cols-[0.86fr_1.14fr]">
-                    <div className="space-y-3">
-                      {release.assets.length > 0 ? (
-                        release.assets.map((asset) => (
-                          <div key={asset.name} className="rounded-2xl border border-black/5 bg-[#fffdf9] p-4">
-                            <div className="text-sm font-semibold text-brand-text">{asset.name}</div>
-                            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm text-brand-muted">
-                              <span>{formatFileSize(asset.size)}</span>
-                              <span>{asset.downloadCount} 次下载</span>
-                              <span>{asset.contentType || "binary asset"}</span>
-                            </div>
-                          </div>
-                        ))
-                      ) : (
-                        <div className="rounded-2xl border border-dashed border-black/10 bg-[#fffdf9] p-4 text-sm text-brand-muted">
-                          该 release 暂无可下载资产。
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="rounded-2xl border border-black/5 bg-[#fffdfa] p-5">
-                      <ReleaseNotes body={release.body || "暂无更新记录。"} />
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </section>
+      <main className="min-h-0 flex-1">
+        <Hero release={releases[0]} />
+        <ReleaseTimeline releases={releases} />
+        <OpenSource repo={repo} />
       </main>
 
-      <LandingFooter />
+      <LandingFooter showWordmark />
     </div>
   );
 }

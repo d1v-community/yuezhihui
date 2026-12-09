@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- FlowSense favicon: the crescent and sparkle only, redrawn for 16-48px. -->
+  <defs>
+    <linearGradient id="fs-tile" x1="160" y1="0" x2="864" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8E3A54"/>
+      <stop offset="1" stop-color="#571C2D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#fs-tile)"/>
+  <g transform="translate(512 512) scale(1.12) translate(-512 -512)"><path fill="#FBF2EC" d="M799.2 580.7A310 310 0 1 1 484.2 206.2A246 246 0 1 0 799.2 580.7Z"/>
+  <path transform="translate(595.0 277.0) scale(7.916666666666667)" d="M12 0c1 8 4 11 12 12-8 1-11 4-12 12-1-8-4-11-12-12 8-1 11-4 12-12Z" fill="#F2C66A"/></g>
+</svg>

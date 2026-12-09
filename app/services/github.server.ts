@@ -74,9 +74,14 @@ function getGitHubHeaders() {
   return headers;
 }
 
+const REQUEST_TIMEOUT_MS = 4000;
+const CACHE_TTL_MS = 10 * 60 * 1000;
+const cache = new Map<string, { at: number; value: unknown }>();
+
 async function fetchGitHubJson<T>(path: string): Promise<T> {
   const response = await fetch(`https://api.github.com${path}`, {
     headers: getGitHubHeaders(),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -86,8 +91,33 @@ async function fetchGitHubJson<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+/**
+ * Cached GitHub read: fresh values are reused for CACHE_TTL_MS; on failure or
+ * timeout the last good value (or the fallback) is served so pages never hang.
+ */
+async function cachedGitHubJson<T>(path: string, fallback: T): Promise<T> {
+  const hit = cache.get(path);
+  if (hit && Date.now() - hit.at < CACHE_TTL_MS) return hit.value as T;
+  try {
+    const value = await fetchGitHubJson<T>(path);
+    cache.set(path, { at: Date.now(), value });
+    return value;
+  } catch (error) {
+    console.warn(`[github] ${path} unavailable, serving ${hit ? "stale" : "fallback"} data:`, error);
+    return hit ? (hit.value as T) : fallback;
+  }
+}
+
 export async function getRepoSummary(): Promise<RepoSummary> {
-  const repo = await fetchGitHubJson<GitHubRepoApiItem>(`/repos/${GITHUB_OWNER}/${GITHUB_REPO}`);
+  const repo = await cachedGitHubJson<GitHubRepoApiItem>(`/repos/${GITHUB_OWNER}/${GITHUB_REPO}`, {
+    description: null,
+    html_url: GITHUB_REPO_URL,
+    name: GITHUB_REPO,
+    open_issues_count: 0,
+    owner: { login: GITHUB_OWNER },
+    stargazers_count: 0,
+    visibility: "public",
+  });
 
   return {
     description: repo.description,
@@ -101,8 +131,9 @@ export async function getRepoSummary(): Promise<RepoSummary> {
 }
 
 export async function getReleaseSummaries(limit = 6): Promise<ReleaseSummary[]> {
-  const releases = await fetchGitHubJson<GitHubReleaseApiItem[]>(
+  const releases = await cachedGitHubJson<GitHubReleaseApiItem[]>(
     `/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases?per_page=${limit}`,
+    [],
   );
 
   return releases

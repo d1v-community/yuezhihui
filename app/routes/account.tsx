@@ -2,16 +2,20 @@ import { json, redirect, type LoaderFunctionArgs, type MetaFunction } from "@rem
 import { useLoaderData, useNavigate } from "@remix-run/react";
 import { useState } from "react";
 import { AppShell } from "~/components/AppShell";
-import { APP_TITLE } from "~/constants/app";
+import { useT } from "~/i18n/I18nProvider";
+import { getMetaI18n, pageTitle } from "~/i18n/meta";
 import { getUserFromRequest } from "~/utils/auth.server";
 import { getEnvWarningMessage } from "~/utils/env.server";
 
-export const meta: MetaFunction = () => {
+export const meta: MetaFunction = ({ matches }) => {
+  const { t } = getMetaI18n(matches);
   return [
-    { title: `账号设置 · ${APP_TITLE}` },
-    { name: "description", content: "管理登录信息、查看账号状态，并在应用内删除账号与相关数据。" },
+    { title: pageTitle(t, t("account.meta.title")) },
+    { name: "description", content: t("account.meta.description") },
   ];
 };
+
+const DELETE_CONFIRM_WORD = "DELETE";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const user = await getUserFromRequest(request);
@@ -33,6 +37,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 export default function AccountPage() {
   const { user, envWarning } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
+  const t = useT();
   const [confirmText, setConfirmText] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -51,8 +56,8 @@ export default function AccountPage() {
   };
 
   const handleDelete = async () => {
-    if (confirmText !== "DELETE") {
-      setError('请输入 "DELETE" 以确认删除账号。');
+    if (confirmText !== DELETE_CONFIRM_WORD) {
+      setError(t("account.delete.confirmError", { word: DELETE_CONFIRM_WORD }));
       return;
     }
 
@@ -64,7 +69,7 @@ export default function AccountPage() {
       const payload = await response.json().catch(() => null);
 
       if (!response.ok || !payload?.success) {
-        throw new Error(payload?.error || "删除账号失败");
+        throw new Error(payload?.error || t("account.delete.failed"));
       }
 
       try {
@@ -75,7 +80,7 @@ export default function AccountPage() {
 
       navigate("/?accountDeleted=1", { replace: true });
     } catch (err) {
-      setError(err instanceof Error ? err.message : "删除账号失败");
+      setError(err instanceof Error ? err.message : t("account.delete.failed"));
     } finally {
       setSubmitting(false);
     }
@@ -86,26 +91,26 @@ export default function AccountPage() {
       <div className="min-h-full bg-[linear-gradient(180deg,#fffdf9_0%,#fff7ef_100%)] px-4 py-10">
         <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <section className="rounded-[2rem] border border-black/5 bg-white/88 p-7 shadow-[0_18px_60px_rgba(43,43,43,0.06)]">
-            <div className="text-[11px] uppercase tracking-[0.24em] text-brand-muted">Account</div>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-brand-text">账号设置</h1>
+            <div className="text-[11px] uppercase tracking-[0.24em] text-brand-muted">{t("account.eyebrow")}</div>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-brand-text">{t("account.title")}</h1>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-brand-muted">
-              你可以在这里查看当前登录身份、退出登录，或按苹果审核要求直接删除账号与相关个人数据。
+              {t("account.intro")}
             </p>
 
             <div className="mt-8 space-y-4">
               <div className="rounded-2xl border border-black/5 bg-[#fff8f3] p-5">
-                <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Display Name</div>
-                <div className="mt-2 text-lg font-semibold text-brand-text">{user.displayName || "未设置"}</div>
+                <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">{t("account.field.displayName")}</div>
+                <div className="mt-2 text-lg font-semibold text-brand-text">{user.displayName || t("account.notSet")}</div>
               </div>
 
               <div className="rounded-2xl border border-black/5 bg-[#fffdfa] p-5">
-                <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Email</div>
+                <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">{t("account.field.email")}</div>
                 <div className="mt-2 text-lg font-semibold text-brand-text">{user.email}</div>
               </div>
 
               <div className="rounded-2xl border border-black/5 bg-[#fffdfa] p-5">
-                <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">Username</div>
-                <div className="mt-2 text-lg font-semibold text-brand-text">{user.username || "未设置"}</div>
+                <div className="text-[11px] uppercase tracking-[0.22em] text-brand-muted">{t("account.field.username")}</div>
+                <div className="mt-2 text-lg font-semibold text-brand-text">{user.username || t("account.notSet")}</div>
               </div>
             </div>
 
@@ -115,55 +120,55 @@ export default function AccountPage() {
                 onClick={handleLogout}
                 className="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-5 py-3 text-sm font-medium text-brand-text transition hover:bg-brand-primary/35"
               >
-                退出登录
+                {t("nav.logout")}
               </button>
               <button
                 type="button"
                 onClick={() => navigate("/app")}
                 className="inline-flex items-center justify-center rounded-full bg-brand-text px-5 py-3 text-sm font-medium text-white transition hover:bg-black/90"
               >
-                返回应用
+                {t("account.backToApp")}
               </button>
             </div>
           </section>
 
           <section className="rounded-[2rem] border border-[#d98a92]/30 bg-[linear-gradient(180deg,#fff5f4_0%,#fff0ef_100%)] p-7 shadow-[0_18px_60px_rgba(127,39,68,0.08)]">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#d98a92]/30 bg-white/70 px-3 py-1 text-[11px] uppercase tracking-[0.24em] text-[#8f3d4f]">
-              Dangerous Action
+              {t("account.danger.badge")}
             </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-brand-text">删除账号</h2>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-brand-text">{t("account.delete.title")}</h2>
             <p className="mt-3 text-sm leading-relaxed text-brand-muted">
-              删除后当前账号会立即停用并退出登录，后台将以软删除方式保留数据，用于未来可能的人工恢复。
+              {t("account.delete.body")}
             </p>
 
             <div className="mt-6 rounded-[1.6rem] border border-[#d98a92]/25 bg-white/85 p-5">
-              <div className="text-sm font-semibold text-brand-text">将被删除的数据</div>
+              <div className="text-sm font-semibold text-brand-text">{t("account.delete.listTitle")}</div>
               <ul className="mt-4 space-y-3 text-sm leading-relaxed text-brand-muted">
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b94a62]" aria-hidden />
-                  <span>账号资料会被停用，登录凭证会立即失效</span>
+                  <span>{t("account.delete.item1")}</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b94a62]" aria-hidden />
-                  <span>经期记录、分析结果、分享数据等用户关联内容将被一并下线</span>
+                  <span>{t("account.delete.item2")}</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#b94a62]" aria-hidden />
-                  <span>该邮箱对应的活跃验证码记录会被清除</span>
+                  <span>{t("account.delete.item3")}</span>
                 </li>
               </ul>
             </div>
 
             <div className="mt-6">
               <label htmlFor="delete-confirm" className="block text-xs font-medium uppercase tracking-[0.18em] text-brand-muted">
-                输入 DELETE 确认
+                {t("account.delete.confirmLabel", { word: DELETE_CONFIRM_WORD })}
               </label>
               <input
                 id="delete-confirm"
                 type="text"
                 value={confirmText}
                 onChange={(event) => setConfirmText(event.target.value.trim())}
-                placeholder="DELETE"
+                placeholder={DELETE_CONFIRM_WORD}
                 className="mt-2 w-full rounded-2xl border border-[#d98a92]/35 bg-white px-4 py-3 text-sm text-brand-text outline-none transition placeholder:text-brand-muted focus:border-[#b94a62] focus:ring-2 focus:ring-[#b94a62]/15"
               />
             </div>
@@ -180,7 +185,7 @@ export default function AccountPage() {
               disabled={submitting}
               className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[#8f2439] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#761d30] disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting ? "正在删除账号..." : "删除并停用账号"}
+              {submitting ? t("account.delete.deleting") : t("account.delete.submit")}
             </button>
           </section>
         </div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="744" viewBox="140 140 744 744">
+  <!-- FlowSense glyph, no tile: for use beside the wordmark. -->
+  <mask id="fs-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+    <rect width="1024" height="1024" fill="#fff"/>
+    <circle cx="741.7" cy="282.3" r="86" fill="#000"/>
+  </mask>
+  <path mask="url(#fs-gap)" fill-rule="evenodd" fill="#6A2537" d="M172 512a340 340 0 1 0 680 0a340 340 0 1 0 -680 0ZM294 474a256 256 0 1 0 512 0a256 256 0 1 0 -512 0Z"/>
+  <circle cx="741.7" cy="282.3" r="60" fill="#E0AE48"/>
+</svg>
