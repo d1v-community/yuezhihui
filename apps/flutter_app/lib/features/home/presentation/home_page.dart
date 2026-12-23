@@ -630,6 +630,7 @@ class _HomePageState extends ConsumerState<HomePage> {
             await _changeDate(todayYmd());
           },
           icon: const Icon(Icons.today_outlined),
+          tooltip: l10n.today,
         ),
       ],
       children: [
@@ -1361,49 +1362,55 @@ class _DayChip extends StatelessWidget {
       'brown' => const Color(0xFF8A6B58),
       _ => const Color(0xFFE9D6D0),
     };
-    return InkWell(
-      borderRadius: BorderRadius.circular(22),
-      onTap: onTap,
-      child: Container(
-        width: 62,
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 11),
-        decoration: BoxDecoration(
-          color: selected
-              ? const Color(0xFF543038)
-              : Colors.white.withValues(alpha: 0.75),
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(
-            color: selected ? const Color(0xFF543038) : const Color(0xFFE4D7D0),
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(22),
+        onTap: onTap,
+        child: Container(
+          width: 62,
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 11),
+          decoration: BoxDecoration(
+            color: selected
+                ? const Color(0xFF543038)
+                : Colors.white.withValues(alpha: 0.75),
+            borderRadius: BorderRadius.circular(22),
+            border: Border.all(
+              color: selected
+                  ? const Color(0xFF543038)
+                  : const Color(0xFFE4D7D0),
+            ),
           ),
-        ),
-        child: Column(
-          children: [
-            Text(
-              date.substring(5),
-              style: TextStyle(
-                fontSize: 12,
-                color: selected ? Colors.white : Colors.black87,
-                fontWeight: FontWeight.w700,
+          child: Column(
+            children: [
+              Text(
+                date.substring(5),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: selected ? Colors.white : Colors.black87,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-            ),
-            const SizedBox(height: 5),
-            Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              summary == null
-                  ? '--'
-                  : '${summary!.totalVolumeMl.toStringAsFixed(0)}mL',
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-                color: selected ? Colors.white70 : Colors.black54,
+              const SizedBox(height: 5),
+              Container(
+                width: 12,
+                height: 12,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              Text(
+                summary == null
+                    ? '--'
+                    : '${summary!.totalVolumeMl.toStringAsFixed(0)}mL',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? Colors.white70 : Colors.black54,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

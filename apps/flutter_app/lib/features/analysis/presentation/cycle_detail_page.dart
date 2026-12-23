@@ -39,10 +39,12 @@ class CycleDetailPage extends ConsumerWidget {
               ).showSnackBar(SnackBar(content: Text(l10n.cycleShareCopied)));
             },
             icon: const Icon(Icons.ios_share_outlined),
+            tooltip: l10n.share,
           ),
           IconButton(
             onPressed: () => ref.invalidate(cycleDetailProvider(cycleId)),
             icon: const Icon(Icons.refresh),
+            tooltip: l10n.refresh,
           ),
         ],
       ),

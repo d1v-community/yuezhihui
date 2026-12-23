@@ -231,8 +231,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
       context.go('/encyclopedia');
     } catch (error) {
       if (!mounted) return;
-      final message = error.toString().replaceFirst('Exception: ', '');
-      messenger.showSnackBar(SnackBar(content: Text(message)));
+      debugPrint('deleteAccount failed: $error');
+      messenger.showSnackBar(SnackBar(content: Text(l10n.unexpectedError)));
     } finally {
       if (mounted) {
         setState(() => _deletingAccount = false);

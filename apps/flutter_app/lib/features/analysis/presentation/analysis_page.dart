@@ -107,6 +107,7 @@ class _AnalysisPageState extends ConsumerState<AnalysisPage> {
           child: IconButton(
             onPressed: () => _load(reset: true),
             icon: const Icon(Icons.refresh),
+            tooltip: l10n.refresh,
           ),
         ),
       ],
@@ -128,7 +129,17 @@ class _AnalysisPageState extends ConsumerState<AnalysisPage> {
             child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(20),
-                child: Text(l10n.loadFailedWithError(_error!)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.loadFailed),
+                    const SizedBox(height: 8),
+                    TextButton(
+                      onPressed: () => _load(reset: true),
+                      child: Text(l10n.retry),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
